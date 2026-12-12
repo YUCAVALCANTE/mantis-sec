@@ -1,0 +1,16 @@
+{
+  "name": "Mantis.sec · Code Fauna",
+  "short_name": "Mantis.sec",
+  "description": "Segurança cibernética defensiva em uma cidade digital simulada.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171C22",
+  "theme_color": "#171C22",
+  "icons": [
+    { "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icone-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
