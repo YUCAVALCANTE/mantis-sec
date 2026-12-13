@@ -14,6 +14,7 @@ for (const pagina of ['index.html']) {
   const html = readFileSync(join(raiz, pagina), 'utf8');
   for (const [, ref] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(ref)) continue;
+    if (ref.startsWith('/code-fauna/')) continue; // arquivos comuns servidos pelo hub (ex.: medicao.js)
     const arquivo = ref.split('?')[0];
     if (!existsSync(join(raiz, arquivo))) erros.push(`${pagina}: arquivo não encontrado: ${arquivo}`);
   }
