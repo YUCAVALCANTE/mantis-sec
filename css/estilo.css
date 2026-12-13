@@ -315,3 +315,9 @@ details[open] .m-abrir { transform: rotate(45deg); }
 [data-movimento="parado"] { scroll-behavior: auto; }
 [data-movimento="parado"] .chuva, [data-movimento="parado"] .glitch::before, [data-movimento="parado"] .glitch::after, [data-movimento="parado"] .varredura { display: none; }
 [data-movimento="parado"] .revela, [data-movimento="parado"].js .revela { opacity: 1; transform: none; }
+
+/* Telas de 320 px (auditoria de acessibilidade de 13/12/2026, WCAG 1.4.10): o título nunca força a página a rolar para o lado,
+   mesmo quando a fonte do título não carrega e entra uma fonte reserva mais larga. */
+.hero-in > * { min-width: 0; }
+h1 { overflow-wrap: break-word; }
+@media (max-width: 380px) { h1 { font-size: 2.7rem; } }
