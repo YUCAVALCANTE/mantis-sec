@@ -8,13 +8,13 @@ Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda
 
 **Telas auditadas:** a página do curso (ementa) em português e em inglês, nos temas claro e escuro, e a página 404. O jogo ainda não é jogável; quando for, as telas dele entram no teste.
 
-### O que foi encontrado
+### O que foi encontrado e corrigido
 
-Antes: 0 apontamentos. A página já estava em dia.
+Antes: 4 apontamentos (o mesmo problema em 320 px, PT e EN, temas claro e escuro).
 
 | Problema | Critério | Correção |
 |---|---|---|
-| Nenhum problema encontrado nesta auditoria | — | A página já estava em dia: o teste entrou no CI para que continue assim. |
+| Em 320 px, quando a fonte do título não carrega (bloqueio, rede lenta) e entra uma fonte reserva mais larga, o título "Mantis.sec" forçava a página a rolar 11 px para o lado | 1.4.10 | A coluna do topo pode encolher, o título quebra se precisar e fica um pouco menor em telas de até 380 px. O desenho do mascote não mudou. |
 
 **Resultado:** 0 problemas em todas as telas, nos três tamanhos.
 
