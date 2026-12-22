@@ -744,3 +744,51 @@ html[lang="en"] .bancada-corpo::after { content: "DEFENCE CONSOLE"; }
   .previsao { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .previsao { transform: none; } }
+
+/* =====================================================================================================
+   Mesma linguagem da ementa: cantos arredondados, vidro escuro, brilho neon e botões em pílula.
+   (Os cantos chanfrados cortavam o brilho e deixavam tudo com cara de caixa.)
+   ===================================================================================================== */
+:root { --chanfro: none; --chanfro-p: none; --raio: 16px; --raio-p: 12px; }
+.cartao, .painel-jornada, .revisao-cartao, .rev-item, .caderno, dialog.ajustes, .cena-reserva, .calibracao, .transf-aviso, .resultado-diag {
+  border-radius: var(--raio); }
+.cartao, .painel-jornada, .revisao-cartao, .rev-item, .caderno, dialog.ajustes {
+  background: linear-gradient(160deg, rgba(38, 46, 55, .78), rgba(26, 32, 39, .78)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .8); }
+.btn { border-radius: 999px; padding: 12px 24px; }
+.btn.primario { box-shadow: 0 0 calc(22px * var(--brilho)) rgba(155, 209, 90, .45); }
+.btn.primario:hover { transform: translateY(-2px); box-shadow: 0 0 calc(34px * var(--brilho)) rgba(155, 209, 90, .6); }
+.btn.alt { background: transparent; }
+.opcao { border-radius: var(--raio-p); transition: border-color .2s, box-shadow .2s, transform .15s; }
+.opcao:hover { box-shadow: 0 0 calc(18px * var(--brilho)) rgba(155, 209, 90, .18); transform: translateX(2px); }
+.opcao[aria-checked="true"] { box-shadow: 0 0 calc(18px * var(--brilho)) rgba(185, 166, 230, .3); }
+.opcao.certa { box-shadow: 0 0 calc(18px * var(--brilho)) rgba(155, 209, 90, .35); }
+.opcao-letra { border-radius: 8px; clip-path: none; }
+.retorno, .prev-retorno, .pista, .regra, .conclusao, .termo, .previsao, .conq-nova-item { border-radius: var(--raio-p); }
+.regra { box-shadow: 0 0 calc(22px * var(--brilho)) rgba(155, 209, 90, .14), inset 0 0 calc(24px * var(--brilho)) rgba(155, 209, 90, .06); }
+.bancada-corpo { border-radius: var(--raio); box-shadow: 0 0 calc(26px * var(--brilho)) rgba(111, 211, 213, .1), 0 18px 40px -22px rgba(0, 0, 0, .8); }
+.bancada-corpo::before { border-radius: var(--raio) var(--raio) 0 0; }
+.ord-item, .ct-op, .mx-tabela, .tab-rolagem, .campo-num, .campo-texto, .hs-saida, .foco-fechar { border-radius: 10px; }
+.missao-link.atual .no-texto { border-radius: 8px; }
+.visto { border-radius: 999px; }
+.diario-mundo > h2 { border-radius: 999px; padding-left: 16px; }
+.mundo-num, .ciclo-lista li::before { clip-path: none; border-radius: 14px; }
+.mundo-atual .mundo-num { box-shadow: 0 0 calc(18px * var(--brilho)) rgba(155, 209, 90, .5); }
+.foco-rodape-int .btn { min-width: 200px; }
+.etapa-rotulo::before, .sobre::before { content: "// "; color: var(--violeta-txt); }
+
+/* início: a cena como na ementa, sem moldura dura, mascote grande com halo */
+.cena-reserva { border: 0; background: radial-gradient(60% 70% at 50% 62%, rgba(155, 209, 90, .2), transparent 70%), linear-gradient(180deg, #1A1F2B, #141920);
+  box-shadow: 0 0 0 1px rgba(155, 209, 90, .22), 0 0 calc(40px * var(--brilho)) rgba(155, 209, 90, .12); }
+.cena-mantis { width: min(48%, 260px); bottom: 12%; filter: drop-shadow(0 0 calc(18px * var(--brilho)) rgba(155, 209, 90, .55)); }
+.cena-mantis::before { content: ""; position: absolute; left: 50%; top: 52%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -1; border-radius: 50%;
+  border: 1px dashed rgba(155, 209, 90, .22); }
+.cena-reserva figcaption { border-radius: 999px; padding: 6px 14px; }
+.painel-jornada { border-color: rgba(185, 166, 230, .35); box-shadow: 0 0 calc(30px * var(--brilho)) rgba(140, 117, 183, .16), 0 18px 50px -24px rgba(0, 0, 0, .8); }
+.revisao-cartao { border-left-width: 1px; border-color: rgba(111, 211, 213, .35); }
+.jornada-mapa > h2::before, .conquistas h2::before { content: "// "; color: var(--verde-txt); font-family: var(--mono); font-size: .7em; vertical-align: middle; }
+.rodape-dica { border-radius: 999px; border-style: solid; border-color: rgba(155, 209, 90, .25); color: var(--suave); }
+.ato::after { opacity: .05; }
+.foco-topo { background: rgba(16, 21, 26, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.foco-rodape { background: rgba(16, 21, 26, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (max-width: 640px) { .cena-reserva { min-height: 320px; } .cena-mantis { width: 44%; bottom: 22%; } }
