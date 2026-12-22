@@ -1,0 +1,558 @@
+{
+ "id": "projeto-final",
+ "minimo": 80,
+ "titulo": {
+  "pt": "Plano de defesa da Trilha Lúmen",
+  "en": "The Trilha Lúmen defence plan"
+ },
+ "abertura": {
+  "pt": "Você percorreu os 10 distritos. Agora a direção da Trilha Lúmen quer um plano de defesa e o relatório do incidente desta semana, num documento só. O Volt entrega o dossiê e a rubrica com que o seu trabalho será avaliado.",
+  "en": "You've patrolled all 10 districts. Now Trilha Lúmen's leadership wants a defence plan and this week's incident report, in a single document. Volt hands over the dossier and the rubric your work will be marked against."
+ },
+ "dossie": [
+  {
+   "pt": "**Escola (fictícia)**: 2.000 alunos, 60 professores, 4 pessoas na coordenação. Serviços: portal de boletins (cadastro e notas), wiki dos professores, mural público. Backup diário às 2h, nunca testado.",
+   "en": "**School (fictional)**: 2,000 students, 60 teachers, 4 coordinators. Services: report-card portal (records and grades), teachers' wiki, public board. Daily backup at 2 a.m., never tested."
+  },
+  {
+   "pt": "**Riscos levantados**: (a) portal só com senha (chance 3, impacto 3); (b) mural sem atualização (chance 2, impacto 1); (c) backup sem teste (chance 2, impacto 3). O perfil “professor” lê as notas de todas as turmas.",
+   "en": "**Risks found**: (a) password-only portal (likelihood 3, impact 3); (b) outdated board (likelihood 2, impact 1); (c) untested backup (likelihood 2, impact 3). The “teacher” role reads grades for every class."
+  },
+  {
+   "pt": "**Incidente de terça**: 09:02 falhas de senha em 4 contas da origem C; 09:05 a origem C entra na conta coord.lia; 09:20 alerta; 09:31 a Lia confirma, pelo telefone da agenda, que não foi ela.",
+   "en": "**Tuesday's incident**: 09:02 password failures on 4 accounts from origin C; 09:05 origin C signs into coord.lia; 09:20 alert; 09:31 Lia confirms, on the directory phone, that it wasn't her."
+  },
+  {
+   "pt": "**Incidente de quarta**: a wiki amanhece com arquivos embaralhados. Entrada por um plugin desatualizado, usando uma conta de serviço. A conta deixou arquivos no servidor.",
+   "en": "**Wednesday's incident**: the wiki wakes up with scrambled files. Entry via an outdated plugin, using a service account. The account left files on the server."
+  }
+ ],
+ "criterios": [
+  {
+   "id": "inventario",
+   "pontos": 20,
+   "nome": {
+    "pt": "Inventário e riscos",
+    "en": "Inventory and risks"
+   },
+   "desc": {
+    "pt": "Ativos certos, riscos priorizados por chance e impacto.",
+    "en": "The right assets, risks prioritised by likelihood and impact."
+   }
+  },
+  {
+   "id": "controles",
+   "pontos": 20,
+   "nome": {
+    "pt": "Controles",
+    "en": "Controls"
+   },
+   "desc": {
+    "pt": "Controles proporcionais que barram o risco sem quebrar o trabalho.",
+    "en": "Proportional controls that stop the risk without breaking work."
+   }
+  },
+  {
+   "id": "evidencias",
+   "pontos": 20,
+   "nome": {
+    "pt": "Cronologia de evidências",
+    "en": "Evidence timeline"
+   },
+   "desc": {
+    "pt": "Fatos em ordem, separados de hipóteses, com evidência preservada.",
+    "en": "Facts in order, separated from hypotheses, with evidence preserved."
+   }
+  },
+  {
+   "id": "resposta",
+   "pontos": 25,
+   "nome": {
+    "pt": "Contenção e recuperação",
+    "en": "Containment and recovery"
+   },
+   "desc": {
+    "pt": "Ação limitada ao afetado e recuperação verificada.",
+    "en": "Action limited to what was affected and verified recovery."
+   }
+  },
+  {
+   "id": "comunicacao",
+   "pontos": 15,
+   "nome": {
+    "pt": "Riscos residuais e comunicação",
+    "en": "Residual risks and communication"
+   },
+   "desc": {
+    "pt": "Limites da conclusão, risco que fica e relatório sem culpa.",
+    "en": "Limits of the conclusion, remaining risk and a blame-free report."
+   }
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "ativo",
+   "criterio": "inventario",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "No dossiê, qual é o ativo mais valioso a proteger?",
+    "en": "In the dossier, which is the most valuable asset to protect?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O cadastro dos 2.000 alunos com notas e dados dos responsáveis",
+       "en": "The records of 2,000 students with grades and guardians' details"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: dados pessoais de muita gente, com impacto alto se vazarem.",
+       "en": "Right: personal data of many people, with high impact if leaked."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O mural de avisos públicos",
+       "en": "The public notice board"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele guarda só recados públicos: impacto baixo.",
+       "en": "It only holds public notices: low impact."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O computador da sala dos professores",
+       "en": "The staff room computer"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É um caminho até os ativos, não o ativo mais valioso.",
+       "en": "It's a path to the assets, not the most valuable asset."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "risco",
+   "criterio": "inventario",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Riscos do dossiê: (a) portal com senha só, chance 3, impacto 3; (b) mural sem atualização, chance 2, impacto 1; (c) backup sem teste, chance 2, impacto 3. Qual é a nota de risco de (c)?",
+    "en": "Dossier risks: (a) password-only portal, likelihood 3, impact 3; (b) outdated board, likelihood 2, impact 1; (c) untested backup, likelihood 2, impact 3. What's the risk score of (c)?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 6,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "Multiplique, não some: 2 × 3.",
+       "en": "Multiply, don't add: 2 × 3."
+      }
+     },
+     {
+      "valor": 9,
+      "fb": {
+       "pt": "9 é o risco de (a). Para (c): 2 × 3.",
+       "en": "9 is the risk for (a). For (c): 2 × 3."
+      }
+     }
+    ]
+   },
+   "fb": {
+    "pt": "2 × 3 = 6. A fila fica (a) 9, (c) 6, (b) 2.",
+    "en": "2 × 3 = 6. The queue is (a) 9, (c) 6, (b) 2."
+   }
+  },
+  {
+   "id": "controle-portal",
+   "criterio": "controles",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Qual controle reduz o risco (a), portal só com senha, sem atrapalhar as aulas?",
+    "en": "Which control reduces risk (a), the password-only portal, without disrupting classes?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Segundo fator para professores e coordenação, com prazo de adaptação e ajuda na secretaria",
+       "en": "A second factor for teachers and coordinators, with an adaptation period and help at the office"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: corta o uso de senha roubada e mantém o portal aberto.",
+       "en": "Right: it stops stolen passwords being used and keeps the portal open."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar o portal da internet",
+       "en": "Take the portal off the internet"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Barra o risco, mas quebra o trabalho de 2.000 pessoas.",
+       "en": "It stops the risk, but breaks the work of 2,000 people."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esconder o endereço do portal",
+       "en": "Hide the portal's address"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconder não protege: o endereço circula e pode ser achado.",
+       "en": "Hiding doesn't protect: the address gets around and can be found."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "controle-dados",
+   "criterio": "controles",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "O dossiê diz que o perfil “professor” consegue ler as notas de **todas** as turmas. O que propor?",
+    "en": "The dossier says the “teacher” role can read grades for **all** classes. What do you propose?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Regra por linha: cada professor lê só as turmas dele; testar como professor de uma turma",
+       "en": "A row rule: each teacher reads only their own classes; test as a teacher of one class"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: menor privilégio, conferido no banco e testado.",
+       "en": "Right: least privilege, checked in the database and tested."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedir para os professores não olharem as outras turmas",
+       "en": "Ask teachers not to look at other classes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pedido não é controle.",
+       "en": "A request isn't a control."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar o acesso dos professores às notas",
+       "en": "Remove teachers' access to grades"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quebra o trabalho: eles precisam lançar e ver as notas das próprias turmas.",
+       "en": "It breaks work: they need to enter and see their own classes' grades."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cronologia",
+   "criterio": "evidencias",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Qual linha do tempo do incidente está bem escrita?",
+    "en": "Which incident timeline is well written?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“09:02 falhas de senha em 4 contas, origem C · 09:05 entrada na conta coord.lia, origem C · 09:20 alerta · 09:31 Lia confirma que não foi ela · 09:33 sessão encerrada. Hipótese: senha reutilizada. Pendente: o que a sessão acessou.”",
+       "en": "“09:02 password failures on 4 accounts, origin C · 09:05 sign-in to coord.lia, origin C · 09:20 alert · 09:31 Lia confirms it wasn't her · 09:33 session ended. Hypothesis: reused password. Pending: what the session accessed.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: fatos em ordem, hipótese marcada e pendência.",
+       "en": "Right: facts in order, hypothesis flagged and an open item."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“De manhã, um hacker invadiu a coordenação e roubou dados.”",
+       "en": "“In the morning, a hacker broke into the coordination office and stole data.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem horário, sem origem e com conclusões que o registro não mostra.",
+       "en": "No times, no origin, and conclusions the log doesn't show."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“09:33 sessão encerrada.”",
+       "en": "“09:33 session ended.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só o fim: faltam os sinais, a confirmação e o que ainda é dúvida.",
+       "en": "Only the end: the signs, the confirmation and what's still uncertain are missing."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "preservar",
+   "criterio": "evidencias",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "A conta de serviço usada no ataque deixou arquivos no servidor da wiki. O que fazer com os registros antes de reinstalar?",
+    "en": "The service account used in the attack left files on the wiki server. What do you do with the logs before reinstalling?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Copiar os registros e anotar o estado do servidor, guardando tudo fora dele, e só então reinstalar",
+       "en": "Copy the logs and note the server's state, keeping everything off it, and only then reinstall"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a história do ataque fica guardada para entender e provar.",
+       "en": "Right: the story of the attack is kept to understand and prove it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar tudo e reinstalar o quanto antes",
+       "en": "Wipe everything and reinstall as soon as possible"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Apagar antes de registrar destrói a evidência: ninguém saberá por onde entraram.",
+       "en": "Wiping before recording destroys the evidence: nobody will know how they got in."
+      },
+      "critico": true
+     },
+     {
+      "texto": {
+       "pt": "Deixar o servidor como está, sem reinstalar, para não mexer nas provas",
+       "en": "Leave the server as is, without reinstalling, so as not to touch the evidence"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Preservar não é deixar o problema rodando: copie e depois recupere.",
+       "en": "Preserving isn't leaving the problem running: copy it, then recover."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "conter",
+   "criterio": "resposta",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Confirmado: só a conta coord.lia foi usada pela origem C. Qual contenção?",
+    "en": "Confirmed: only the coord.lia account was used by origin C. Which containment?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Encerrar as sessões da coord.lia, trocar a senha, ligar o segundo fator dela e bloquear a origem C",
+       "en": "End coord.lia's sessions, change the password, turn on her second factor and block origin C"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: limitada ao que foi afetado.",
+       "en": "Right: limited to what was affected."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Bloquear o login de toda a escola até o fim da semana",
+       "en": "Block sign-in for the whole school until the end of the week"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desproporcional: 2.000 pessoas param por um sinal limitado a uma conta.",
+       "en": "Disproportionate: 2,000 people stop because of a signal limited to one account."
+      },
+      "critico": true
+     },
+     {
+      "texto": {
+       "pt": "Só mandar um e-mail para a Lia trocar a senha quando puder",
+       "en": "Just email Lia to change her password when she can"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Fraco demais: a sessão do atacante segue aberta enquanto isso.",
+       "en": "Too weak: the attacker's session stays open meanwhile."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "recuperar",
+   "criterio": "resposta",
+   "pontos": 15,
+   "pergunta": {
+    "pt": "A wiki foi restaurada do backup. Como declarar a recuperação concluída?",
+    "en": "The wiki was restored from backup. How do you declare recovery complete?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Plugin vulnerável atualizado antes, arquivos conferidos por professores, acessos da conta de serviço revisados e monitoramento por uma semana",
+       "en": "Vulnerable plugin updated first, files checked by teachers, the service account's access reviewed and monitoring for a week"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: causa removida, dados conferidos, acessos revisados e observação.",
+       "en": "Right: cause removed, data checked, access reviewed and watching."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A página abriu, então acabou",
+       "en": "The page loaded, so it's over"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Abrir não prova que os dados estão certos nem que a porta foi fechada.",
+       "en": "Loading doesn't prove the data is right or that the door was closed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Restaurar de novo todo dia por precaução",
+       "en": "Restore again every day as a precaution"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem tirar a causa, restaurar repetidamente só repete o problema.",
+       "en": "Without removing the cause, restoring repeatedly just repeats the problem."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "residual",
+   "criterio": "comunicacao",
+   "pontos": 8,
+   "pergunta": {
+    "pt": "Qual seção de riscos residuais vai para a direção?",
+    "en": "Which residual risks section goes to leadership?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Ficam: golpe muito convincente ainda pode enganar alguém; o backup diário perde até 24 h. Aceitar ou investir em backup mais frequente? Revisão em seis meses.”",
+       "en": "“Remaining: a very convincing scam can still fool someone; the daily backup loses up to 24 h. Accept, or invest in more frequent backups? Review in six months.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: risco nomeado, decisão para quem decide e data de revisão.",
+       "en": "Right: named risk, a decision for the decision-makers and a review date."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Com o plano, a escola fica 100% protegida.”",
+       "en": "“With the plan, the school is 100% protected.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Promessa impossível, que baixa a guarda de todo mundo.",
+       "en": "An impossible promise that lowers everyone's guard."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Os detalhes técnicos estão com a equipe de TI.”",
+       "en": "“The technical details are with the IT team.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A direção precisa saber o que fica de risco para decidir.",
+       "en": "Leadership needs to know what risk remains in order to decide."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "culpa",
+   "criterio": "comunicacao",
+   "pontos": 7,
+   "pergunta": {
+    "pt": "Na reunião, alguém pergunta: “Então a culpa foi da Lia?”. O que o relatório responde?",
+    "en": "In the meeting, someone asks: “So it was Lia's fault?”. What does the report answer?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim: a conta era dela, a responsabilidade também",
+       "en": "Yes: it was her account, so it's her responsibility"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há prova de como a senha saiu. Culpar sem prova é injusto e faz as pessoas esconderem o próximo incidente.",
+       "en": "There's no proof of how the password got out. Blaming without proof is unfair and makes people hide the next incident."
+      },
+      "critico": true
+     },
+     {
+      "texto": {
+       "pt": "Não há prova de como a senha foi obtida; a lição é de processo (segundo fator, senhas únicas), e a Lia ajudou ao confirmar rápido",
+       "en": "There's no proof of how the password was obtained; the lesson is about process (second factor, unique passwords), and Lia helped by confirming quickly"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: relatório sem culpa, focado no que mudar.",
+       "en": "Right: a blame-free report, focused on what to change."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Melhor não falar sobre isso no relatório",
+       "en": "Better not to mention it in the report"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O relatório deve responder com fatos, não fugir da pergunta.",
+       "en": "The report should answer with facts, not dodge the question."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "criticos": {
+  "pt": "Erros críticos reprovam mesmo com nota alta: bloquear todo mundo por um sinal limitado, apagar evidência antes de registrar e atribuir culpa sem prova.",
+  "en": "Critical errors fail the work even with a high score: blocking everyone over a limited signal, wiping evidence before recording it and blaming someone without proof."
+ }
+}

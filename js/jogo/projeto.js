@@ -124,7 +124,7 @@ export function telaProjeto(C, P, raiz) {
     h('h1', { tabindex: '-1' }, tx(P.titulo)),
     fala('volt', rico(P.abertura)),
     h('section', { class: 'cartao dossie', 'aria-labelledby': 'dossie-t' },
-      h('h2', { id: 'dossie-t' }, L('Dossiê do experimento', 'Experiment dossier')),
+      h('h2', { id: 'dossie-t' }, L('Dossiê do caso', 'Case dossier')),
       h('ul', {}, P.dossie.map(d => rico(d, 'li')))),
     h('section', { class: 'cartao proj-regras', 'aria-labelledby': 'regras-t' },
       h('h2', { id: 'regras-t' }, L('Como o relatório é avaliado', 'How the report is marked')),

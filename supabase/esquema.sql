@@ -67,7 +67,7 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('sec', 'MSC', 'Mantis.sec · Cibersegurança defensiva', 'Mantis.sec · Defensive cybersecurity', 'progresso_sec', 'missoes', 'concluida', 16)
+values ('sec', 'MSC', 'Mantis.sec · Cibersegurança defensiva', 'Mantis.sec · Defensive cybersecurity', 'progresso_sec', 'missoes', 'concluida', 21)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

@@ -34,9 +34,8 @@ Antes: 4 apontamentos (o mesmo problema em 320 px, PT e EN, temas claro e escuro
 
 ## O que ainda falta
 
-1. Mundos 09 e 10 e projeto final: entram no teste conforme chegam.
-2. Leitor de tela de verdade (NVDA, VoiceOver, TalkBack).
-3. Celular real: o teste usa emulação.
+1. Leitor de tela de verdade (NVDA, VoiceOver, TalkBack).
+2. Celular real: o teste usa emulação.
 
 ## Como rodar
 

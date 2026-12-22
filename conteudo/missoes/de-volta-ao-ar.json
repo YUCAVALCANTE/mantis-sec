@@ -1,0 +1,542 @@
+{
+ "id": "de-volta-ao-ar",
+ "mundo": "09",
+ "quem": "volt",
+ "titulo": {
+  "pt": "De volta ao ar",
+  "en": "Back online"
+ },
+ "seo": {
+  "slug": "backup-e-recuperacao-apos-incidente",
+  "titulo": {
+   "pt": "Backup e recuperação depois de um incidente: fases e critérios (aula grátis)",
+   "en": "Backup and recovery after an incident: phases and criteria (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda as fases de resposta (contenção, erradicação, recuperação, lições), quanto dado se perde com cada rotina de backup e como saber que a recuperação terminou.",
+   "en": "Learn the response phases (containment, eradication, recovery, lessons), how much data each backup routine loses and how to know recovery is done."
+  }
+ },
+ "abertura": {
+  "pt": "A wiki dos professores da Trilha Lúmen amanheceu com todos os arquivos embaralhados e um aviso pedindo pagamento. O Volt não negocia com bilhete: ele tem backup. A pergunta agora é voltar ao ar sem trazer o problema junto.",
+  "en": "The Trilha Lúmen teachers' wiki woke up with every file scrambled and a note demanding payment. Volt doesn't negotiate with notes: he has backups. The question now is getting back online without bringing the problem along."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Depois da contenção vêm três fases: **erradicar** (tirar a causa: a falha, a conta, o programa), **recuperar** (restaurar de um backup limpo e conferir) e **aprender** (o que mudar para não repetir).",
+    "en": "After containment come three phases: **eradicate** (remove the cause: the flaw, the account, the program), **recover** (restore from a clean backup and check) and **learn** (what to change so it doesn't happen again)."
+   },
+   {
+    "pt": "Backup só vale se for **testado** e estiver **fora do alcance** do ataque. E toda rotina tem um custo: se o backup é diário, um incidente no fim do dia perde quase um dia de trabalho. Esse limite precisa ser escolhido antes, não descoberto depois.",
+    "en": "A backup is only worth something if it's **tested** and **out of the attack's reach**. And every routine has a cost: if the backup is daily, an incident late in the day loses almost a day's work. That limit must be chosen beforehand, not discovered afterwards."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Erradicação",
+     "en": "Eradication"
+    },
+    "def": {
+     "pt": "Remover a causa do incidente: corrigir a falha, desativar a conta invadida, apagar o programa malicioso.",
+     "en": "Removing the cause of the incident: fixing the flaw, disabling the hacked account, deleting the malicious program."
+    },
+    "dia": {
+     "pt": "Tirar o cupim da madeira, não só pintar por cima.",
+     "en": "Getting rid of the termites, not just painting over them."
+    },
+    "cidade": {
+     "pt": "Atualizar o plugin vulnerável da wiki antes de restaurar.",
+     "en": "Updating the wiki's vulnerable plugin before restoring."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Backup testado e isolado",
+     "en": "Tested, isolated backup"
+    },
+    "def": {
+     "pt": "Cópia que já foi restaurada de verdade num teste e que fica num lugar que o ataque não alcança.",
+     "en": "A copy that has actually been restored in a test and is kept somewhere the attack can't reach."
+    },
+    "dia": {
+     "pt": "A chave reserva guardada na casa da vizinha, não pendurada ao lado da porta.",
+     "en": "The spare key kept at the neighbour's, not hanging next to the door."
+    },
+    "cidade": {
+     "pt": "Backup diário da wiki, guardado em outro serviço, testado todo mês.",
+     "en": "Daily wiki backup, stored on another service, tested every month."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Perda máxima aceitável",
+     "en": "Maximum acceptable loss"
+    },
+    "def": {
+     "pt": "Quanto trabalho (em horas) dá para perder entre o último backup e o incidente. Define a frequência do backup.",
+     "en": "How much work (in hours) can be lost between the last backup and the incident. It sets how often to back up."
+    },
+    "dia": {
+     "pt": "Salvar o trabalho a cada 10 minutos: no pior caso, perde 10 minutos.",
+     "en": "Saving your work every 10 minutes: in the worst case, you lose 10 minutes."
+    },
+    "cidade": {
+     "pt": "Backup às 2h: um incidente às 16h perde o que foi feito das 2h às 16h.",
+     "en": "Backup at 2 a.m.: an incident at 4 p.m. loses what was done from 2 a.m. to 4 p.m."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O computador da secretaria pegou um programa malicioso. O último backup foi ontem às 20h.",
+    "en": "The office computer caught a malicious program. The last backup was yesterday at 8 p.m."
+   },
+   "passos": [
+    {
+     "pt": "**Conter:** tirar da rede.",
+     "en": "**Contain:** take it off the network."
+    },
+    {
+     "pt": "**Erradicar:** descobrir por onde entrou (anexo de e-mail) e bloquear esse caminho.",
+     "en": "**Eradicate:** find out how it got in (an email attachment) and block that path."
+    },
+    {
+     "pt": "**Recuperar:** reinstalar, restaurar o backup de ontem e conferir os arquivos.",
+     "en": "**Recover:** reinstall, restore yesterday's backup and check the files."
+    },
+    {
+     "pt": "**Aprender:** treino sobre anexos e backup mais frequente na secretaria.",
+     "en": "**Learn:** training on attachments and more frequent backups for the office."
+    }
+   ],
+   "conclusao": {
+    "pt": "Restaurar sem erradicar é convidar o problema de volta.",
+    "en": "Restoring without eradicating is inviting the problem back."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O backup da wiki nunca foi restaurado num teste. Ele é confiável?",
+    "en": "The wiki backup has never been restored in a test. Is it reliable?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, o sistema diz que o backup terminou",
+      "en": "Yes, the system says the backup finished"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Terminou” não garante que dá para restaurar. Só o teste mostra.",
+      "en": "“Finished” doesn't guarantee it can be restored. Only a test shows that."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber até testar a restauração",
+      "en": "There's no knowing until the restore is tested"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: backup não testado é esperança, não plano.",
+      "en": "Right: an untested backup is hope, not a plan."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Estas são as tarefas do dia. Em que fase cada uma entra?",
+     "en": "These are today's tasks. Which phase does each belong to?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "“Atualizar o plugin vulnerável” vem antes ou depois de restaurar o backup?",
+     "en": "Does “update the vulnerable plugin” come before or after restoring the backup?"
+    },
+    "opcoes": [
+     {
+      "pt": "Antes",
+      "en": "Before"
+     },
+     {
+      "pt": "Depois",
+      "en": "After"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Antes: restaurar com a porta ainda aberta deixa o ataque voltar pelo mesmo caminho.",
+     "en": "Before: restoring with the door still open lets the attack back in the same way."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Quadro do incidente",
+     "en": "Incident board"
+    },
+    "instrucao": {
+     "pt": "Escolha a fase de cada tarefa e confira.",
+     "en": "Pick the phase for each task and check."
+    },
+    "categorias": [
+     {
+      "id": "conter",
+      "texto": {
+       "pt": "Contenção",
+       "en": "Containment"
+      }
+     },
+     {
+      "id": "erradicar",
+      "texto": {
+       "pt": "Erradicação",
+       "en": "Eradication"
+      }
+     },
+     {
+      "id": "recuperar",
+      "texto": {
+       "pt": "Recuperação",
+       "en": "Recovery"
+      }
+     },
+     {
+      "id": "aprender",
+      "texto": {
+       "pt": "Lição aprendida",
+       "en": "Lessons learned"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Tirar o servidor da wiki da rede",
+       "en": "Take the wiki server off the network"
+      },
+      "certa": "conter",
+      "fb": {
+       "pt": "Impede que o estrago se espalhe: contenção.",
+       "en": "It stops the damage spreading: containment."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Suspender a conta de serviço usada no ataque",
+       "en": "Suspend the service account used in the attack"
+      },
+      "certa": "conter",
+      "fb": {
+       "pt": "Corta o acesso do atacante agora: contenção.",
+       "en": "It cuts the attacker's access now: containment."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Atualizar o plugin vulnerável por onde entraram",
+       "en": "Update the vulnerable plugin they got in through"
+      },
+      "certa": "erradicar",
+      "fb": {
+       "pt": "Remove a causa: erradicação.",
+       "en": "It removes the cause: eradication."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Restaurar os arquivos do backup isolado de ontem",
+       "en": "Restore the files from yesterday's isolated backup"
+      },
+      "certa": "recuperar",
+      "fb": {
+       "pt": "Traz o serviço de volta: recuperação.",
+       "en": "It brings the service back: recovery."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedir a três professores para abrirem seus arquivos e conferirem",
+       "en": "Ask three teachers to open their files and check them"
+      },
+      "certa": "recuperar",
+      "fb": {
+       "pt": "Conferir é parte da recuperação: não basta restaurar.",
+       "en": "Checking is part of recovery: restoring isn't enough."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ligar alerta para atualizações de segurança pendentes",
+       "en": "Turn on alerts for pending security updates"
+      },
+      "certa": "aprender",
+      "fb": {
+       "pt": "Muda o processo para não repetir: lição aprendida.",
+       "en": "It changes the process so it doesn't repeat: lessons learned."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Conter = parar o estrago agora. Erradicar = tirar a causa. Recuperar = voltar e conferir. Aprender = mudar o processo.",
+     "en": "Contain = stop the damage now. Eradicate = remove the cause. Recover = come back and check. Learn = change the process."
+    },
+    {
+     "pt": "Conferir os arquivos com quem usa faz parte de recuperar.",
+     "en": "Checking files with the people who use them is part of recovering."
+    },
+    {
+     "pt": "Exemplo resolvido: conter = rede e conta; erradicar = plugin; recuperar = backup e conferência; aprender = alerta de atualizações.",
+     "en": "Worked example: contain = network and account; eradicate = plugin; recover = backup and checking; learn = update alerts."
+    }
+   ],
+   "regra": {
+    "pt": "Conter, erradicar, recuperar e aprender, nessa ordem: restaurar antes de tirar a causa convida o ataque de volta.",
+    "en": "Contain, eradicate, recover and learn, in that order: restoring before removing the cause invites the attack back."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O backup da wiki roda todo dia às **2h** da manhã. Os arquivos foram embaralhados às **16h**.",
+     "en": "The wiki backup runs every day at **2 a.m.** The files were scrambled at **4 p.m.**"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantas horas de trabalho se perdem, no máximo, ao restaurar?",
+     "en": "At most, how many hours of work are lost when restoring?"
+    },
+    "valor": 14,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 16,
+      "fb": {
+       "pt": "O backup não é à meia-noite: é às 2h. Conte das 2h às 16h.",
+       "en": "The backup isn't at midnight: it's at 2 a.m. Count from 2 a.m. to 4 p.m."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Das 2h às 16h são 14 horas.",
+       "en": "From 2 a.m. to 4 p.m. is 14 hours."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Tudo o que foi feito depois do último backup se perde.",
+     "en": "Everything done after the last backup is lost."
+    },
+    {
+     "pt": "Último backup às 2h; incidente às 16h.",
+     "en": "Last backup at 2 a.m.; incident at 4 p.m."
+    },
+    {
+     "pt": "Exemplo resolvido: 16 − 2 = 14 horas.",
+     "en": "Worked example: 16 − 2 = 14 hours."
+    }
+   ],
+   "regra": {
+    "pt": "A frequência do backup define quanto se perde: escolha esse limite antes do incidente.",
+    "en": "Backup frequency sets how much is lost: choose that limit before the incident."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "A wiki voltou. O Volt quer declarar o incidente encerrado.",
+     "en": "The wiki is back. Volt wants to declare the incident closed."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual critério mostra que a recuperação terminou?",
+     "en": "Which criterion shows recovery is done?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A página abre",
+       "en": "The page loads"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Abrir não garante que os dados estão certos nem que a porta foi fechada.",
+       "en": "Loading doesn't guarantee the data is right or that the door was closed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A causa foi removida, os arquivos foram conferidos por quem usa, os acessos foram revisados e há monitoramento por alguns dias",
+       "en": "The cause was removed, files were checked by those who use them, access was reviewed and there's monitoring for a few days"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: funciona, está correto, está fechado e está sendo observado.",
+       "en": "Right: it works, it's correct, it's closed and it's being watched."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Passou uma semana sem ninguém reclamar",
+       "en": "A week went by without complaints"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Silêncio não é verificação.",
+       "en": "Silence isn't verification."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Recuperar é mais que ligar de novo.",
+     "en": "Recovering is more than switching it back on."
+    },
+    {
+     "pt": "Pense em quatro perguntas: funciona? está certo? está fechado? estamos olhando?",
+     "en": "Think of four questions: does it work? is it right? is it closed? are we watching?"
+    },
+    {
+     "pt": "Exemplo resolvido: causa removida + conferência dos arquivos + acessos revisados + monitoramento.",
+     "en": "Worked example: cause removed + files checked + access reviewed + monitoring."
+    }
+   ],
+   "regra": {
+    "pt": "Recuperação termina com causa removida, dados conferidos, acessos revisados e monitoramento.",
+    "en": "Recovery ends with the cause removed, data checked, access reviewed and monitoring."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "Você perdeu o celular no ônibus. Ele tinha suas fotos, o app do banco e o e-mail.",
+    "en": "You lost your phone on the bus. It had your photos, the bank app and your email."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual sequência segue as fases?",
+    "en": "Which sequence follows the phases?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Comprar um celular novo e baixar tudo de novo",
+      "en": "Buy a new phone and download everything again"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pulou a contenção: o celular perdido continua com acesso às suas contas.",
+      "en": "It skipped containment: the lost phone still has access to your accounts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Bloquear o aparelho e o chip, sair das sessões e trocar senhas (conter); depois restaurar fotos e apps do backup num aparelho novo e conferir (recuperar); por fim, ligar bloqueio de tela e backup automático (aprender)",
+      "en": "Lock the device and SIM, sign out of sessions and change passwords (contain); then restore photos and apps from backup on a new phone and check (recover); finally, turn on screen lock and automatic backup (learn)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: as fases na ordem certa, no seu próprio bolso.",
+      "en": "Right: the phases in the right order, in your own pocket."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Esperar alguém devolver",
+      "en": "Wait for someone to return it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Enquanto espera, quem achou pode usar suas contas.",
+      "en": "While you wait, whoever found it can use your accounts."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que impede alguém de usar o celular perdido agora?",
+    "en": "What stops someone using the lost phone right now?"
+   },
+   {
+    "pt": "Depois de conter, como você recupera suas coisas?",
+    "en": "After containing, how do you get your things back?"
+   },
+   {
+    "pt": "Exemplo resolvido: bloquear e sair das sessões → restaurar do backup e conferir → bloqueio de tela e backup automático.",
+    "en": "Worked example: lock and sign out → restore from backup and check → screen lock and automatic backup."
+   }
+  ],
+  "regra": {
+   "pt": "Perdeu um aparelho: conter (bloquear, sair, trocar senhas), recuperar (backup) e aprender.",
+   "en": "Lost a device: contain (lock, sign out, change passwords), recover (backup) and learn."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Backup diário às 23h, incidente às 21h do dia seguinte. Quantas horas se perdem?",
+    "en": "Daily backup at 11 p.m., incident at 9 p.m. the next day. How many hours are lost?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "22 horas",
+       "en": "22 hours"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: das 23h às 21h do dia seguinte.",
+       "en": "Right: from 11 p.m. to 9 p.m. the next day."
+      }
+     },
+     {
+      "texto": {
+       "pt": "2 horas",
+       "en": "2 hours"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O backup de referência é o da noite anterior, não o que ainda não rodou.",
+       "en": "The backup that counts is the previous night's, not the one that hasn't run yet."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Depois de conter: erradicar a causa, recuperar de um backup testado e isolado, conferir com quem usa e aprender. A frequência do backup define quanto se perde. Recuperação termina com causa removida, dados conferidos, acessos revisados e monitoramento.",
+  "en": "After containing: eradicate the cause, recover from a tested, isolated backup, check with the users and learn. Backup frequency sets how much is lost. Recovery ends with the cause removed, data checked, access reviewed and monitoring."
+ }
+}
