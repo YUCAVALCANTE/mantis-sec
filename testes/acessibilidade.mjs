@@ -10,7 +10,7 @@
 //   node testes/acessibilidade.mjs [http://localhost:8000/]
 // PRINTS=pasta guarda uma imagem de cada tela auditada.
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -123,6 +123,12 @@ for (const [modo, opts] of MODOS) {
   await abrir(p, '#/diario', '.calibracao'); await auditar(p, 'relatório de defesa');
   await abrir(p, '#/revisao', '.rev-item, .revisao'); await auditar(p, 'revisão espaçada');
   await abrir(p, '#/certificado', '.certificado, h1'); await auditar(p, 'certificado');
+  if (existsSync(join(RAIZ, 'conteudo/projeto.json'))) {
+    await abrir(p, '#/projeto', '.proj-pergunta'); await auditar(p, 'projeto final');
+    for (const g of await p.locator('.proj-pergunta [role=radiogroup]').all()) await g.locator('.opcao').first().click();
+    if (await p.locator('.proj-pergunta input').count()) await p.locator('.proj-pergunta input').first().fill('1');
+    await p.locator('.proj-enviar').click(); await p.waitForSelector('.proj-nota'); await auditar(p, 'projeto final: nota e retornos');
+  }
   await abrir(p, '#/', '.painel-jornada');
   await p.locator('.topo .botao-icone').first().click(); await p.waitForSelector('dialog[open]'); await auditar(p, 'ajustes');
   await p.keyboard.press('Escape');

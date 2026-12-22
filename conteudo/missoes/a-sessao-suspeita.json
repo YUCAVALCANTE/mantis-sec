@@ -1,0 +1,456 @@
+{
+ "id": "a-sessao-suspeita",
+ "mundo": "09",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "A sessão suspeita",
+  "en": "The suspicious session"
+ },
+ "seo": {
+  "slug": "resposta-a-incidentes-credencial-suspeita",
+  "titulo": {
+   "pt": "Resposta a incidentes: o que fazer com uma credencial suspeita (aula grátis)",
+   "en": "Incident response: what to do about a suspicious credential (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a responder a um acesso suspeito com ações proporcionais: verificar, conter só a sessão afetada, preservar evidências e confirmar que o serviço continua.",
+   "en": "Learn to respond to a suspicious sign-in with proportional actions: verify, contain only the affected session, preserve evidence and confirm the service keeps running."
+  }
+ },
+ "abertura": {
+  "pt": "Alerta às 10h20: a conta da coordenadora Lia está ativa em duas sessões, uma na escola e outra de uma origem nunca vista. O portal funciona, as aulas seguem, e a Lia pode estar num congresso. O Mantis respira fundo: responder bem é responder na medida.",
+  "en": "Alert at 10:20: coordinator Lia's account is active in two sessions, one at school and one from an origin never seen before. The portal works, classes go on, and Lia might be at a conference. Mantis takes a deep breath: responding well means responding in proportion."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Responder a um incidente não é apertar o botão vermelho. É uma sequência: **identificar** o que está acontecendo, **conter** o estrago, **erradicar** a causa, **recuperar** o serviço e **aprender** com o que houve.",
+    "en": "Responding to an incident isn't hitting the red button. It's a sequence: **identify** what's happening, **contain** the damage, **eradicate** the cause, **recover** the service and **learn** from what happened."
+   },
+   {
+    "pt": "Três cuidados fazem a diferença: a ação é **proporcional** (limitada ao que foi afetado, sem parar a escola inteira), as **evidências são preservadas** antes de qualquer limpeza, e ninguém é **culpado sem prova**.",
+    "en": "Three things make the difference: the action is **proportional** (limited to what was affected, without stopping the whole school), **evidence is preserved** before any clean-up, and nobody is **blamed without proof**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Contenção",
+     "en": "Containment"
+    },
+    "def": {
+     "pt": "Parar o estrago de crescer, mexendo só no que foi afetado: encerrar uma sessão, isolar um computador, suspender uma chave.",
+     "en": "Stopping the damage from growing, touching only what was affected: ending a session, isolating a computer, suspending a key."
+    },
+    "dia": {
+     "pt": "Fechar o registro do cano que vazou, não a água do prédio inteiro.",
+     "en": "Closing the valve of the leaking pipe, not the whole building's water."
+    },
+    "cidade": {
+     "pt": "Encerrar só a sessão estranha da Lia e pedir senha nova.",
+     "en": "Ending only Lia's odd session and asking for a new password."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Preservar evidência",
+     "en": "Preserving evidence"
+    },
+    "def": {
+     "pt": "Guardar registros e o estado das coisas antes de limpar, para entender o que houve e provar depois.",
+     "en": "Keeping logs and the state of things before cleaning up, to understand what happened and prove it later."
+    },
+    "dia": {
+     "pt": "Fotografar o carro batido antes de rebocar.",
+     "en": "Photographing the crashed car before towing it."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Proporcionalidade",
+     "en": "Proportionality"
+    },
+    "def": {
+     "pt": "A resposta tem o tamanho da evidência: sinal fraco pede verificação; confirmação pede contenção do que foi afetado.",
+     "en": "The response matches the evidence: a weak signal calls for verification; confirmation calls for containing what was affected."
+    },
+    "dia": {
+     "pt": "Febre leve pede observação; febre alta pede médico. Nenhuma pede cirurgia de cara.",
+     "en": "A mild fever calls for watching; a high fever calls for a doctor. Neither calls for surgery right away."
+    },
+    "cidade": {
+     "pt": "Uma sessão estranha não justifica desligar o portal de 2.000 alunos.",
+     "en": "One odd session doesn't justify switching off the portal for 2,000 students."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Na biblioteca, um computador público começa a mandar muitos e-mails sozinho.",
+    "en": "At the library, a public computer starts sending lots of emails on its own."
+   },
+   "passos": [
+    {
+     "pt": "**Identificar:** só esse computador? Desde quando?",
+     "en": "**Identify:** only this computer? Since when?"
+    },
+    {
+     "pt": "**Conter:** tirar esse computador da rede (os outros seguem).",
+     "en": "**Contain:** take this computer off the network (the others keep going)."
+    },
+    {
+     "pt": "**Preservar:** guardar os registros de envio antes de formatar.",
+     "en": "**Preserve:** keep the sending logs before wiping it."
+    },
+    {
+     "pt": "**Recuperar e aprender:** reinstalar, conferir e descobrir como entrou.",
+     "en": "**Recover and learn:** reinstall, check and find out how it got in."
+    }
+   ],
+   "conclusao": {
+    "pt": "Cada passo mexe no mínimo necessário, e nada se apaga antes de ser registrado.",
+    "en": "Each step touches the minimum necessary, and nothing is wiped before it's recorded."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Antes de formatar um computador invadido, o que vem primeiro?",
+    "en": "Before wiping a hacked computer, what comes first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Preservar os registros e o que for evidência",
+      "en": "Preserve the logs and anything that's evidence"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: depois de formatar, a história do ataque some.",
+      "en": "Right: after wiping, the story of the attack is gone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Formatar o quanto antes, para não espalhar",
+      "en": "Wipe it as soon as possible, so it doesn't spread"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para não espalhar, isole da rede. Formatar sem guardar nada apaga as pistas.",
+      "en": "To stop the spread, isolate it from the network. Wiping without keeping anything erases the clues."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Monte a sequência de resposta ao alerta da conta da Lia.",
+     "en": "Put together the response sequence for the alert on Lia's account."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O mais seguro seria bloquear o login de **todo mundo** até entender?",
+     "en": "Would it be safest to block sign-in for **everyone** until it's understood?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, segurança em primeiro lugar",
+      "en": "Yes, security first"
+     },
+     {
+      "pt": "Não, a ação deve se limitar à conta afetada",
+      "en": "No, the action should be limited to the affected account"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Bloquear 2.000 pessoas por um sinal numa conta é desproporcional: a escola para, e o problema continua igual.",
+     "en": "Blocking 2,000 people for a signal on one account is disproportionate: the school stops, and the problem stays the same."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Roteiro de resposta",
+     "en": "Response playbook"
+    },
+    "instrucao": {
+     "pt": "Use as setas: o primeiro passo no topo.",
+     "en": "Use the arrows: first step on top."
+    },
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "fim": {
+     "pt": "Por último",
+     "en": "Last"
+    },
+    "itens": [
+     {
+      "id": "conter",
+      "texto": {
+       "pt": "Encerrar só a sessão confirmada como estranha e pedir senha nova",
+       "en": "End only the session confirmed as odd and require a new password"
+      }
+     },
+     {
+      "id": "sinais",
+      "texto": {
+       "pt": "Olhar os sinais: horário, origem, o que a sessão fez",
+       "en": "Look at the signs: time, origin, what the session did"
+      }
+     },
+     {
+      "id": "continuidade",
+      "texto": {
+       "pt": "Conferir que o portal e as aulas seguem funcionando",
+       "en": "Check that the portal and classes keep working"
+      }
+     },
+     {
+      "id": "verificar",
+      "texto": {
+       "pt": "Perguntar à Lia por um canal conhecido se a sessão é dela",
+       "en": "Ask Lia through a known channel whether the session is hers"
+      }
+     },
+     {
+      "id": "preservar",
+      "texto": {
+       "pt": "Guardar os registros da sessão e do alerta",
+       "en": "Save the session and alert logs"
+      }
+     },
+     {
+      "id": "hipoteses",
+      "texto": {
+       "pt": "Listar hipóteses: viagem, celular novo, senha vazada",
+       "en": "List hypotheses: travel, new phone, leaked password"
+      }
+     }
+    ],
+    "ordem": [
+     "sinais",
+     "hipoteses",
+     "verificar",
+     "conter",
+     "preservar",
+     "continuidade"
+    ],
+    "dica": {
+     "pt": "Primeiro entender, depois confirmar, só então agir, e por fim garantir que nada além do necessário parou.",
+     "en": "First understand, then confirm, only then act, and finally make sure nothing beyond what's needed stopped."
+    },
+    "fbOk": {
+     "pt": "Sinais, hipóteses, verificação, contenção limitada, evidência guardada, serviço conferido.",
+     "en": "Signs, hypotheses, verification, limited containment, evidence saved, service checked."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Agir antes de entender e confirmar arrisca punir a pessoa certa pelo motivo errado.",
+     "en": "Acting before understanding and confirming risks punishing the right person for the wrong reason."
+    },
+    {
+     "pt": "A contenção vem depois da verificação; o serviço é conferido no fim.",
+     "en": "Containment comes after verification; the service is checked at the end."
+    },
+    {
+     "pt": "Exemplo resolvido: sinais → hipóteses → verificar com a Lia → encerrar só a sessão → guardar registros → conferir o portal.",
+     "en": "Worked example: signs → hypotheses → verify with Lia → end only that session → save logs → check the portal."
+    }
+   ],
+   "regra": {
+    "pt": "Resposta proporcional: entender, confirmar, conter só o afetado, preservar evidência e conferir o serviço.",
+    "en": "Proportional response: understand, confirm, contain only what's affected, preserve evidence and check the service."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A Lia respondeu pelo telefone da agenda: “Não sou eu, estou na escola com o meu notebook.” A sessão estranha foi encerrada. Agora, o relatório.",
+     "en": "Lia answered on the directory phone: “It's not me, I'm at school with my laptop.” The odd session was ended. Now, the report."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual relatório está certo?",
+     "en": "Which report is right?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“A Lia vazou a senha por descuido e causou o incidente.”",
+       "en": "“Lia carelessly leaked her password and caused the incident.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há prova de como a senha foi obtida. Culpar sem prova afasta quem deveria avisar.",
+       "en": "There's no proof of how the password was obtained. Blaming without proof drives away the people who should report."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“10h20: sessão de origem desconhecida na conta da Lia, não reconhecida por ela. Ação: sessão encerrada, senha trocada, registros guardados; portal sem interrupção. Hipótese: senha reutilizada vazada. Pendente: ver o que a sessão acessou.”",
+       "en": "“10:20: session from an unknown origin on Lia's account, not recognised by her. Action: session ended, password changed, logs saved; portal uninterrupted. Hypothesis: a reused password leaked. Pending: see what the session accessed.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: fatos, medidas, hipótese e pendência, sem culpa.",
+       "en": "Right: facts, measures, hypothesis and open items, without blame."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Incidente resolvido.”",
+       "en": "“Incident resolved.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Curto demais: não diz o que houve, o que foi feito nem o que falta.",
+       "en": "Too short: it doesn't say what happened, what was done or what's left."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que foi observado, o que foi feito, o que ainda é hipótese?",
+     "en": "What was observed, what was done, what's still a hypothesis?"
+    },
+    {
+     "pt": "Há alguma prova de como a senha saiu?",
+     "en": "Is there any proof of how the password got out?"
+    },
+    {
+     "pt": "Exemplo resolvido: horário e sinal → confirmação com a Lia → medidas → hipótese → pendências.",
+     "en": "Worked example: time and signal → confirmation with Lia → measures → hypothesis → open items."
+    }
+   ],
+   "regra": {
+    "pt": "O relatório separa fatos, medidas e hipóteses, e não culpa ninguém sem prova.",
+    "en": "The report separates facts, measures and hypotheses, and blames no one without proof."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "mantis",
+  "pergunta": [
+   {
+    "pt": "Dois dias depois, novo alerta: a conta do professor Davi entrou de outra cidade. O Davi avisou na semana passada que estaria numa feira de ciências lá, e a sessão só abriu a wiki de aulas.",
+    "en": "Two days later, a new alert: Prof. Davi's account signed in from another city. Davi said last week he'd be at a science fair there, and the session only opened the lesson wiki."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual resposta é proporcional?",
+    "en": "Which response is proportional?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Bloquear todos os acessos de fora da cidade, para garantir",
+      "en": "Block all sign-ins from outside the city, to be safe"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um sinal isolado com explicação plausível não justifica bloquear todo mundo.",
+      "en": "One isolated signal with a plausible explanation doesn't justify blocking everyone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Confirmar rapidamente com o Davi pelo canal conhecido, registrar como provável falso positivo e seguir observando",
+      "en": "Quickly confirm with Davi through the known channel, record it as a likely false positive and keep watching"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: verificar e registrar, sem punir quem está trabalhando.",
+      "en": "Right: verify and record, without punishing someone who's working."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Encerrar a sessão do Davi e trocar a senha dele na hora",
+      "en": "End Davi's session and change his password immediately"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem confirmação de problema, você atrapalha o trabalho dele à toa.",
+      "en": "Without confirming a problem, you get in his way for nothing."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que já se sabe sobre a viagem do Davi?",
+    "en": "What's already known about Davi's trip?"
+   },
+   {
+    "pt": "Sinal fraco com explicação plausível pede verificação, não bloqueio.",
+    "en": "A weak signal with a plausible explanation calls for verification, not blocking."
+   },
+   {
+    "pt": "Exemplo resolvido: mensagem rápida ao Davi pelo canal conhecido → “sim, sou eu” → registro como falso positivo.",
+    "en": "Worked example: quick message to Davi through the known channel → “yes, it's me” → recorded as a false positive."
+   }
+  ],
+  "regra": {
+   "pt": "Falso positivo provável: verificar e registrar; um sinal isolado não justifica bloquear todos.",
+   "en": "Likely false positive: verify and record; one isolated signal doesn't justify blocking everyone."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "Uma conta mostra uma sessão suspeita confirmada. A contenção certa é…",
+    "en": "An account shows a confirmed suspicious session. The right containment is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Encerrar aquela sessão e trocar a senha da conta",
+       "en": "End that session and change the account's password"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: limitada ao que foi afetado.",
+       "en": "Right: limited to what was affected."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar o sistema inteiro do ar",
+       "en": "Take the whole system down"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desproporcional: todo mundo para por causa de uma sessão.",
+       "en": "Disproportionate: everyone stops because of one session."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Incidente: identificar, conter, erradicar, recuperar, aprender. A ação é proporcional (só o afetado), a evidência é guardada antes da limpeza e ninguém é culpado sem prova. Falso positivo provável se verifica e se registra.",
+  "en": "Incident: identify, contain, eradicate, recover, learn. The action is proportional (only what's affected), evidence is kept before clean-up and nobody is blamed without proof. A likely false positive gets verified and recorded."
+ }
+}

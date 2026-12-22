@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "projeto": false,
+ "projeto": true,
  "mundos": [
   {
    "numero": "01",
@@ -129,6 +129,38 @@
     "o-formulario-da-oficina",
     "contar-sem-rastrear"
    ]
+  },
+  {
+   "numero": "09",
+   "nome": "Response",
+   "tema": {
+    "pt": "Triagem, contenção e recuperação",
+    "en": "Triage, containment and recovery"
+   },
+   "resumo": {
+    "pt": "Responder na medida, preservar evidência e voltar ao ar sem trazer o problema junto.",
+    "en": "Respond in proportion, preserve evidence and get back online without bringing the problem along."
+   },
+   "missoes": [
+    "a-sessao-suspeita",
+    "de-volta-ao-ar"
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Resilience",
+   "tema": {
+    "pt": "Plano defensivo e continuidade",
+    "en": "Defensive plan and continuity"
+   },
+   "resumo": {
+    "pt": "Religar na ordem certa, ensaiar o plano e escrever o risco que sobra.",
+    "en": "Switch back on in the right order, rehearse the plan and write down the risk that remains."
+   },
+   "missoes": [
+    "a-ordem-de-religar",
+    "o-teste-de-mesa"
+   ]
   }
  ],
  "atos": [
@@ -195,22 +227,5 @@
    ]
   }
  ],
- "futuros": [
-  {
-   "numero": "09",
-   "nome": "Response",
-   "tema": {
-    "pt": "Triagem, contenção e recuperação",
-    "en": "Triage, containment and recovery"
-   }
-  },
-  {
-   "numero": "10",
-   "nome": "Resilience",
-   "tema": {
-    "pt": "Plano defensivo e continuidade",
-    "en": "Defensive plan and continuity"
-   }
-  }
- ]
+ "futuros": []
 }

@@ -816,3 +816,12 @@ html[lang="en"] .bancada-corpo::after { content: "DEFENCE CONSOLE"; }
 .mk-trechos li.certo label, .mk-lista li.certo label { border-color: rgba(155, 209, 90, .6); background: var(--verde-fundo); }
 .mk-trechos li.errado label, .mk-lista li.errado label { border-color: var(--erro); }
 .mk-mensagem { padding: 0; }
+.proj-rubrica th, .proj-rubrica td { white-space: normal; } .proj-rubrica td.num { white-space: nowrap; }
+/* projeto final: perguntas em fluxo, sem caixa dentro de caixa */
+.cartao.proj-criterio { font: inherit; letter-spacing: normal; text-transform: none; color: inherit; }
+.cartao.proj-criterio > h2 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cartao.proj-criterio > h2::before { content: "//"; font: 600 .8em var(--mono); color: var(--verde-txt); }
+.proj-pergunta { background: none; border: 0; border-top: 1px dashed var(--linha); padding: 16px 0 6px; margin: 8px 0 0; }
+.proj-pergunta .pergunta-final { font-size: 1.05rem; }
+.cartao.dossie { border-left: 3px solid var(--ambar); }
+.cartao.dossie li { margin-bottom: 6px; }

@@ -1,0 +1,548 @@
+{
+ "id": "a-ordem-de-religar",
+ "mundo": "10",
+ "quem": "volt",
+ "titulo": {
+  "pt": "A ordem de religar",
+  "en": "The order of switching back on"
+ },
+ "seo": {
+  "slug": "plano-de-continuidade-de-negocios",
+  "titulo": {
+   "pt": "Plano de continuidade: o que religar primeiro depois de uma pane (aula grátis)",
+   "en": "Continuity plan: what to switch back on first after an outage (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a montar um plano de continuidade simples: dependências entre serviços, ordem de restauração, responsáveis e o que a organização faz enquanto o sistema está fora.",
+   "en": "Learn to build a simple continuity plan: dependencies between services, restoration order, owners and what the organisation does while the system is down."
+  }
+ },
+ "abertura": {
+  "pt": "Uma queda de energia apagou o centro de dados da Trilha Lúmen. A luz voltou, mas ninguém sabe o que ligar primeiro. O Volt decide escrever, de uma vez, o plano que faltava.",
+  "en": "A power cut shut down Trilha Lúmen's data centre. Power is back, but nobody knows what to switch on first. Volt decides to write, once and for all, the missing plan."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Serviços dependem uns dos outros. O portal precisa do login, o login precisa do banco de dados. Religar na ordem errada faz tudo parecer quebrado. Por isso o plano começa pelo **mapa de dependências** e define a **ordem de restauração**.",
+    "en": "Services depend on each other. The portal needs sign-in, sign-in needs the database. Switching on in the wrong order makes everything look broken. That's why the plan starts with a **dependency map** and sets the **restoration order**."
+   },
+   {
+    "pt": "Um plano de continuidade responde, para cada serviço crítico: **quem é o responsável**, **quanto tempo pode ficar fora**, **o que se faz enquanto está fora** (o plano B manual) e **como saber que voltou**. Plano bom é curto, impresso e treinado.",
+    "en": "A continuity plan answers, for each critical service: **who owns it**, **how long it can be down**, **what to do while it's down** (the manual plan B) and **how to know it's back**. A good plan is short, printed and rehearsed."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dependência",
+     "en": "Dependency"
+    },
+    "def": {
+     "pt": "Quando um serviço só funciona se outro estiver de pé.",
+     "en": "When one service only works if another is up."
+    },
+    "dia": {
+     "pt": "A geladeira depende da energia; o gelo depende da geladeira.",
+     "en": "The fridge depends on power; the ice depends on the fridge."
+    },
+    "cidade": {
+     "pt": "O portal de boletins depende do login, que depende do banco de dados.",
+     "en": "The report-card portal depends on sign-in, which depends on the database."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Continuidade",
+     "en": "Continuity"
+    },
+    "def": {
+     "pt": "Manter o essencial funcionando, mesmo de forma manual, enquanto o sistema não volta.",
+     "en": "Keeping the essentials running, even manually, until the system is back."
+    },
+    "dia": {
+     "pt": "Sem luz, a padaria anota as vendas no caderno.",
+     "en": "Without power, the bakery writes sales down in a notebook."
+    },
+    "cidade": {
+     "pt": "Sem o portal, a chamada é feita em papel e lançada depois.",
+     "en": "Without the portal, the register is taken on paper and entered later."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Tempo máximo fora",
+     "en": "Maximum downtime"
+    },
+    "def": {
+     "pt": "Quanto tempo um serviço pode ficar parado antes de o prejuízo ficar inaceitável. Define a prioridade.",
+     "en": "How long a service can be down before the harm becomes unacceptable. It sets the priority."
+    },
+    "dia": {
+     "pt": "A geladeira aguenta algumas horas; o freezer, um pouco mais.",
+     "en": "The fridge lasts a few hours; the freezer, a bit longer."
+    },
+    "cidade": {
+     "pt": "O login aguenta 1 hora; o mural, 2 dias.",
+     "en": "Sign-in can take 1 hour; the notice board, 2 days."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Na clínica: agenda online depende do banco; o banco depende da rede interna.",
+    "en": "At the clinic: the online schedule depends on the database; the database depends on the internal network."
+   },
+   "passos": [
+    {
+     "pt": "Religar a **rede** primeiro.",
+     "en": "Switch the **network** on first."
+    },
+    {
+     "pt": "Depois o **banco**, e conferir.",
+     "en": "Then the **database**, and check it."
+    },
+    {
+     "pt": "Por fim a **agenda**. Enquanto isso, a recepção usa a lista impressa do dia.",
+     "en": "Finally the **schedule**. Meanwhile, reception uses the day's printed list."
+    }
+   ],
+   "conclusao": {
+    "pt": "Primeiro o que os outros precisam; o plano B mantém a clínica atendendo.",
+    "en": "First what the others need; plan B keeps the clinic seeing patients."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O login depende do banco de dados. Qual religar primeiro?",
+    "en": "Sign-in depends on the database. Which do you switch on first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O banco de dados",
+      "en": "The database"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sem ele, o login não tem onde conferir as contas.",
+      "en": "Right: without it, sign-in has nowhere to check accounts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O login, porque é o que as pessoas veem",
+      "en": "Sign-in, because it's what people see"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem o banco, o login sobe e não funciona.",
+      "en": "Without the database, sign-in comes up and doesn't work."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Mapa de dependências da escola: o **portal de boletins** e o **mural** usam o **login**; o login usa o **banco de dados**; o banco precisa da **rede interna**.",
+     "en": "School dependency map: the **report-card portal** and the **notice board** use **sign-in**; sign-in uses the **database**; the database needs the **internal network**."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Serviços da Trilha Lúmen e tempo máximo fora (fictício)",
+     "en": "Trilha Lúmen services and maximum downtime (fictional)"
+    },
+    "colunas": [
+     {
+      "pt": "serviço",
+      "en": "service"
+     },
+     {
+      "pt": "depende de",
+      "en": "depends on"
+     },
+     {
+      "pt": "tempo máximo fora",
+      "en": "maximum downtime"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Rede interna",
+       "en": "Internal network"
+      },
+      {
+       "pt": "—",
+       "en": "—"
+      },
+      {
+       "pt": "30 min",
+       "en": "30 min"
+      }
+     ],
+     [
+      {
+       "pt": "Banco de dados",
+       "en": "Database"
+      },
+      {
+       "pt": "rede interna",
+       "en": "internal network"
+      },
+      {
+       "pt": "1 h",
+       "en": "1 h"
+      }
+     ],
+     [
+      {
+       "pt": "Login",
+       "en": "Sign-in"
+      },
+      {
+       "pt": "banco de dados",
+       "en": "database"
+      },
+      {
+       "pt": "1 h",
+       "en": "1 h"
+      }
+     ],
+     [
+      {
+       "pt": "Portal de boletins",
+       "en": "Report-card portal"
+      },
+      {
+       "pt": "login",
+       "en": "sign-in"
+      },
+      {
+       "pt": "4 h",
+       "en": "4 h"
+      }
+     ],
+     [
+      {
+       "pt": "Mural de avisos",
+       "en": "Notice board"
+      },
+      {
+       "pt": "login",
+       "en": "sign-in"
+      },
+      {
+       "pt": "2 dias",
+       "en": "2 days"
+      }
+     ]
+    ]
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O portal de boletins é o mais usado. Ele deve ser o primeiro a religar?",
+     "en": "The report-card portal is the most used. Should it be switched on first?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, é o que mais importa",
+      "en": "Yes, it matters most"
+     },
+     {
+      "pt": "Não, ele depende de outros que vêm antes",
+      "en": "No, it depends on others that come first"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Sem rede, banco e login, o portal não funciona, por mais importante que seja.",
+     "en": "Without network, database and sign-in, the portal doesn't work, however important it is."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Ordem de restauração",
+     "en": "Restoration order"
+    },
+    "instrucao": {
+     "pt": "Use as setas: o primeiro a religar no topo.",
+     "en": "Use the arrows: the first to switch on at the top."
+    },
+    "topo": {
+     "pt": "Religar primeiro",
+     "en": "Switch on first"
+    },
+    "fim": {
+     "pt": "Religar por último",
+     "en": "Switch on last"
+    },
+    "itens": [
+     {
+      "id": "mural",
+      "texto": {
+       "pt": "Mural de avisos",
+       "en": "Notice board"
+      },
+      "detalhe": {
+       "pt": "pode ficar 2 dias fora",
+       "en": "can be down 2 days"
+      }
+     },
+     {
+      "id": "login",
+      "texto": {
+       "pt": "Login",
+       "en": "Sign-in"
+      }
+     },
+     {
+      "id": "portal",
+      "texto": {
+       "pt": "Portal de boletins",
+       "en": "Report-card portal"
+      },
+      "detalhe": {
+       "pt": "pode ficar 4 h fora",
+       "en": "can be down 4 h"
+      }
+     },
+     {
+      "id": "rede",
+      "texto": {
+       "pt": "Rede interna",
+       "en": "Internal network"
+      }
+     },
+     {
+      "id": "banco",
+      "texto": {
+       "pt": "Banco de dados",
+       "en": "Database"
+      }
+     }
+    ],
+    "ordem": [
+     "rede",
+     "banco",
+     "login",
+     "portal",
+     "mural"
+    ],
+    "dica": {
+     "pt": "Comece pelo que não depende de ninguém.",
+     "en": "Start with what depends on nothing."
+    },
+    "fbOk": {
+     "pt": "Rede, banco, login, portal (4 h) e mural (2 dias).",
+     "en": "Network, database, sign-in, portal (4 h) and board (2 days)."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Siga as setas de dependência ao contrário: quem não depende de ninguém vem primeiro.",
+     "en": "Follow the dependency arrows backwards: whatever depends on nothing comes first."
+    },
+    {
+     "pt": "Portal e mural dependem do mesmo login; desempate pelo tempo máximo fora.",
+     "en": "Portal and board depend on the same sign-in; break the tie with the maximum downtime."
+    },
+    {
+     "pt": "Exemplo resolvido: rede → banco → login → portal → mural.",
+     "en": "Worked example: network → database → sign-in → portal → board."
+    }
+   ],
+   "regra": {
+    "pt": "Restaure na ordem das dependências; entre iguais, primeiro o que aguenta menos tempo fora.",
+    "en": "Restore in dependency order; among equals, first whatever can stand the least downtime."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "O plano tem uma linha para o portal de boletins. Falta escolher o que vai nela.",
+     "en": "The plan has a line for the report-card portal. What goes in it still needs choosing."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual linha está completa?",
+     "en": "Which line is complete?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Portal: importante. Religar rápido.”",
+       "en": "“Portal: important. Switch on fast.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não diz quem cuida, quanto tempo aguenta, o que fazer enquanto isso nem como saber que voltou.",
+       "en": "It doesn't say who owns it, how long it can last, what to do meanwhile or how to know it's back."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Portal · responsável: Volt (reserva: Lia) · até 4 h fora · enquanto isso: boletins impressos na secretaria · voltou quando: 3 alunos de teste abrem o próprio boletim e mais ninguém”",
+       "en": "“Portal · owner: Volt (backup: Lia) · up to 4 h down · meanwhile: printed report cards at the office · back when: 3 test students open their own report card and no one else's”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: responsável com reserva, limite, plano B e critério de volta que inclui a autorização.",
+       "en": "Right: an owner with a backup, a limit, a plan B and a back-online test that includes authorisation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Portal · ligar para o fornecedor”",
+       "en": "“Portal · call the supplier”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Fornecedor ajuda, mas o plano precisa dizer quem decide e como a escola segue enquanto isso.",
+       "en": "The supplier helps, but the plan must say who decides and how the school carries on meanwhile."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quatro perguntas: quem? quanto tempo? e enquanto isso? como saber que voltou?",
+     "en": "Four questions: who? how long? and meanwhile? how do we know it's back?"
+    },
+    {
+     "pt": "Uma pessoa só é um risco: e se ela estiver de férias?",
+     "en": "A single person is a risk: what if they're on holiday?"
+    },
+    {
+     "pt": "Exemplo resolvido: responsável e reserva, 4 h, boletins impressos, teste com 3 alunos vendo só o próprio.",
+     "en": "Worked example: owner and backup, 4 h, printed report cards, test with 3 students seeing only their own."
+    }
+   ],
+   "regra": {
+    "pt": "Cada serviço crítico no plano: responsável e reserva, tempo máximo fora, plano B e critério de volta.",
+    "en": "Every critical service in the plan: owner and backup, maximum downtime, plan B and back-online criterion."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "Sua família quer um plano para quando a internet de casa cair num dia de prova online do seu irmão.",
+    "en": "Your family wants a plan for when the home internet goes down on your brother's online exam day."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual plano segue a mesma lógica?",
+    "en": "Which plan follows the same logic?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Torcer para não cair",
+      "en": "Hope it doesn't go down"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso não é plano.",
+      "en": "That isn't a plan."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Plano B: roteear do celular de um adulto (testado antes); responsável: quem estiver em casa; aviso à escola por telefone se tudo falhar",
+      "en": "Plan B: tether from an adult's phone (tested beforehand); owner: whoever is home; call the school if everything fails"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: alternativa testada, responsável e comunicação.",
+      "en": "Right: a tested alternative, an owner and communication."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Comprar uma segunda internet só por garantia",
+      "en": "Buy a second internet line just in case"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser exagero para o risco; e ainda falta quem faz o quê.",
+      "en": "That may be overkill for the risk; and it still lacks who does what."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é o plano B, e ele já foi testado?",
+    "en": "What's plan B, and has it been tested?"
+   },
+   {
+    "pt": "Quem faz o quê na hora?",
+    "en": "Who does what at the time?"
+   },
+   {
+    "pt": "Exemplo resolvido: celular roteando (testado), quem está em casa liga, escola avisada se falhar.",
+    "en": "Worked example: tethering phone (tested), whoever is home sets it up, school told if it fails."
+   }
+  ],
+  "regra": {
+   "pt": "Plano de continuidade, até em casa: alternativa testada, responsável e comunicação.",
+   "en": "A continuity plan, even at home: a tested alternative, an owner and communication."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "O portal depende do login, que depende do banco. Qual a ordem para religar?",
+    "en": "The portal depends on sign-in, which depends on the database. What's the order to switch on?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Banco, login, portal",
+       "en": "Database, sign-in, portal"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: na ordem das dependências.",
+       "en": "Right: in dependency order."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Portal, login, banco",
+       "en": "Portal, sign-in, database"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ao contrário: o portal sobe sem ter onde se apoiar.",
+       "en": "Backwards: the portal comes up with nothing to stand on."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Religue na ordem das dependências; entre iguais, primeiro o que aguenta menos tempo fora. Cada serviço crítico tem responsável e reserva, tempo máximo fora, plano B e critério de volta. Plano bom é curto, impresso e treinado.",
+  "en": "Switch back on in dependency order; among equals, first whatever can stand the least downtime. Each critical service has an owner and backup, maximum downtime, plan B and a back-online criterion. A good plan is short, printed and rehearsed."
+ }
+}

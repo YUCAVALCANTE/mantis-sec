@@ -28,9 +28,10 @@ sys.path.insert(0, str(RAIZ / "ferramentas"))
 from textos import P  # noqa: E402
 from missoes_1a4 import MUNDOS_1A4, MISSOES_1A4  # noqa: E402
 from missoes_5a8 import MUNDOS_5A8, MISSOES_5A8  # noqa: E402
+from missoes_9a10 import MUNDOS_9A10, MISSOES_9A10  # noqa: E402
 
-MUNDOS = list(MUNDOS_1A4) + list(MUNDOS_5A8)
-MISSOES = list(MISSOES_1A4) + list(MISSOES_5A8)
+MUNDOS = list(MUNDOS_1A4) + list(MUNDOS_5A8) + list(MUNDOS_9A10)
+MISSOES = list(MISSOES_1A4) + list(MISSOES_5A8) + list(MISSOES_9A10)
 try:
     from projeto_final import PROJETO  # noqa: E402
 except ImportError:

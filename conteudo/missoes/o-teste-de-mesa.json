@@ -1,0 +1,484 @@
+{
+ "id": "o-teste-de-mesa",
+ "mundo": "10",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "O teste de mesa",
+  "en": "The tabletop exercise"
+ },
+ "seo": {
+  "slug": "exercicio-de-mesa-seguranca-lacunas-e-riscos-residuais",
+  "titulo": {
+   "pt": "Exercício de mesa em segurança: achar lacunas e riscos residuais no plano (aula grátis)",
+   "en": "Security tabletop exercise: finding gaps and residual risks in the plan (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a revisar um plano de defesa em grupo, sem desligar nada: achar lacunas, priorizar correções e escrever os riscos que continuam.",
+   "en": "Learn to review a defence plan as a group, without switching anything off: find gaps, prioritise fixes and write down the risks that remain."
+  }
+ },
+ "abertura": {
+  "pt": "Sexta à tarde, sala de reuniões, café. Ninguém desliga nada: a equipe só imagina um ataque e percorre o plano, linha por linha, para ver onde ele quebra. O Mantis conduz o teste de mesa.",
+  "en": "Friday afternoon, meeting room, coffee. Nobody switches anything off: the team just imagines an attack and walks through the plan, line by line, to see where it breaks. Mantis runs the tabletop exercise."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **teste de mesa** é ensaiar um incidente conversando: “se a wiki for embaralhada amanhã, o que fazemos?”. Ele revela **lacunas**: coisas que o plano supõe e que não são verdade (o backup que nunca foi testado, a senha que só uma pessoa sabe).",
+    "en": "A **tabletop exercise** is rehearsing an incident by talking: “if the wiki gets scrambled tomorrow, what do we do?”. It reveals **gaps**: things the plan assumes that aren't true (the backup never tested, the password only one person knows)."
+   },
+   {
+    "pt": "Nenhum plano zera o risco. O que sobra depois dos controles é o **risco residual**, e ele deve ser **escrito**, com o porquê de ter sido aceito e quando será revisto. Esconder o risco residual não o faz desaparecer.",
+    "en": "No plan reduces risk to zero. What remains after the controls is **residual risk**, and it must be **written down**, with why it was accepted and when it'll be reviewed. Hiding residual risk doesn't make it go away."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Teste de mesa",
+     "en": "Tabletop exercise"
+    },
+    "def": {
+     "pt": "Ensaio conversado de um incidente, sem mexer nos sistemas, para testar o plano e as pessoas.",
+     "en": "A talked-through rehearsal of an incident, without touching the systems, to test the plan and the people."
+    },
+    "dia": {
+     "pt": "Simulado de incêndio feito no papel antes do simulado de verdade.",
+     "en": "A fire drill done on paper before the real drill."
+    },
+    "cidade": {
+     "pt": "“A wiki foi embaralhada: quem liga para quem?”",
+     "en": "“The wiki was scrambled: who calls whom?”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Lacuna",
+     "en": "Gap"
+    },
+    "def": {
+     "pt": "Diferença entre o que o plano supõe e o que existe de fato.",
+     "en": "The difference between what the plan assumes and what actually exists."
+    },
+    "dia": {
+     "pt": "O extintor está no plano, mas venceu.",
+     "en": "The extinguisher is in the plan, but it's expired."
+    },
+    "cidade": {
+     "pt": "O plano diz “restaurar o backup”, mas ninguém nunca restaurou.",
+     "en": "The plan says “restore the backup”, but nobody has ever restored one."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Risco residual",
+     "en": "Residual risk"
+    },
+    "def": {
+     "pt": "O risco que continua depois dos controles. É aceito de forma consciente, escrito e revisto.",
+     "en": "The risk that remains after the controls. It's accepted knowingly, written down and reviewed."
+    },
+    "dia": {
+     "pt": "Mesmo com cinto e airbag, dirigir tem algum risco.",
+     "en": "Even with a seatbelt and airbag, driving carries some risk."
+    },
+    "cidade": {
+     "pt": "Mesmo com segundo fator, um golpe muito bem feito ainda pode enganar alguém.",
+     "en": "Even with a second factor, a very good scam can still fool someone."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Teste de mesa na clínica: “o sistema de agenda caiu às 8h de segunda”.",
+    "en": "Tabletop at the clinic: “the scheduling system went down at 8 a.m. on Monday”."
+   },
+   "passos": [
+    {
+     "pt": "Plano diz: usar a lista impressa. **Pergunta:** quem imprime, e quando? Ninguém sabe: **lacuna**.",
+     "en": "The plan says: use the printed list. **Question:** who prints it, and when? Nobody knows: **gap**."
+    },
+    {
+     "pt": "Correção: a recepção imprime a lista do dia seguinte todo fim de tarde.",
+     "en": "Fix: reception prints the next day's list every late afternoon."
+    },
+    {
+     "pt": "Risco residual: se cair no meio do dia, os agendamentos novos daquele dia ficam no caderno. Aceito e escrito.",
+     "en": "Residual risk: if it goes down mid-day, that day's new bookings go in the notebook. Accepted and written down."
+    }
+   ],
+   "conclusao": {
+    "pt": "O teste de mesa barato evita a surpresa cara.",
+    "en": "The cheap tabletop prevents the expensive surprise."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Depois de todos os controles, o risco da escola…",
+    "en": "After all the controls, the school's risk…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Vira zero",
+      "en": "Becomes zero"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nenhum controle é perfeito. Sempre sobra algum risco.",
+      "en": "No control is perfect. Some risk always remains."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Diminui, e o que sobra é escrito como risco residual",
+      "en": "Goes down, and what remains is written down as residual risk"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: aceito de forma consciente e revisto.",
+      "en": "Right: knowingly accepted and reviewed."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Cenário do teste: “segunda, 7h, a wiki amanhece embaralhada e o Volt está de férias”. Marque as **lacunas** do plano atual.",
+     "en": "Exercise scenario: “Monday, 7 a.m., the wiki wakes up scrambled and Volt is on holiday”. Flag the plan's current **gaps**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "“Só o Volt sabe a senha de administrador” é uma lacuna mesmo que o Volt seja de confiança?",
+     "en": "Is “only Volt knows the admin password” a gap even if Volt is trustworthy?"
+    },
+    "opcoes": [
+     {
+      "pt": "Não, o Volt é de confiança",
+      "en": "No, Volt is trustworthy"
+     },
+     {
+      "pt": "Sim, ele pode não estar disponível",
+      "en": "Yes, he may not be available"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A questão não é confiança, é disponibilidade: no cenário, ele está de férias.",
+     "en": "It's not about trust, it's about availability: in the scenario, he's on holiday."
+    }
+   },
+   "bancada": {
+    "tipo": "marcar",
+    "estilo": "lista",
+    "titulo": {
+     "pt": "Plano de defesa da Trilha Lúmen (revisão)",
+     "en": "Trilha Lúmen defence plan (review)"
+    },
+    "instrucao": {
+     "pt": "Marque as linhas que são lacunas e confira.",
+     "en": "Flag the lines that are gaps and check."
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "Backup diário da wiki, guardado em outro serviço",
+       "en": "Daily wiki backup, kept on another service"
+      },
+      "detalhe": {
+       "pt": "nunca foi restaurado num teste",
+       "en": "never restored in a test"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Senha de administrador do domínio da escola",
+       "en": "School domain administrator password"
+      },
+      "detalhe": {
+       "pt": "só o Volt sabe; está na cabeça dele",
+       "en": "only Volt knows it; it's in his head"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Lista de contatos de emergência",
+       "en": "Emergency contact list"
+      },
+      "detalhe": {
+       "pt": "última revisão há três anos",
+       "en": "last reviewed three years ago"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Segundo fator para todos os professores",
+       "en": "Second factor for all teachers"
+      },
+      "detalhe": {
+       "pt": "ligado e conferido mês passado",
+       "en": "on and checked last month"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Controle em dia: não é lacuna.",
+       "en": "An up-to-date control: not a gap."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Roteiro de resposta a sessão suspeita",
+       "en": "Suspicious session response playbook"
+      },
+      "detalhe": {
+       "pt": "impresso e treinado no semestre",
+       "en": "printed and rehearsed this term"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Treinado e impresso: ponto forte.",
+       "en": "Rehearsed and printed: a strength."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Regras por linha no banco de dados",
+       "en": "Row rules in the database"
+      },
+      "detalhe": {
+       "pt": "ligadas; testadas como visitante",
+       "en": "on; tested as a visitor"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Ligadas e testadas: ok.",
+       "en": "On and tested: fine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Proteção contra envio de segredos ao repositório",
+       "en": "Protection against pushing secrets to the repository"
+      },
+      "detalhe": {
+       "pt": "ligada só em um dos três repositórios",
+       "en": "on in only one of the three repositories"
+      },
+      "certo": true
+     }
+    ],
+    "fbOk": {
+     "pt": "Quatro lacunas: backup sem teste, senha numa cabeça só, contatos velhos e proteção de segredos em só um repositório.",
+     "en": "Four gaps: untested backup, a password in one head, old contacts and secret protection in only one repository."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada linha: ela funcionaria no cenário de segunda às 7h, com o Volt fora?",
+     "en": "For each line: would it work in the Monday 7 a.m. scenario, with Volt away?"
+    },
+    {
+     "pt": "“Nunca testado”, “só uma pessoa”, “há três anos” e “só em um” são sinais de lacuna.",
+     "en": "“Never tested”, “only one person”, “three years ago” and “only in one” are signs of a gap."
+    },
+    {
+     "pt": "Exemplo resolvido: lacunas = backup sem teste, senha só do Volt, contatos de 3 anos, proteção em 1 de 3 repositórios.",
+     "en": "Worked example: gaps = untested backup, Volt-only password, 3-year-old contacts, protection in 1 of 3 repositories."
+    }
+   ],
+   "regra": {
+    "pt": "Teste de mesa acha lacunas: o que nunca foi testado, o que depende de uma pessoa só, o que está velho ou pela metade.",
+    "en": "A tabletop finds gaps: what was never tested, what depends on one person, what's old or half-done."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Depois de corrigir as lacunas, a Íris escreve a última seção do plano: **riscos residuais**.",
+     "en": "After fixing the gaps, Íris writes the plan's last section: **residual risks**."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual texto está certo?",
+     "en": "Which text is right?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Com as correções, a escola está 100% segura.”",
+       "en": "“With the fixes, the school is 100% secure.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Promessa impossível, e perigosa: faz todos baixarem a guarda.",
+       "en": "An impossible promise, and a dangerous one: it makes everyone drop their guard."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Riscos que continuam: golpe muito convincente ainda pode enganar alguém; o backup diário perde até 24 h de trabalho. Aceitos pela direção em março; revisão em setembro ou após qualquer incidente.”",
+       "en": "“Remaining risks: a very convincing scam can still fool someone; the daily backup loses up to 24 h of work. Accepted by leadership in March; review in September or after any incident.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: risco nomeado, aceito por quem decide e com data de revisão.",
+       "en": "Right: named risk, accepted by whoever decides and with a review date."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Não há riscos residuais relevantes.”",
+       "en": "“There are no relevant residual risks.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sempre há; não escrever só esconde.",
+       "en": "There always are; not writing them down just hides them."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Um plano honesto diz o que ainda pode dar errado.",
+     "en": "An honest plan says what can still go wrong."
+    },
+    {
+     "pt": "Quem aceita o risco? Quando ele será revisto?",
+     "en": "Who accepts the risk? When will it be reviewed?"
+    },
+    {
+     "pt": "Exemplo resolvido: listar os riscos que ficam, quem aceitou e quando revisar.",
+     "en": "Worked example: list the remaining risks, who accepted them and when to review."
+    }
+   ],
+   "regra": {
+    "pt": "Risco residual se escreve: o que sobra, quem aceitou e quando revisar.",
+    "en": "Residual risk gets written down: what remains, who accepted it and when to review."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "mantis",
+  "pergunta": [
+   {
+    "pt": "Seu grupo de faculdade guarda o trabalho final só no computador de uma colega, e a entrega é em duas semanas.",
+    "en": "Your university group keeps the final project only on one classmate's computer, and it's due in two weeks."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Num teste de mesa rápido, qual é a lacuna principal e a correção?",
+    "en": "In a quick tabletop, what's the main gap and the fix?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lacuna: tudo depende de um computador e de uma pessoa. Correção: cópia compartilhada com versões, conferida por mais alguém",
+      "en": "Gap: everything depends on one computer and one person. Fix: a shared copy with versions, checked by someone else"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: tirar o ponto único de falha e testar que a cópia abre.",
+      "en": "Right: remove the single point of failure and test that the copy opens."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: a colega é responsável",
+      "en": "None: the classmate is responsible"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Confiança não protege contra computador quebrado ou roubado.",
+      "en": "Trust doesn't protect against a broken or stolen computer."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Lacuna: o tema do trabalho",
+      "en": "Gap: the project's topic"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é conteúdo, não continuidade.",
+      "en": "That's content, not continuity."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que acontece se aquele computador quebrar amanhã?",
+    "en": "What happens if that computer breaks tomorrow?"
+   },
+   {
+    "pt": "Ponto único de falha é lacuna, mesmo com gente de confiança.",
+    "en": "A single point of failure is a gap, even with trustworthy people."
+   },
+   {
+    "pt": "Exemplo resolvido: cópia compartilhada com histórico de versões, aberta por outra pessoa do grupo.",
+    "en": "Worked example: a shared copy with version history, opened by another group member."
+   }
+  ],
+  "regra": {
+   "pt": "Ponto único de falha é lacuna: duplique e teste a cópia.",
+   "en": "A single point of failure is a gap: duplicate it and test the copy."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "O que é um teste de mesa?",
+    "en": "What is a tabletop exercise?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ensaiar um incidente conversando, sem mexer nos sistemas",
+       "en": "Rehearsing an incident by talking, without touching the systems"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: barato e revelador.",
+       "en": "Right: cheap and revealing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desligar os servidores para ver o que acontece",
+       "en": "Switching off the servers to see what happens"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria um teste real, com risco de parar a escola.",
+       "en": "That would be a live test, with the risk of stopping the school."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Teste de mesa: ensaiar conversando e achar lacunas (nunca testado, uma pessoa só, velho, pela metade). Nenhum plano zera o risco: o residual se escreve, com quem aceitou e quando revisar.",
+  "en": "Tabletop exercise: rehearse by talking and find gaps (never tested, one person only, old, half-done). No plan zeroes risk: residual risk gets written down, with who accepted it and when to review."
+ }
+}
