@@ -1,0 +1,485 @@
+{
+ "id": "a-mensagem-do-diretor",
+ "mundo": "06",
+ "quem": "iris",
+ "titulo": {
+  "pt": "A mensagem do diretor",
+  "en": "The principal's message"
+ },
+ "seo": {
+  "slug": "como-identificar-phishing",
+  "titulo": {
+   "pt": "Como identificar phishing: sinais de golpe em e-mails e mensagens (aula grátis)",
+   "en": "How to spot phishing: scam signs in emails and messages (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda os sinais de um e-mail de phishing (urgência, remetente parecido, pedido incomum, link disfarçado) e como confirmar por um canal seguro.",
+   "en": "Learn the signs of a phishing email (urgency, lookalike sender, unusual request, disguised link) and how to confirm through a safe channel."
+  }
+ },
+ "abertura": {
+  "pt": "Sexta, 17h48. A secretária da Trilha Lúmen recebe uma mensagem “do diretor” pedindo uma compra urgente. A Íris pega a mensagem para olhar com calma, que é tudo o que o golpista não quer.",
+  "en": "Friday, 5:48 p.m. The Trilha Lúmen secretary gets a message “from the principal” asking for an urgent purchase. Íris takes the message to look at it calmly, which is exactly what the scammer doesn't want."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Phishing** é a mensagem que se passa por alguém confiável para fazer você clicar, pagar ou entregar uma senha. Ele não ataca o computador: ataca a **pressa** e a **confiança**.",
+    "en": "**Phishing** is a message that poses as someone trustworthy to make you click, pay or hand over a password. It doesn't attack the computer: it attacks **haste** and **trust**."
+   },
+   {
+    "pt": "Os sinais se repetem: **urgência**, **segredo**, **pedido fora do comum**, **remetente parecido** com o verdadeiro e **link** que leva a outro lugar. A defesa é simples: confirmar por um **canal que você já conhece**, nunca pelo que a própria mensagem oferece.",
+    "en": "The signs repeat: **urgency**, **secrecy**, an **unusual request**, a **lookalike sender** and a **link** that leads somewhere else. The defence is simple: confirm through a **channel you already know**, never one the message itself offers."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Phishing",
+     "en": "Phishing"
+    },
+    "def": {
+     "pt": "Golpe por mensagem (e-mail, SMS, chat) que imita alguém confiável para obter clique, pagamento ou senha.",
+     "en": "A scam by message (email, SMS, chat) that imitates someone trustworthy to get a click, payment or password."
+    },
+    "dia": {
+     "pt": "“Seu pacote está retido, pague a taxa neste link.”",
+     "en": "“Your parcel is held, pay the fee at this link.”"
+    },
+    "cidade": {
+     "pt": "E-mail “do diretor” pedindo cartões-presente com urgência.",
+     "en": "An email “from the principal” urgently asking for gift cards."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Remetente parecido",
+     "en": "Lookalike sender"
+    },
+    "def": {
+     "pt": "Endereço quase igual ao verdadeiro: uma letra trocada, um domínio diferente no fim.",
+     "en": "An address almost identical to the real one: a swapped letter, a different domain at the end."
+    },
+    "dia": {
+     "pt": "banco-seguro.exemplo no lugar de bancoseguro.exemplo.",
+     "en": "bank-secure.example instead of banksecure.example."
+    },
+    "cidade": {
+     "pt": "diretoria@trilha-lumem.exemplo (com **m**) no lugar de trilha-lumen.exemplo.",
+     "en": "principal@trilha-lumem.exemplo (with an **m**) instead of trilha-lumen.exemplo."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Canal de confirmação",
+     "en": "Confirmation channel"
+    },
+    "def": {
+     "pt": "Um caminho que você já conhecia antes da mensagem: o telefone da agenda oficial, o app, falar pessoalmente.",
+     "en": "A route you already knew before the message: the phone number in the official directory, the app, talking in person."
+    },
+    "dia": {
+     "pt": "Ligar para o número do verso do cartão, não para o número do SMS.",
+     "en": "Calling the number on the back of your card, not the one in the SMS."
+    },
+    "cidade": {
+     "pt": "Ligar para o ramal do diretor que está no mural da escola.",
+     "en": "Calling the principal's extension listed on the school board."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "SMS: “Banco Cidade: sua conta será bloqueada hoje. Regularize em cidade-banco-seguro.exemplo/ativar”.",
+    "en": "SMS: “City Bank: your account will be blocked today. Fix it at city-bank-secure.example/activate”."
+   },
+   "passos": [
+    {
+     "pt": "**Urgência:** “hoje”.",
+     "en": "**Urgency:** “today”."
+    },
+    {
+     "pt": "**Link** para um endereço que não é o do banco.",
+     "en": "**Link** to an address that isn't the bank's."
+    },
+    {
+     "pt": "**Ação segura:** abrir o app do banco que você já tem, ou ligar para o número do cartão.",
+     "en": "**Safe action:** open the bank app you already have, or call the number on your card."
+    }
+   ],
+   "conclusao": {
+    "pt": "Você não precisa ter certeza de que é golpe: basta confirmar por fora antes de agir.",
+    "en": "You don't need to be sure it's a scam: just confirm outside the message before acting."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma mensagem pede sua senha “para manutenção”. Qual o melhor canal para confirmar?",
+    "en": "A message asks for your password “for maintenance”. What's the best channel to confirm?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Responder à própria mensagem",
+      "en": "Reply to the message itself"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se for golpe, quem responde é o golpista.",
+      "en": "If it's a scam, the scammer is the one who replies."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O telefone do suporte que já está na intranet ou no crachá",
+      "en": "The support number already on the intranet or your badge"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: um canal que você conhecia antes da mensagem.",
+      "en": "Right: a channel you knew before the message."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O número de telefone que vem na mensagem",
+      "en": "The phone number in the message"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse número também pode ser do golpista.",
+      "en": "That number may belong to the scammer too."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Aqui está a mensagem. Marque **cada trecho** que é sinal de risco. Nem tudo é.",
+     "en": "Here's the message. Flag **each part** that is a risk sign. Not everything is."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A mensagem tem o nome certo do diretor e o logo da escola. Isso torna ela mais confiável?",
+     "en": "The message has the principal's real name and the school logo. Does that make it more trustworthy?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, golpista não saberia o nome",
+      "en": "Yes, a scammer wouldn't know the name"
+     },
+     {
+      "pt": "Não, nome e logo são fáceis de copiar",
+      "en": "No, name and logo are easy to copy"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O nome está no site da escola e o logo também. Copiar é trivial; não prova nada.",
+     "en": "The name is on the school website and so is the logo. Copying is trivial; it proves nothing."
+    }
+   },
+   "bancada": {
+    "tipo": "marcar",
+    "estilo": "mensagem",
+    "titulo": {
+     "pt": "Mensagem recebida (simulada)",
+     "en": "Message received (simulated)"
+    },
+    "instrucao": {
+     "pt": "Marque os sinais de risco e confira.",
+     "en": "Flag the risk signs and check."
+    },
+    "cabecalho": [
+     [
+      {
+       "pt": "De",
+       "en": "From"
+      },
+      {
+       "pt": "Diretor Rui Prado <diretoria@trilha-lumem.exemplo>",
+       "en": "Principal Rui Prado <diretoria@trilha-lumem.exemplo>"
+      }
+     ],
+     [
+      {
+       "pt": "Assunto",
+       "en": "Subject"
+      },
+      {
+       "pt": "URGENTE e confidencial",
+       "en": "URGENT and confidential"
+      }
+     ]
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Remetente: trilha-lume**m**.exemplo",
+       "en": "Sender: trilha-lume**m**.exemplo"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "“Bom dia, Carla.”",
+       "en": "“Good morning, Carla.”"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Saudação com o nome é comum e fácil de imitar: não é sinal, nem é garantia.",
+       "en": "Greeting by name is common and easy to imitate: not a sign, nor a guarantee."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Preciso que compre 10 cartões-presente ainda hoje.”",
+       "en": "“I need you to buy 10 gift cards today.”"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "“Não comente com ninguém, é surpresa para a equipe.”",
+       "en": "“Don't mention it to anyone, it's a surprise for the team.”"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "“Estou em reunião e não posso atender ligação.”",
+       "en": "“I'm in a meeting and can't take calls.”"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "“Mande os códigos por foto respondendo este e-mail.”",
+       "en": "“Send the codes as a photo by replying to this email.”"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Logo da escola no fim da mensagem",
+       "en": "School logo at the end of the message"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Logo é imagem pública: copiar é fácil, não prova nada nem acusa nada.",
+       "en": "A logo is a public image: easy to copy, it proves nothing either way."
+      }
+     }
+    ],
+    "fbOk": {
+     "pt": "Cinco sinais: remetente parecido, pedido fora do comum, segredo, bloqueio da confirmação e resposta pelo próprio canal.",
+     "en": "Five signs: lookalike sender, unusual request, secrecy, blocking confirmation and replying through the same channel."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Leia o endereço letra por letra.",
+     "en": "Read the address letter by letter."
+    },
+    {
+     "pt": "Desconfie do que impede você de conferir: segredo e “não posso atender”.",
+     "en": "Distrust whatever stops you from checking: secrecy and “can't take calls”."
+    },
+    {
+     "pt": "Exemplo resolvido: domínio com m, cartões-presente, segredo, sem ligação, códigos por resposta. Nome e logo não são sinais.",
+     "en": "Worked example: domain with m, gift cards, secrecy, no calls, codes by reply. Name and logo aren't signs."
+    }
+   ],
+   "regra": {
+    "pt": "Sinais de phishing: urgência, segredo, pedido fora do comum, remetente parecido e bloqueio da confirmação.",
+    "en": "Phishing signs: urgency, secrecy, unusual request, lookalike sender and blocking confirmation."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A Carla ficou na dúvida. Se for mesmo o diretor, ela não quer atrapalhar.",
+     "en": "Carla is unsure. If it really is the principal, she doesn't want to get in the way."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a forma segura de confirmar?",
+     "en": "What's the safe way to confirm?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Responder ao e-mail perguntando “é você mesmo?”",
+       "en": "Reply to the email asking “is it really you?”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem responde é quem controla aquele endereço: o golpista dirá que sim.",
+       "en": "Whoever controls that address replies: the scammer will say yes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ligar para o ramal do diretor que está na lista oficial da escola, ou falar com a vice-diretora",
+       "en": "Call the principal's extension from the school's official list, or talk to the vice principal"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: canal que a Carla já conhecia, fora da mensagem.",
+       "en": "Right: a channel Carla already knew, outside the message."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comprar só metade dos cartões, por garantia",
+       "en": "Buy only half the cards, just in case"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Metade de um golpe ainda é golpe.",
+       "en": "Half a scam is still a scam."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O canal seguro existia **antes** da mensagem chegar?",
+     "en": "Did the safe channel exist **before** the message arrived?"
+    },
+    {
+     "pt": "Endereço, telefone e link da mensagem estão sob controle de quem mandou.",
+     "en": "The message's address, phone and link are controlled by the sender."
+    },
+    {
+     "pt": "Exemplo resolvido: ramal da lista oficial ou outra pessoa da diretoria.",
+     "en": "Worked example: the extension from the official list or someone else in leadership."
+    }
+   ],
+   "regra": {
+    "pt": "Confirme por um canal que você já conhecia, nunca pelo que a mensagem oferece.",
+    "en": "Confirm through a channel you already knew, never one the message offers."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Chega no seu celular, de um número novo: “Oi, é a mãe. Troquei de número. Pode fazer um Pix de R$ 800 agora? Te explico depois.”",
+    "en": "Your phone gets, from a new number: “Hi, it's Mum. I changed numbers. Can you send me R$ 800 now? I'll explain later.”"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer?",
+    "en": "What do you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Fazer o Pix: é a sua mãe",
+      "en": "Send it: it's your mum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Número novo + pressa + dinheiro é o roteiro clássico do golpe.",
+      "en": "New number + haste + money is the classic scam script."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ligar para o número antigo da sua mãe (ou alguém próximo) antes de qualquer coisa",
+      "en": "Call your mum's old number (or someone close) before anything else"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: confirma pelo canal que você já tinha.",
+      "en": "Right: confirm through the channel you already had."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pedir uma foto dela pelo número novo",
+      "en": "Ask the new number for a photo of her"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Fotos são fáceis de achar em redes sociais.",
+      "en": "Photos are easy to find on social media."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quais sinais aparecem: número novo, pressa, dinheiro?",
+    "en": "Which signs show up: new number, haste, money?"
+   },
+   {
+    "pt": "Que canal você já tinha antes dessa mensagem?",
+    "en": "What channel did you already have before this message?"
+   },
+   {
+    "pt": "Exemplo resolvido: ligar para o número antigo; se não atender, outro familiar.",
+    "en": "Worked example: call the old number; if no answer, another relative."
+   }
+  ],
+  "regra": {
+   "pt": "Número novo pedindo dinheiro com pressa: confirme pelo número antigo antes.",
+   "en": "New number asking for money in a hurry: confirm with the old number first."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "iris",
+   "pergunta": {
+    "pt": "O e-mail tem o nome certo do diretor e o logo da escola. Isso prova que é verdadeiro?",
+    "en": "The email has the principal's real name and the school logo. Does that prove it's genuine?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: nome e logo são públicos e fáceis de copiar",
+       "en": "No: name and logo are public and easy to copy"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: confirme pelo canal conhecido.",
+       "en": "Right: confirm through the known channel."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: golpista não teria essas informações",
+       "en": "Yes: a scammer wouldn't have that information"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estão no site da escola.",
+       "en": "They're on the school website."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Phishing ataca a pressa e a confiança. Sinais: urgência, segredo, pedido fora do comum, remetente parecido, link para outro lugar e bloqueio da confirmação. Nome e logo não provam nada. Confirme por um canal que você já conhecia.",
+  "en": "Phishing attacks haste and trust. Signs: urgency, secrecy, unusual request, lookalike sender, link elsewhere and blocking confirmation. Name and logo prove nothing. Confirm through a channel you already knew."
+ }
+}

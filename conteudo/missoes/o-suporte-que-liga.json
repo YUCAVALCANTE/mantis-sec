@@ -1,0 +1,494 @@
+{
+ "id": "o-suporte-que-liga",
+ "mundo": "06",
+ "quem": "volt",
+ "titulo": {
+  "pt": "O suporte que liga",
+  "en": "The support call"
+ },
+ "seo": {
+  "slug": "engenharia-social-golpe-do-falso-suporte",
+  "titulo": {
+   "pt": "Engenharia social e golpe do falso suporte: como se proteger (aula grátis)",
+   "en": "Social engineering and the fake support scam: how to protect yourself (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda por que nenhum suporte legítimo pede seu código de verificação, como funciona o golpe do falso suporte e o que fazer quando alguém liga pedindo acesso.",
+   "en": "Learn why no legitimate support asks for your verification code, how the fake support scam works and what to do when someone calls asking for access."
+  }
+ },
+ "abertura": {
+  "pt": "Na clínica Vila Sol, o telefone toca: “Aqui é do suporte de TI. Detectamos um problema na sua conta. Vou mandar um código por SMS, você me lê, tá?” A recepcionista Nina está quase lendo. O Volt chega a tempo.",
+  "en": "At the Vila Sol clinic, the phone rings: “This is IT support. We've detected a problem with your account. I'll send you a code by SMS, just read it back to me, OK?” Receptionist Nina is about to read it. Volt gets there in time."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Engenharia social** é convencer uma pessoa a abrir a porta por dentro. Em vez de quebrar a senha, o golpista pede: o código, o acesso remoto, a troca de conta bancária.",
+    "en": "**Social engineering** is getting a person to open the door from inside. Instead of cracking the password, the scammer asks: for the code, for remote access, for a bank account change."
+   },
+   {
+    "pt": "Algumas regras não têm exceção: **código de verificação não se fala para ninguém** (ele é a sua segunda chave). E pedidos que mexem em **dinheiro** ou **acesso** sempre se confirmam por outro canal, mesmo que pareçam vir de dentro.",
+    "en": "Some rules have no exceptions: **a verification code is never read out to anyone** (it's your second key). And requests that touch **money** or **access** are always confirmed another way, even when they seem to come from inside."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Engenharia social",
+     "en": "Social engineering"
+    },
+    "def": {
+     "pt": "Manipular pessoas (com pressa, autoridade, simpatia ou medo) para que façam o que o golpista quer.",
+     "en": "Manipulating people (with haste, authority, friendliness or fear) into doing what the scammer wants."
+    },
+    "dia": {
+     "pt": "Alguém de colete “da companhia de luz” pedindo para entrar.",
+     "en": "Someone in a “power company” vest asking to come in."
+    },
+    "cidade": {
+     "pt": "Ligação “do suporte” pedindo o código do SMS.",
+     "en": "A call “from support” asking for the SMS code."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Código de verificação",
+     "en": "Verification code"
+    },
+    "def": {
+     "pt": "Número temporário que prova que é você. Quem tem a senha e o código entra na conta.",
+     "en": "A temporary number that proves it's you. Whoever has the password and the code gets into the account."
+    },
+    "dia": {
+     "pt": "O código que o banco manda por SMS para confirmar um Pix.",
+     "en": "The code your bank texts to confirm a transfer."
+    },
+    "cidade": {
+     "pt": "O código de 6 dígitos do login da clínica.",
+     "en": "The clinic's 6-digit sign-in code."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Pretexto",
+     "en": "Pretext"
+    },
+    "def": {
+     "pt": "A história montada para justificar o pedido: problema na conta, auditoria, entrega, prêmio.",
+     "en": "The story built to justify the request: account problem, audit, delivery, prize."
+    },
+    "dia": {
+     "pt": "“Sou do banco e estou cancelando uma compra suspeita.”",
+     "en": "“I'm from the bank and I'm cancelling a suspicious purchase.”"
+    },
+    "cidade": {
+     "pt": "“Sou do suporte e vou corrigir um erro na sua conta.”",
+     "en": "“I'm from support and I'm fixing an error on your account.”"
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um fornecedor manda e-mail: “Mudamos de banco. Paguem a fatura deste mês na conta nova abaixo.”",
+    "en": "A supplier emails: “We changed banks. Pay this month's invoice to the new account below.”"
+   },
+   "passos": [
+    {
+     "pt": "Mexe em **dinheiro**: confirmar por outro canal.",
+     "en": "It touches **money**: confirm another way."
+    },
+    {
+     "pt": "Ligar para o contato do fornecedor que já está no cadastro, não para o do e-mail.",
+     "en": "Call the supplier contact already on file, not the one in the email."
+    },
+    {
+     "pt": "Só trocar a conta depois da confirmação, com registro de quem confirmou.",
+     "en": "Only change the account after confirmation, with a note of who confirmed."
+    }
+   ],
+   "conclusao": {
+    "pt": "A pergunta não é “parece verdade?”, e sim “esse pedido mexe em dinheiro ou acesso?”. Se mexe, confirma.",
+    "en": "The question isn't “does it look real?” but “does this request touch money or access?”. If it does, confirm."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O “suporte” pede o código que acabou de chegar por SMS. Você…",
+    "en": "“Support” asks for the code that just arrived by SMS. You…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lê o código, já que é do suporte",
+      "en": "Read the code out, since it's support"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Suporte legítimo nunca precisa do seu código: com ele, alguém entra na sua conta.",
+      "en": "Legitimate support never needs your code: with it, someone gets into your account."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não fala o código, desliga e avisa o suporte pelo canal oficial",
+      "en": "Don't say the code, hang up and alert support through the official channel"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: código não se compartilha, e o aviso ajuda a proteger os colegas.",
+      "en": "Right: codes aren't shared, and the alert helps protect colleagues."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fala só metade do código",
+      "en": "Read only half the code"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Qualquer pedaço ajuda o golpista. Não fale nada.",
+      "en": "Any piece helps the scammer. Say nothing."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O Volt montou um cartaz para a recepção. Ajude a separar os pedidos que chegam por telefone, e-mail ou chat.",
+     "en": "Volt is making a poster for reception. Help sort the requests that come in by phone, email or chat."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "“Instale este programa para o suporte acessar sua tela” deve ir em qual coluna?",
+     "en": "“Install this program so support can access your screen” goes in which column?"
+    },
+    "opcoes": [
+     {
+      "pt": "Pode seguir",
+      "en": "Go ahead"
+     },
+     {
+      "pt": "Confirmar por outro canal",
+      "en": "Confirm another way"
+     },
+     {
+      "pt": "Recusar sempre",
+      "en": "Always refuse"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O suporte de verdade às vezes precisa de acesso remoto. Por isso confirma: você abre o chamado pelo canal oficial, não quem ligou.",
+     "en": "Real support sometimes needs remote access. That's why you confirm: you open the ticket through the official channel, not the caller."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Cartaz da recepção",
+     "en": "Reception poster"
+    },
+    "instrucao": {
+     "pt": "Escolha a coluna de cada pedido e confira.",
+     "en": "Pick a column for each request and check."
+    },
+    "categorias": [
+     {
+      "id": "segue",
+      "texto": {
+       "pt": "Pode seguir",
+       "en": "Go ahead"
+      }
+     },
+     {
+      "id": "confirmar",
+      "texto": {
+       "pt": "Confirmar por outro canal",
+       "en": "Confirm another way"
+      }
+     },
+     {
+      "id": "nunca",
+      "texto": {
+       "pt": "Recusar sempre",
+       "en": "Always refuse"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "“Leia para mim o código que chegou por SMS.”",
+       "en": "“Read me the code that arrived by SMS.”"
+      },
+      "certa": "nunca",
+      "fb": {
+       "pt": "Código de verificação não se fala para ninguém, em nenhuma situação.",
+       "en": "A verification code is never read out, in any situation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Me passe sua senha para eu corrigir o erro.”",
+       "en": "“Give me your password so I can fix the error.”"
+      },
+      "certa": "nunca",
+      "fb": {
+       "pt": "Suporte de verdade troca a senha pelo sistema; nunca pede a sua.",
+       "en": "Real support resets passwords through the system; it never asks for yours."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Instale este programa para eu acessar sua tela.”",
+       "en": "“Install this program so I can access your screen.”"
+      },
+      "certa": "confirmar",
+      "fb": {
+       "pt": "Pode ser legítimo, mas só por chamado aberto por você no canal oficial.",
+       "en": "It may be legitimate, but only via a ticket you open through the official channel."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Mudamos de banco; pague a fatura na conta nova.”",
+       "en": "“We changed banks; pay the invoice to the new account.”"
+      },
+      "certa": "confirmar",
+      "fb": {
+       "pt": "Mexe em dinheiro: ligue para o contato que já está no cadastro.",
+       "en": "It touches money: call the contact already on file."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aviso no mural oficial: “sistema em manutenção sábado, das 8h às 10h”",
+       "en": "Notice on the official board: “system maintenance Saturday, 8 to 10 a.m.”"
+      },
+      "certa": "segue",
+      "fb": {
+       "pt": "Informativo, por canal oficial, sem pedir nada: tudo certo.",
+       "en": "Informational, through an official channel, asking for nothing: fine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Preciso da lista de pacientes de amanhã por e-mail, é da auditoria.”",
+       "en": "“I need tomorrow's patient list by email, it's for the audit.”"
+      },
+      "certa": "confirmar",
+      "fb": {
+       "pt": "Dado sensível: confirme quem é e se a auditoria existe, por fora.",
+       "en": "Sensitive data: confirm who it is and whether the audit exists, separately."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Código e senha: nenhum pedido legítimo precisa deles.",
+     "en": "Code and password: no legitimate request needs them."
+    },
+    {
+     "pt": "Dinheiro, dados sensíveis e acesso: confirme por outro canal.",
+     "en": "Money, sensitive data and access: confirm another way."
+    },
+    {
+     "pt": "Exemplo resolvido: recusar = código e senha; confirmar = programa de acesso, conta bancária, lista de pacientes; seguir = aviso do mural.",
+     "en": "Worked example: refuse = code and password; confirm = access program, bank account, patient list; go ahead = board notice."
+    }
+   ],
+   "regra": {
+    "pt": "Código e senha não se compartilham; dinheiro, dados e acesso se confirmam por outro canal.",
+    "en": "Codes and passwords aren't shared; money, data and access get confirmed another way."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "A Nina quase leu o código. Ela está envergonhada e pensa em não contar para ninguém.",
+     "en": "Nina almost read the code. She's embarrassed and is thinking of not telling anyone."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que é melhor para a clínica?",
+     "en": "What's best for the clinic?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ficar quieta: não aconteceu nada",
+       "en": "Stay quiet: nothing happened"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O golpista vai ligar para outra pessoa. O aviso protege os colegas.",
+       "en": "The scammer will call someone else. Reporting protects colleagues."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Avisar a equipe de TI sem medo de bronca; a clínica agradece e alerta os outros",
+       "en": "Tell the IT team without fear of blame; the clinic thanks her and warns the others"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cultura sem culpa faz as pessoas avisarem cedo.",
+       "en": "Right: a blame-free culture makes people report early."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar de número de telefone",
+       "en": "Change phone number"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não resolve: o golpe mira a clínica, não o aparelho.",
+       "en": "It doesn't help: the scam targets the clinic, not the phone."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem mais pode receber a mesma ligação hoje?",
+     "en": "Who else might get the same call today?"
+    },
+    {
+     "pt": "Se avisar der bronca, as pessoas param de avisar.",
+     "en": "If reporting gets you scolded, people stop reporting."
+    },
+    {
+     "pt": "Exemplo resolvido: avisar o TI, que manda um alerta para toda a equipe.",
+     "en": "Worked example: tell IT, who send an alert to the whole team."
+    }
+   ],
+   "regra": {
+    "pt": "Quase-golpe se avisa: cultura sem culpa faz o aviso chegar cedo.",
+    "en": "Near-misses get reported: a blame-free culture makes alerts arrive early."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "Você vende uma bicicleta num site de anúncios. O “comprador” diz: “Já paguei! Para liberar o dinheiro, entre neste link e confirme com o código que vai chegar no seu celular.”",
+    "en": "You're selling a bike on a listings site. The “buyer” says: “I've paid! To release the money, open this link and confirm with the code that will arrive on your phone.”"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que está acontecendo?",
+    "en": "What's going on?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "É o procedimento normal do site",
+      "en": "It's the site's normal procedure"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quem recebe dinheiro não precisa digitar código em link de terceiros.",
+      "en": "Someone receiving money doesn't need to enter a code on a third-party link."
+     }
+    },
+    {
+     "texto": {
+      "pt": "É golpe: o código é para entrar na sua conta. Confira o pagamento no app do banco e não use o link",
+      "en": "It's a scam: the code is to get into your account. Check the payment in your bank app and don't use the link"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: pretexto + link + código = tomada de conta.",
+      "en": "Right: pretext + link + code = account takeover."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Basta conferir se o link tem cadeado",
+      "en": "Just check the link has a padlock"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cadeado só diz que a conexão é cifrada, não que o site é honesto.",
+      "en": "The padlock only means the connection is encrypted, not that the site is honest."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Para que serve um código de verificação?",
+    "en": "What is a verification code for?"
+   },
+   {
+    "pt": "Onde se confere um pagamento de verdade?",
+    "en": "Where do you check a real payment?"
+   },
+   {
+    "pt": "Exemplo resolvido: ignorar o link, abrir o app do banco, ver se o dinheiro entrou.",
+    "en": "Worked example: ignore the link, open the bank app, see if the money arrived."
+   }
+  ],
+  "regra": {
+   "pt": "Receber dinheiro nunca exige seu código: confira no app do banco.",
+   "en": "Receiving money never requires your code: check in your bank app."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Um pedido para trocar a conta bancária de um fornecedor chega por e-mail. Você…",
+    "en": "A request to change a supplier's bank account arrives by email. You…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Confirma pelo contato que já está no cadastro",
+       "en": "Confirm with the contact already on file"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: dinheiro se confirma por outro canal.",
+       "en": "Right: money gets confirmed another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Troca, já que o e-mail tem o logo do fornecedor",
+       "en": "Change it, since the email has the supplier's logo"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Logo se copia; o golpe da conta trocada é comum.",
+       "en": "Logos get copied; the swapped-account scam is common."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Engenharia social pede para você abrir a porta por dentro. Código de verificação e senha não se compartilham, nunca. Dinheiro, dados sensíveis e acesso se confirmam por outro canal. Quase-golpe se avisa, sem culpa.",
+  "en": "Social engineering asks you to open the door from inside. Verification codes and passwords are never shared. Money, sensitive data and access get confirmed another way. Near-misses get reported, without blame."
+ }
+}

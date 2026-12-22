@@ -1,0 +1,538 @@
+{
+ "id": "o-formulario-da-oficina",
+ "mundo": "08",
+ "quem": "iris",
+ "titulo": {
+  "pt": "O formulário da oficina",
+  "en": "The workshop form"
+ },
+ "seo": {
+  "slug": "minimizacao-de-dados-lgpd",
+  "titulo": {
+   "pt": "Minimização de dados e LGPD na prática: pedir só o necessário (aula grátis)",
+   "en": "Data minimisation in practice: ask only for what's needed (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a redesenhar um formulário pedindo só os dados necessários para a finalidade, a definir por quanto tempo guardá-los e quem pode acessá-los.",
+   "en": "Learn to redesign a form asking only for the data needed for the purpose, and to decide how long to keep it and who can access it."
+  }
+ },
+ "abertura": {
+  "pt": "A Trilha Lúmen vai abrir uma oficina de robótica para a turma do 7º ano. Alguém copiou um formulário antigo e ele ficou enorme. A Íris lembra: dado que você não pede é dado que você não vaza.",
+  "en": "Trilha Lúmen is starting a robotics workshop for Year 7. Someone copied an old form and it got huge. Íris reminds everyone: data you don't ask for is data you can't leak."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Minimização** é pedir só os dados necessários para uma **finalidade** clara. Cada campo a mais é mais coisa para guardar, proteger e, um dia, explicar se vazar.",
+    "en": "**Minimisation** means asking only for the data needed for a clear **purpose**. Every extra field is more to store, protect and, one day, explain if it leaks."
+   },
+   {
+    "pt": "Junto com ela vêm duas perguntas: **por quanto tempo** guardar (retenção) e **quem pode ver** (acesso). Dados **sensíveis**, como saúde, religião e origem, pedem cuidado redobrado e só entram se a finalidade exigir.",
+    "en": "Along with it come two questions: **how long** to keep it (retention) and **who can see it** (access). **Sensitive** data, such as health, religion and origin, needs extra care and only goes in if the purpose requires it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Finalidade",
+     "en": "Purpose"
+    },
+    "def": {
+     "pt": "O motivo concreto para coletar um dado. Sem finalidade, o campo sai.",
+     "en": "The concrete reason for collecting a piece of data. No purpose, the field goes."
+    },
+    "dia": {
+     "pt": "A farmácia pedir o CPF “para desconto” e você perguntar: preciso mesmo?",
+     "en": "The pharmacy asking for your ID “for a discount” and you asking: do I really need to?"
+    },
+    "cidade": {
+     "pt": "E-mail do responsável: para avisar sobre a oficina.",
+     "en": "Guardian's email: to send workshop notices."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Minimização",
+     "en": "Minimisation"
+    },
+    "def": {
+     "pt": "Coletar o mínimo necessário para a finalidade. O mesmo vale para o que se mostra e o que se guarda.",
+     "en": "Collecting the minimum needed for the purpose. The same goes for what you show and what you keep."
+    },
+    "dia": {
+     "pt": "Na portaria, mostrar o nome no crachá, não o documento inteiro.",
+     "en": "At reception, showing your name on the badge, not your whole ID."
+    },
+    "cidade": {
+     "pt": "Pedir a turma, não o endereço.",
+     "en": "Asking for the class, not the address."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Retenção",
+     "en": "Retention"
+    },
+    "def": {
+     "pt": "O tempo que um dado fica guardado. Acabou a finalidade (e os prazos obrigatórios), apaga.",
+     "en": "How long data is kept. Once the purpose (and any required periods) ends, delete it."
+    },
+    "dia": {
+     "pt": "Jogar fora os recibos depois que a garantia vence.",
+     "en": "Throwing away receipts once the warranty expires."
+    },
+    "cidade": {
+     "pt": "Apagar as inscrições alguns meses depois do fim da oficina, mantendo só o certificado.",
+     "en": "Deleting the enrolments some months after the workshop ends, keeping only the certificate."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um clube de leitura pede: nome, e-mail, data de nascimento, telefone, endereço e profissão.",
+    "en": "A book club asks for: name, email, date of birth, phone, address and job."
+   },
+   "passos": [
+    {
+     "pt": "Finalidade: mandar o livro do mês e o local do encontro.",
+     "en": "Purpose: send the book of the month and the meeting place."
+    },
+    {
+     "pt": "Precisa: nome e e-mail.",
+     "en": "Needed: name and email."
+    },
+    {
+     "pt": "Sobra: nascimento, telefone, endereço e profissão.",
+     "en": "Extra: birth date, phone, address and job."
+    }
+   ],
+   "conclusao": {
+    "pt": "Comece pela finalidade e só então escolha os campos. O formulário encolhe sozinho.",
+    "en": "Start with the purpose and only then pick the fields. The form shrinks by itself."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma lista de presença de palestra pede “religião”. Isso é…",
+    "en": "A talk's attendance list asks for “religion”. That's…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Normal: quanto mais dados, melhor",
+      "en": "Normal: the more data, the better"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais dados = mais risco, sem benefício para a finalidade.",
+      "en": "More data = more risk, with no benefit to the purpose."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Desnecessário e sensível: deve sair",
+      "en": "Unnecessary and sensitive: it should go"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: dado sensível sem finalidade não entra.",
+      "en": "Right: sensitive data with no purpose stays out."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A finalidade: **inscrever o aluno na oficina, montar os horários e avisar o responsável**. A oficina tem lanche. Marque os campos que **devem sair**.",
+     "en": "The purpose: **enrol the student in the workshop, plan the schedule and notify the guardian**. The workshop includes a snack. Flag the fields that **should go**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O campo “alergias” é sensível (saúde). Ele deve sair?",
+     "en": "The “allergies” field is sensitive (health). Should it go?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, todo dado sensível sai",
+      "en": "Yes, all sensitive data goes"
+     },
+     {
+      "pt": "Não, aqui a finalidade exige, com acesso restrito",
+      "en": "No, here the purpose requires it, with restricted access"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com lanche, saber de alergia protege a criança. Sensível não significa proibido: significa justificado e protegido.",
+     "en": "With a snack, knowing about allergies protects the child. Sensitive doesn't mean forbidden: it means justified and protected."
+    }
+   },
+   "bancada": {
+    "tipo": "marcar",
+    "estilo": "lista",
+    "titulo": {
+     "pt": "Formulário de inscrição (rascunho)",
+     "en": "Enrolment form (draft)"
+    },
+    "instrucao": {
+     "pt": "Marque os campos que não servem à finalidade e confira.",
+     "en": "Flag the fields that don't serve the purpose and check."
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "Nome do aluno",
+       "en": "Student's name"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Sem nome não há inscrição nem certificado.",
+       "en": "Without a name there's no enrolment or certificate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Turma",
+       "en": "Class"
+      },
+      "detalhe": {
+       "pt": "para montar os horários",
+       "en": "to plan the schedule"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "A oficina é por turma: precisa.",
+       "en": "The workshop is by class: needed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "E-mail do responsável",
+       "en": "Guardian's email"
+      },
+      "detalhe": {
+       "pt": "para avisos da oficina",
+       "en": "for workshop notices"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "É o canal de aviso: precisa.",
+       "en": "It's the notice channel: needed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "CPF do responsável",
+       "en": "Guardian's tax ID"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Endereço completo",
+       "en": "Full address"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Renda da família",
+       "en": "Family income"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Religião",
+       "en": "Religion"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Foto do aluno",
+       "en": "Student's photo"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "Alergias",
+       "en": "Allergies"
+      },
+      "detalhe": {
+       "pt": "a oficina tem lanche",
+       "en": "the workshop includes a snack"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Com lanche, alergia é questão de saúde: precisa (e é dado sensível, com acesso restrito).",
+       "en": "With a snack, allergies are a health matter: needed (and sensitive, with restricted access)."
+      }
+     }
+    ],
+    "fbOk": {
+     "pt": "Saem CPF, endereço, renda, religião e foto. Ficam nome, turma, e-mail do responsável e alergias.",
+     "en": "Out go tax ID, address, income, religion and photo. Staying: name, class, guardian's email and allergies."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada campo, pergunte: qual parte da finalidade ele atende?",
+     "en": "For each field, ask: which part of the purpose does it serve?"
+    },
+    {
+     "pt": "Inscrever (nome, turma), horários (turma), avisar (e-mail), lanche (alergias).",
+     "en": "Enrol (name, class), schedule (class), notify (email), snack (allergies)."
+    },
+    {
+     "pt": "Exemplo resolvido: sem finalidade = CPF, endereço, renda, religião, foto.",
+     "en": "Worked example: no purpose = tax ID, address, income, religion, photo."
+    }
+   ],
+   "regra": {
+    "pt": "Cada campo precisa de uma finalidade; sensível só entra se a finalidade exigir.",
+    "en": "Every field needs a purpose; sensitive data only goes in if the purpose requires it."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "O formulário tinha 9 campos. Você tirou os que não servem.",
+     "en": "The form had 9 fields. You removed the ones that don't serve."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos campos ficaram?",
+     "en": "How many fields are left?"
+    },
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "Saem 5 (CPF, endereço, renda, religião, foto): 9 − 5.",
+       "en": "5 go (tax ID, address, income, religion, photo): 9 − 5."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "Alergias fica: a oficina tem lanche.",
+       "en": "Allergies stays: the workshop has a snack."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Conte os que ficaram: nome, turma, …",
+     "en": "Count the ones left: name, class, …"
+    },
+    {
+     "pt": "9 campos menos os 5 que saíram.",
+     "en": "9 fields minus the 5 that went."
+    },
+    {
+     "pt": "Exemplo resolvido: nome, turma, e-mail do responsável, alergias = 4.",
+     "en": "Worked example: name, class, guardian's email, allergies = 4."
+    }
+   ],
+   "regra": {
+    "pt": "Formulário enxuto: menos campos, menos risco, menos trabalho para todo mundo.",
+    "en": "A lean form: fewer fields, less risk, less work for everyone."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "A oficina termina em junho. O certificado precisa de nome e turma. As alergias só servem enquanto há lanche.",
+     "en": "The workshop ends in June. The certificate needs name and class. Allergies only matter while there's a snack."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual plano de retenção e acesso faz sentido?",
+     "en": "Which retention and access plan makes sense?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Guardar tudo para sempre, na planilha aberta a todos os professores",
+       "en": "Keep everything forever, in a spreadsheet open to all teachers"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem prazo e com acesso amplo: o pior dos dois mundos.",
+       "en": "No deadline and broad access: the worst of both worlds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Alergias só para quem serve o lanche e apagadas em junho; e-mail apagado alguns meses depois; nome e turma guardados com o certificado",
+       "en": "Allergies only for whoever serves the snack and deleted in June; email deleted a few months later; name and class kept with the certificate"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada dado com seu prazo e seu público.",
+       "en": "Right: each piece of data with its own deadline and audience."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar tudo em junho, inclusive o que comprova o certificado",
+       "en": "Delete everything in June, including what backs the certificate"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí o certificado perde a comprovação. Retenção mínima, não zero.",
+       "en": "Then the certificate loses its proof. Minimal retention, not zero."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada dado tem sua finalidade, e cada finalidade acaba numa data.",
+     "en": "Each piece of data has its purpose, and each purpose ends on a date."
+    },
+    {
+     "pt": "Quem precisa ver as alergias? Todos os professores?",
+     "en": "Who needs to see the allergies? All the teachers?"
+    },
+    {
+     "pt": "Exemplo resolvido: alergias (lanche, até junho, só a equipe do lanche); e-mail (avisos, alguns meses); nome e turma (certificado).",
+     "en": "Worked example: allergies (snack, until June, snack team only); email (notices, a few months); name and class (certificate)."
+    }
+   ],
+   "regra": {
+    "pt": "Cada dado com prazo e público: acabou a finalidade, apaga; quem não precisa, não vê.",
+    "en": "Each piece of data with a deadline and an audience: purpose over, delete it; whoever doesn't need it, doesn't see it."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Um app de lanterna pede, ao instalar: acesso aos contatos, à localização e ao microfone.",
+    "en": "A flashlight app asks, on install: access to contacts, location and microphone."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que a minimização diz?",
+    "en": "What does minimisation say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Aceitar tudo: é só uma lanterna",
+      "en": "Accept everything: it's just a flashlight"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Por isso mesmo: lanterna não precisa de nada disso.",
+      "en": "That's exactly why: a flashlight needs none of that."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Negar as permissões (ou usar a lanterna que já vem no celular): nenhuma serve à finalidade",
+      "en": "Deny the permissions (or use the phone's built-in flashlight): none of them serve the purpose"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: permissão sem finalidade é coleta sem motivo.",
+      "en": "Right: a permission without a purpose is collection without a reason."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Aceitar só a localização",
+      "en": "Accept only location"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Lanterna também não precisa saber onde você está.",
+      "en": "A flashlight doesn't need to know where you are either."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é a finalidade de uma lanterna?",
+    "en": "What's a flashlight's purpose?"
+   },
+   {
+    "pt": "Alguma dessas permissões ajuda a acender a luz?",
+    "en": "Does any of these permissions help turn on the light?"
+   },
+   {
+    "pt": "Exemplo resolvido: nenhuma. Negar todas ou trocar de app.",
+    "en": "Worked example: none. Deny them all or switch apps."
+   }
+  ],
+  "regra": {
+   "pt": "Permissão de app segue a mesma regra do formulário: sem finalidade, não.",
+   "en": "App permissions follow the same rule as forms: no purpose, no."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "iris",
+   "pergunta": {
+    "pt": "Dado sensível (como saúde) pode ser coletado?",
+    "en": "Can sensitive data (like health) be collected?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, se a finalidade exigir, com acesso restrito e prazo",
+       "en": "Yes, if the purpose requires it, with restricted access and a deadline"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: justificado e protegido.",
+       "en": "Right: justified and protected."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nunca, em nenhuma situação",
+       "en": "Never, under any circumstances"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Às vezes a finalidade exige (alergia com lanche). Aí se protege mais.",
+       "en": "Sometimes the purpose requires it (allergies with a snack). Then you protect it more."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Minimização: comece pela finalidade e só peça o que ela exige. Sensível só entra justificado e protegido. Cada dado tem prazo (retenção) e público (acesso): acabou a finalidade, apaga.",
+  "en": "Minimisation: start with the purpose and only ask for what it requires. Sensitive data only goes in justified and protected. Each piece of data has a deadline (retention) and an audience (access): purpose over, delete it."
+ }
+}

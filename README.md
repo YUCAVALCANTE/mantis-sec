@@ -5,7 +5,7 @@
 Jogo da [Code Fauna](https://yucavalcante.com/code-fauna/) para aprender **segurança cibernética defensiva**. Uma cidade digital apresenta sinais de comprometimento em serviços essenciais, e Mantis, o louva-a-deus investigador, acompanha você na proteção de ativos, na investigação de alertas e na recuperação de operações. Tudo é simulado: sem alvos reais, sem credenciais reais, sem técnicas de ataque.
 
 **Site:** https://yucavalcante.com/mantis-sec/
-**Situação:** jogável. Mundos 01 a 04 no ar (8 missões); os mundos 05 a 10 e o projeto final chegam aos poucos. A ementa completa fica em [/ementa/](https://yucavalcante.com/mantis-sec/ementa/).
+**Situação:** jogável. Mundos 01 a 08 no ar (16 missões); os mundos 09 e 10 e o projeto final chegam aos poucos. A ementa completa fica em [/ementa/](https://yucavalcante.com/mantis-sec/ementa/).
 
 *English below.*
 
@@ -80,4 +80,4 @@ Código sob [AGPL-3.0](LICENSE). Conteúdo educacional, textos, personagens e ar
 
 **Mantis.sec** is the Code Fauna game for learning **defensive cybersecurity**. A digital city shows signs of compromise, and Mantis guides you as you protect assets, investigate alerts and restore operations. Everything is simulated: no real targets, no real credentials, no attack techniques.
 
-Worlds 01 to 04 are playable (8 missions); the rest arrives step by step. Each mission has a lesson, a prediction with confidence, a defence console and a new case without help. Plain HTML, CSS and JavaScript, no build step, served by GitHub Pages. Run `python3 -m http.server` to preview and `node scripts/verificar.mjs` to check links, translations and content. Code under AGPL-3.0, content under CC BY-NC-SA 4.0 (no commercial use); names and logos follow the Code Fauna trademark policy.
+Worlds 01 to 08 are playable (16 missions); the rest arrives step by step. Each mission has a lesson, a prediction with confidence, a defence console and a new case without help. Plain HTML, CSS and JavaScript, no build step, served by GitHub Pages. Run `python3 -m http.server` to preview and `node scripts/verificar.mjs` to check links, translations and content. Code under AGPL-3.0, content under CC BY-NC-SA 4.0 (no commercial use); names and logos follow the Code Fauna trademark policy.

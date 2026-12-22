@@ -1,0 +1,483 @@
+{
+ "id": "o-campo-do-recado",
+ "mundo": "07",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "O campo do recado",
+  "en": "The message field"
+ },
+ "seo": {
+  "slug": "o-que-e-xss-e-csp",
+  "titulo": {
+   "pt": "O que é XSS e como a CSP ajuda a se defender (aula grátis)",
+   "en": "What is XSS and how CSP helps you defend (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda, sem código de ataque, por que um campo de texto pode virar porta de entrada (XSS), por que mostrar como texto resolve e como a Content Security Policy funciona como segunda camada.",
+   "en": "Understand, without attack code, why a text field can become a way in (XSS), why showing it as text fixes it and how a Content Security Policy works as a second layer."
+  }
+ },
+ "abertura": {
+  "pt": "O mural da Trilha Lúmen deixa cada aluno escrever um recado. Hoje, um recado apareceu com uma etiqueta estranha no meio, e a página dos colegas começou a se comportar diferente. O Mantis abre o código do mural.",
+  "en": "The Trilha Lúmen board lets each student write a message. Today, one message showed up with an odd tag in the middle, and classmates' pages started behaving differently. Mantis opens the board's code."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Tudo o que vem de fora (um recado, um nome, um comentário) é **dado**, não código. O problema começa quando o site cola esse dado na página **como HTML**: se o texto tiver etiquetas, o navegador obedece. Isso se chama **XSS** (script entre sites).",
+    "en": "Everything that comes from outside (a message, a name, a comment) is **data**, not code. The problem starts when the site pastes that data into the page **as HTML**: if the text has tags, the browser obeys them. This is called **XSS** (cross-site scripting)."
+   },
+   {
+    "pt": "A defesa principal é mostrar o dado **como texto** (no JavaScript, `textContent` em vez de `innerHTML`), ou escapar os símbolos especiais. A segunda camada é a **CSP**: uma regra da página que proíbe scripts que não vieram dos arquivos do próprio site.",
+    "en": "The main defence is to show the data **as text** (in JavaScript, `textContent` instead of `innerHTML`), or to escape the special symbols. The second layer is the **CSP**: a page rule that forbids scripts that didn't come from the site's own files."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "XSS",
+     "en": "XSS"
+    },
+    "def": {
+     "pt": "Quando um texto enviado por alguém é interpretado como código na página de outra pessoa.",
+     "en": "When text sent by someone is interpreted as code on another person's page."
+    },
+    "dia": {
+     "pt": "Um bilhete que, colado no quadro, vira uma ordem para todo mundo que lê.",
+     "en": "A note that, pinned to the board, becomes an order for everyone who reads it."
+    },
+    "cidade": {
+     "pt": "Um recado do mural com etiquetas que o navegador executa.",
+     "en": "A board message with tags the browser executes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "textContent e escapar",
+     "en": "textContent and escaping"
+    },
+    "def": {
+     "pt": "Formas de garantir que o dado apareça como letras na tela, com os símbolos < e > mostrados, e não interpretados.",
+     "en": "Ways to make sure the data appears as letters on screen, with the < and > symbols shown, not interpreted."
+    },
+    "dia": {
+     "pt": "Fotocopiar o bilhete em vez de obedecer a ele.",
+     "en": "Photocopying the note instead of obeying it."
+    },
+    "cidade": {
+     "pt": "`recado.textContent = texto` mostra exatamente o que o aluno digitou.",
+     "en": "`message.textContent = text` shows exactly what the student typed."
+    }
+   },
+   {
+    "termo": {
+     "pt": "CSP (Content Security Policy)",
+     "en": "CSP (Content Security Policy)"
+    },
+    "def": {
+     "pt": "Regra enviada com a página dizendo de onde podem vir scripts, estilos e conexões. Sem 'unsafe-inline', script colado no meio da página não roda.",
+     "en": "A rule sent with the page saying where scripts, styles and connections may come from. Without 'unsafe-inline', a script pasted into the page won't run."
+    },
+    "dia": {
+     "pt": "A portaria que só deixa entrar quem está na lista.",
+     "en": "The front desk that only lets in people on the list."
+    },
+    "cidade": {
+     "pt": "`script-src 'self'`: só scripts dos arquivos do próprio site.",
+     "en": "`script-src 'self'`: only scripts from the site's own files."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um aluno escreve no recado: `<b>Oi</b>`.",
+    "en": "A student writes in the message: `<b>Hi</b>`."
+   },
+   "passos": [
+    {
+     "pt": "Com `innerHTML`, a página mostra **Oi** em negrito: a etiqueta foi obedecida.",
+     "en": "With `innerHTML`, the page shows **Hi** in bold: the tag was obeyed."
+    },
+    {
+     "pt": "Com `textContent`, a página mostra `<b>Oi</b>` com os símbolos: virou só texto.",
+     "en": "With `textContent`, the page shows `<b>Hi</b>` with the symbols: it's just text."
+    },
+    {
+     "pt": "Se uma etiqueta inocente foi obedecida, uma maliciosa também seria.",
+     "en": "If a harmless tag was obeyed, a malicious one would be too."
+    }
+   ],
+   "conclusao": {
+    "pt": "Dado de fora entra como texto. A CSP fica atrás, como rede de segurança, para o dia em que alguém esquecer.",
+    "en": "Outside data goes in as text. The CSP stays behind, as a safety net, for the day someone forgets."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual é a defesa **principal** contra XSS?",
+    "en": "What's the **main** defence against XSS?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Pedir para os alunos não escreverem etiquetas",
+      "en": "Ask students not to write tags"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não dá para depender da boa vontade de quem digita.",
+      "en": "You can't depend on the goodwill of whoever types."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostrar o dado de fora como texto (ou escapado)",
+      "en": "Show outside data as text (or escaped)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o navegador nunca interpreta o recado como código.",
+      "en": "Right: the browser never interprets the message as code."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Esconder o mural de quem não está logado",
+      "en": "Hide the board from people not signed in"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quem está logado também pode escrever um recado malicioso.",
+      "en": "Signed-in people can write a malicious message too."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Estas são as linhas do mural que põem o recado na tela. Diga quais são seguras.",
+     "en": "These are the board lines that put the message on screen. Say which are safe."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Montar HTML com o recado **escapado** (`esc(recado)`) é seguro?",
+     "en": "Building HTML with the **escaped** message (`esc(message)`) is safe?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim: os símbolos viram texto antes de entrar",
+      "en": "Yes: the symbols become text before going in"
+     },
+     {
+      "pt": "Não: qualquer innerHTML é perigoso",
+      "en": "No: any innerHTML is dangerous"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Escapar transforma < e > em texto. O perigo é colar o dado cru.",
+     "en": "Escaping turns < and > into text. The danger is pasting the raw data."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Revisão do código do mural",
+     "en": "Board code review"
+    },
+    "instrucao": {
+     "pt": "Classifique cada linha e confira. `recado` é o texto digitado pelo aluno.",
+     "en": "Classify each line and check. `message` is the text typed by the student."
+    },
+    "categorias": [
+     {
+      "id": "texto",
+      "texto": {
+       "pt": "Seguro: vira texto",
+       "en": "Safe: becomes text"
+      }
+     },
+     {
+      "id": "codigo",
+      "texto": {
+       "pt": "Perigoso: pode virar código",
+       "en": "Dangerous: can become code"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "`el.textContent = recado`",
+       "en": "`el.textContent = message`"
+      },
+      "certa": "texto",
+      "fb": {
+       "pt": "textContent sempre mostra como texto.",
+       "en": "textContent always shows it as text."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`el.innerHTML = recado`",
+       "en": "`el.innerHTML = message`"
+      },
+      "certa": "codigo",
+      "fb": {
+       "pt": "O recado cru vira HTML: as etiquetas são obedecidas.",
+       "en": "The raw message becomes HTML: its tags are obeyed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`el.innerHTML = '<p>' + esc(recado) + '</p>'`",
+       "en": "`el.innerHTML = '<p>' + esc(message) + '</p>'`"
+      },
+      "certa": "texto",
+      "fb": {
+       "pt": "O recado foi escapado antes de entrar: os símbolos viram texto.",
+       "en": "The message was escaped before going in: the symbols become text."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`el.innerHTML = '<p>' + recado + '</p>'`",
+       "en": "`el.innerHTML = '<p>' + message + '</p>'`"
+      },
+      "certa": "codigo",
+      "fb": {
+       "pt": "Embrulhar em <p> não protege: o recado continua cru.",
+       "en": "Wrapping it in <p> doesn't protect: the message is still raw."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`document.write(recado)`",
+       "en": "`document.write(message)`"
+      },
+      "certa": "codigo",
+      "fb": {
+       "pt": "Escreve HTML cru na página.",
+       "en": "Writes raw HTML into the page."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`criarElemento('p', {}, recado)`, que usa textContent por dentro",
+       "en": "`makeElement('p', {}, message)`, which uses textContent inside"
+      },
+      "certa": "texto",
+      "fb": {
+       "pt": "Se o ajudante usa textContent, o recado entra como texto.",
+       "en": "If the helper uses textContent, the message goes in as text."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "A pergunta é uma só: o recado chega **cru** num lugar que interpreta HTML?",
+     "en": "There's one question: does the message reach a place that interprets HTML **raw**?"
+    },
+    {
+     "pt": "textContent nunca interpreta. innerHTML e document.write interpretam, a não ser que o dado tenha sido escapado.",
+     "en": "textContent never interprets. innerHTML and document.write do, unless the data was escaped."
+    },
+    {
+     "pt": "Exemplo resolvido: seguros = textContent, innerHTML com esc(), ajudante com textContent; perigosos = innerHTML cru (com ou sem <p>) e document.write.",
+     "en": "Worked example: safe = textContent, innerHTML with esc(), helper using textContent; dangerous = raw innerHTML (with or without <p>) and document.write."
+    }
+   ],
+   "regra": {
+    "pt": "Dado de fora entra como texto (textContent) ou escapado; nunca cru em innerHTML.",
+    "en": "Outside data goes in as text (textContent) or escaped; never raw into innerHTML."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O Volt quer uma segunda camada, para o dia em que alguém esquecer o textContent. Ele propõe três CSPs para a página do mural.",
+     "en": "Volt wants a second layer, for the day someone forgets textContent. He proposes three CSPs for the board page."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual barra script colado no meio da página?",
+     "en": "Which one blocks a script pasted into the page?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "`script-src 'self' 'unsafe-inline'`",
+       "en": "`script-src 'self' 'unsafe-inline'`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "'unsafe-inline' libera justamente o script colado na página.",
+       "en": "'unsafe-inline' allows exactly the script pasted into the page."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`script-src 'self'`",
+       "en": "`script-src 'self'`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: só roda script dos arquivos do próprio site; o colado fica parado.",
+       "en": "Right: only scripts from the site's own files run; the pasted one stays inert."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`script-src *`",
+       "en": "`script-src *`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Asterisco aceita script de qualquer lugar: não protege nada.",
+       "en": "An asterisk accepts scripts from anywhere: it protects nothing."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Procure a palavra que libera script “em linha”.",
+     "en": "Look for the word that allows “inline” scripts."
+    },
+    {
+     "pt": "'self' = arquivos do próprio site. * = qualquer um.",
+     "en": "'self' = the site's own files. * = anyone."
+    },
+    {
+     "pt": "Exemplo resolvido: só `script-src 'self'` impede script colado; as outras duas o deixam rodar.",
+     "en": "Worked example: only `script-src 'self'` stops a pasted script; the other two let it run."
+    }
+   ],
+   "regra": {
+    "pt": "CSP é a segunda camada: script-src 'self', sem 'unsafe-inline', barra script colado na página.",
+    "en": "CSP is the second layer: script-src 'self', without 'unsafe-inline', blocks scripts pasted into the page."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "mantis",
+  "pergunta": [
+   {
+    "pt": "Você mantém um blog com comentários. Uma amiga sugere: “deixa as pessoas usarem negrito e links nos comentários, fica mais bonito”.",
+    "en": "You run a blog with comments. A friend suggests: “let people use bold and links in comments, it looks nicer”."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual caminho é seguro?",
+    "en": "Which approach is safe?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Colar o comentário com innerHTML para o negrito funcionar",
+      "en": "Paste the comment with innerHTML so bold works"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí qualquer etiqueta funciona, inclusive as perigosas.",
+      "en": "Then any tag works, including dangerous ones."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar uma formatação simples própria (ex.: **negrito**) convertida por um filtro que só gera as etiquetas permitidas, e manter a CSP",
+      "en": "Use a simple formatting of your own (e.g. **bold**) converted by a filter that only produces allowed tags, and keep the CSP"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: lista do que é permitido, o resto vira texto, e a CSP atrás.",
+      "en": "Right: a list of what's allowed, the rest becomes text, and the CSP behind."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Proibir comentários com o símbolo <",
+      "en": "Ban comments containing the < symbol"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Lista do que é proibido sempre deixa algo passar, e atrapalha quem escreve “a < b”.",
+      "en": "A list of what's banned always lets something through, and gets in the way of people writing “a < b”."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "É mais seguro listar o que é **permitido** ou o que é **proibido**?",
+    "en": "Is it safer to list what's **allowed** or what's **banned**?"
+   },
+   {
+    "pt": "O texto da pessoa nunca deve chegar cru no HTML.",
+    "en": "The person's text should never reach the HTML raw."
+   },
+   {
+    "pt": "Exemplo resolvido: marcação própria → filtro que só gera <b> e <a> conferidos → o resto como texto → CSP.",
+    "en": "Worked example: your own markup → filter that only produces checked <b> and <a> → the rest as text → CSP."
+   }
+  ],
+  "regra": {
+   "pt": "Formatação de usuário: lista do permitido, o resto como texto, CSP atrás.",
+   "en": "User formatting: an allow-list, the rest as text, CSP behind."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "`el.innerHTML = '<li>' + nome + '</li>'`, com `nome` digitado pelo usuário, é…",
+    "en": "`el.innerHTML = '<li>' + name + '</li>'`, with `name` typed by the user, is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Perigoso: o nome entra cru como HTML",
+       "en": "Dangerous: the name goes in raw as HTML"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: use textContent ou escape o nome.",
+       "en": "Right: use textContent or escape the name."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Seguro: está dentro de um <li>",
+       "en": "Safe: it's inside an <li>"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A etiqueta em volta não neutraliza o que está dentro.",
+       "en": "The surrounding tag doesn't neutralise what's inside."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Dado de fora é dado, não código: mostre com textContent ou escapado, nunca cru em innerHTML. A CSP (script-src 'self', sem 'unsafe-inline') é a segunda camada. Para formatação, lista do permitido.",
+  "en": "Outside data is data, not code: show it with textContent or escaped, never raw in innerHTML. The CSP (script-src 'self', no 'unsafe-inline') is the second layer. For formatting, an allow-list."
+ }
+}

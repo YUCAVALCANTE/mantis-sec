@@ -1,0 +1,714 @@
+{
+ "id": "o-login-das-tres-da-manha",
+ "mundo": "05",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "O login das três da manhã",
+  "en": "The 3 a.m. sign-in"
+ },
+ "seo": {
+  "slug": "como-ler-logs-de-seguranca",
+  "titulo": {
+   "pt": "Como ler logs de segurança: horário, origem e contexto (aula grátis)",
+   "en": "How to read security logs: time, origin and context (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a ler registros de acesso, juntar eventos por horário e origem e separar o que é evidência do que ainda é hipótese, com logs fictícios.",
+   "en": "Learn to read access logs, group events by time and origin and tell evidence from hypothesis, with fictional logs."
+  }
+ },
+ "abertura": {
+  "pt": "O registro de acessos da Trilha Lúmen tem milhares de linhas por dia. O Mantis separou oito, de uma noite em que algo parece fora do lugar. Ler log é como ler pegadas: uma sozinha diz pouco, o caminho diz muito.",
+  "en": "The Trilha Lúmen access log has thousands of lines a day. Mantis pulled out eight, from a night when something looks off. Reading logs is like reading footprints: one alone says little, the path says a lot."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **log** é o registro do que aconteceu: quando, quem, de onde e com que resultado. Uma linha sozinha quase nunca prova nada. O que acende o alerta é o **padrão**: muitas falhas seguidas, de uma origem nova, em várias contas, num horário estranho.",
+    "en": "A **log** records what happened: when, who, from where and with what result. One line alone rarely proves anything. What raises the alarm is the **pattern**: many failures in a row, from a new origin, across several accounts, at an odd hour."
+   },
+   {
+    "pt": "Ao investigar, separe **evidência** (o que o registro mostra) de **hipótese** (a explicação que você imagina). Escreva as duas, com a incerteza, antes de agir.",
+    "en": "When investigating, separate **evidence** (what the log shows) from **hypothesis** (the explanation you imagine). Write both down, with the uncertainty, before acting."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Log (registro)",
+     "en": "Log"
+    },
+    "def": {
+     "pt": "Linha gravada a cada evento: hora, conta, origem, ação e resultado. Serve para reconstruir o que aconteceu.",
+     "en": "A line written for each event: time, account, origin, action and result. It's how you rebuild what happened."
+    },
+    "dia": {
+     "pt": "O extrato do banco é um log das suas compras.",
+     "en": "Your bank statement is a log of your purchases."
+    },
+    "cidade": {
+     "pt": "“03:12 · prof.davi · origem desconhecida A · entrou”.",
+     "en": "“03:12 · prof.davi · unknown origin A · signed in”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Anomalia",
+     "en": "Anomaly"
+    },
+    "def": {
+     "pt": "Algo fora do padrão de costume. Não é prova de ataque: é um motivo para olhar de perto.",
+     "en": "Something outside the usual pattern. It's not proof of an attack: it's a reason to look closely."
+    },
+    "dia": {
+     "pt": "Uma compra sua em outro país às 4 da manhã.",
+     "en": "A purchase of yours in another country at 4 a.m."
+    },
+    "cidade": {
+     "pt": "Três contas diferentes errando a senha no mesmo minuto, da mesma origem.",
+     "en": "Three different accounts getting the password wrong in the same minute, from the same origin."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Evidência e hipótese",
+     "en": "Evidence and hypothesis"
+    },
+    "def": {
+     "pt": "**Evidência** é o que está registrado. **Hipótese** é a explicação provável, que ainda precisa ser confirmada.",
+     "en": "**Evidence** is what's recorded. A **hypothesis** is the likely explanation, still to be confirmed."
+    },
+    "dia": {
+     "pt": "A janela quebrada é evidência; “foi um ladrão” é hipótese (pode ter sido uma bola).",
+     "en": "The broken window is evidence; “it was a burglar” is a hypothesis (it could have been a ball)."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "No log da biblioteca: “02:30 · conta-ana · origem nova · entrou”, sem nenhuma falha antes.",
+    "en": "In the library log: “02:30 · ana-account · new origin · signed in”, with no failures before."
+   },
+   "passos": [
+    {
+     "pt": "**Evidência:** a conta da Ana entrou às 2h30, de uma origem nunca vista.",
+     "en": "**Evidence:** Ana's account signed in at 2:30, from an origin never seen before."
+    },
+    {
+     "pt": "**Hipóteses:** a Ana viajou; ou alguém tem a senha dela.",
+     "en": "**Hypotheses:** Ana travelled; or someone has her password."
+    },
+    {
+     "pt": "**Próximo passo:** perguntar à Ana por um canal conhecido e olhar o que a conta fez depois de entrar.",
+     "en": "**Next step:** ask Ana through a known channel and look at what the account did after signing in."
+    }
+   ],
+   "conclusao": {
+    "pt": "Uma anomalia pede pergunta, não conclusão. A incerteza fica escrita até ser resolvida.",
+    "en": "An anomaly calls for a question, not a conclusion. The uncertainty stays written down until it's resolved."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual destas frases é **evidência**, e não hipótese?",
+    "en": "Which of these sentences is **evidence**, not hypothesis?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um robô roubou a senha do professor",
+      "en": "A bot stole the teacher's password"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser, mas é uma explicação: o log não mostra “robô” nem “roubo”.",
+      "en": "Maybe, but it's an explanation: the log doesn't show “bot” or “theft”."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A conta do professor entrou às 03:12 de uma origem nova",
+      "en": "The teacher's account signed in at 03:12 from a new origin"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é exatamente o que está registrado.",
+      "en": "Right: it's exactly what's recorded."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O professor está viajando",
+      "en": "The teacher is travelling"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Outra hipótese possível. Precisa ser confirmada com ele.",
+      "en": "Another possible hypothesis. It needs confirming with him."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Aqui estão as oito linhas daquela noite. Marque só as que fazem parte do mesmo **padrão suspeito**.",
+     "en": "Here are the eight lines from that night. Flag only the ones that belong to the same **suspicious pattern**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O aluno Téo errou a senha às 08:15. Essa linha entra no padrão suspeito?",
+     "en": "Student Téo got his password wrong at 08:15. Does that line belong to the suspicious pattern?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, toda senha errada é suspeita",
+      "en": "Yes, every wrong password is suspicious"
+     },
+     {
+      "pt": "Não, é um erro isolado e com contexto normal",
+      "en": "No, it's an isolated error in a normal context"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Um erro só, da casa de sempre, seguido de acerto: rotina. O padrão é outro.",
+     "en": "A single error, from the usual home, followed by success: routine. The pattern is something else."
+    }
+   },
+   "bancada": {
+    "tipo": "marcar",
+    "estilo": "logs",
+    "titulo": {
+     "pt": "Registro de acessos da noite",
+     "en": "Night access log"
+    },
+    "instrucao": {
+     "pt": "Marque as linhas do padrão suspeito e confira.",
+     "en": "Flag the lines of the suspicious pattern and check."
+    },
+    "legendaTabela": {
+     "pt": "Acessos ao portal (fictício)",
+     "en": "Portal sign-ins (fictional)"
+    },
+    "colunas": [
+     {
+      "pt": "hora",
+      "en": "time"
+     },
+     {
+      "pt": "conta",
+      "en": "account"
+     },
+     {
+      "pt": "origem",
+      "en": "origin"
+     },
+     {
+      "pt": "resultado",
+      "en": "result"
+     }
+    ],
+    "itens": [
+     {
+      "celulas": [
+       {
+        "pt": "07:58",
+        "en": "07:58"
+       },
+       {
+        "pt": "prof.bia",
+        "en": "prof.bia"
+       },
+       {
+        "pt": "rede da escola",
+        "en": "school network"
+       },
+       {
+        "pt": "entrou",
+        "en": "signed in"
+       }
+      ],
+      "certo": false,
+      "nivel": "info",
+      "fb": {
+       "pt": "Horário de aula, rede da escola: rotina.",
+       "en": "School hours, school network: routine."
+      }
+     },
+     {
+      "celulas": [
+       {
+        "pt": "03:10",
+        "en": "03:10"
+       },
+       {
+        "pt": "prof.bia",
+        "en": "prof.bia"
+       },
+       {
+        "pt": "origem desconhecida A",
+        "en": "unknown origin A"
+       },
+       {
+        "pt": "senha errada",
+        "en": "wrong password"
+       }
+      ],
+      "certo": true,
+      "nivel": "alerta"
+     },
+     {
+      "celulas": [
+       {
+        "pt": "03:10",
+        "en": "03:10"
+       },
+       {
+        "pt": "prof.davi",
+        "en": "prof.davi"
+       },
+       {
+        "pt": "origem desconhecida A",
+        "en": "unknown origin A"
+       },
+       {
+        "pt": "senha errada",
+        "en": "wrong password"
+       }
+      ],
+      "certo": true,
+      "nivel": "alerta"
+     },
+     {
+      "celulas": [
+       {
+        "pt": "03:11",
+        "en": "03:11"
+       },
+       {
+        "pt": "coord.lia",
+        "en": "coord.lia"
+       },
+       {
+        "pt": "origem desconhecida A",
+        "en": "unknown origin A"
+       },
+       {
+        "pt": "senha errada",
+        "en": "wrong password"
+       }
+      ],
+      "certo": true,
+      "nivel": "alerta"
+     },
+     {
+      "celulas": [
+       {
+        "pt": "03:12",
+        "en": "03:12"
+       },
+       {
+        "pt": "prof.davi",
+        "en": "prof.davi"
+       },
+       {
+        "pt": "origem desconhecida A",
+        "en": "unknown origin A"
+       },
+       {
+        "pt": "entrou",
+        "en": "signed in"
+       }
+      ],
+      "certo": true,
+      "nivel": "alerta"
+     },
+     {
+      "celulas": [
+       {
+        "pt": "08:15",
+        "en": "08:15"
+       },
+       {
+        "pt": "aluno.teo",
+        "en": "aluno.teo"
+       },
+       {
+        "pt": "celular, casa",
+        "en": "phone, home"
+       },
+       {
+        "pt": "senha errada",
+        "en": "wrong password"
+       }
+      ],
+      "certo": false,
+      "nivel": "info",
+      "fb": {
+       "pt": "Um erro isolado de manhã, da casa de sempre: dedo escorregou.",
+       "en": "One isolated morning error, from the usual home: a slip of the finger."
+      }
+     },
+     {
+      "celulas": [
+       {
+        "pt": "08:16",
+        "en": "08:16"
+       },
+       {
+        "pt": "aluno.teo",
+        "en": "aluno.teo"
+       },
+       {
+        "pt": "celular, casa",
+        "en": "phone, home"
+       },
+       {
+        "pt": "entrou",
+        "en": "signed in"
+       }
+      ],
+      "certo": false,
+      "nivel": "info",
+      "fb": {
+       "pt": "Acertou na segunda tentativa: normal.",
+       "en": "Got it on the second try: normal."
+      }
+     },
+     {
+      "celulas": [
+       {
+        "pt": "22:40",
+        "en": "22:40"
+       },
+       {
+        "pt": "coord.lia",
+        "en": "coord.lia"
+       },
+       {
+        "pt": "notebook, casa",
+        "en": "laptop, home"
+       },
+       {
+        "pt": "entrou",
+        "en": "signed in"
+       }
+      ],
+      "certo": false,
+      "nivel": "info",
+      "fb": {
+       "pt": "Tarde, mas da casa de sempre e sem falhas antes.",
+       "en": "Late, but from the usual home and with no failures before."
+      }
+     }
+    ],
+    "fbOk": {
+     "pt": "Quatro linhas, mesma origem, três contas, três minutos, e a última deu certo.",
+     "en": "Four lines, same origin, three accounts, three minutes, and the last one worked."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Agrupe por **origem**: qual origem aparece em mais de uma conta?",
+     "en": "Group by **origin**: which origin shows up for more than one account?"
+    },
+    {
+     "pt": "Veja o **horário**: os eventos da origem desconhecida A estão todos colados.",
+     "en": "Look at the **time**: the events from unknown origin A are all close together."
+    },
+    {
+     "pt": "Exemplo resolvido: as linhas das 03:10, 03:10, 03:11 e 03:12, todas da origem desconhecida A.",
+     "en": "Worked example: the lines at 03:10, 03:10, 03:11 and 03:12, all from unknown origin A."
+    }
+   ],
+   "regra": {
+    "pt": "Uma linha é anomalia; o padrão é o sinal: mesma origem, várias contas, minutos colados.",
+    "en": "One line is an anomaly; the pattern is the signal: same origin, several accounts, minutes apart."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A Íris vai escrever o relatório da noite. O relatório precisa separar o que o log mostra do que ainda é palpite.",
+     "en": "Íris is writing the night's report. It must separate what the log shows from what is still a guess."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual registro está bem escrito?",
+     "en": "Which entry is well written?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Hacker invadiu a conta do prof. Davi e roubou as notas.”",
+       "en": "“A hacker broke into Prof. Davi's account and stole the grades.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mistura evidência com conclusões que o log não mostra (quem, e o que fez depois).",
+       "en": "It mixes evidence with conclusions the log doesn't show (who, and what happened next)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“03:10–03:12: origem desconhecida A errou senhas de 3 contas e entrou na do prof. Davi. Hipótese: senhas vazadas. Falta confirmar com ele e ver o que a conta fez.”",
+       "en": "“03:10–03:12: unknown origin A failed passwords on 3 accounts and signed into Prof. Davi's. Hypothesis: leaked passwords. Still to confirm with him and see what the account did.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: fato, hipótese e incerteza, cada um no seu lugar.",
+       "en": "Right: fact, hypothesis and uncertainty, each in its place."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Nada grave: só algumas senhas erradas de madrugada.”",
+       "en": "“Nothing serious: just a few wrong passwords overnight.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ignora a linha mais importante: a origem entrou numa conta.",
+       "en": "It ignores the most important line: the origin got into an account."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que o log mostra de verdade? Hora, conta, origem, resultado.",
+     "en": "What does the log really show? Time, account, origin, result."
+    },
+    {
+     "pt": "Um bom registro diz o que falta saber.",
+     "en": "A good entry says what is still unknown."
+    },
+    {
+     "pt": "Exemplo resolvido: fato (horário, origem, contas, uma entrada) + hipótese (senha vazada) + pendência (confirmar e olhar o que a conta fez).",
+     "en": "Worked example: fact (time, origin, accounts, one sign-in) + hypothesis (leaked password) + open item (confirm and check what the account did)."
+    }
+   ],
+   "regra": {
+    "pt": "No relatório, fato, hipótese e incerteza ficam separados e escritos.",
+    "en": "In the report, fact, hypothesis and uncertainty are kept separate and written down."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O Volt quer um alerta automático para pegar isso da próxima vez. A regra: avisar quando **uma mesma origem** errar a senha em **3 contas diferentes** em até 5 minutos.",
+     "en": "Volt wants an automatic alert to catch this next time. The rule: alert when **one origin** fails the password on **3 different accounts** within 5 minutes."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Falhas de senha por origem, numa janela de 5 minutos (fictício)",
+     "en": "Password failures per origin, within a 5-minute window (fictional)"
+    },
+    "colunas": [
+     {
+      "pt": "origem",
+      "en": "origin"
+     },
+     {
+      "pt": "contas diferentes com falha",
+      "en": "different accounts with failures"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "origem desconhecida A",
+       "en": "unknown origin A"
+      },
+      3
+     ],
+     [
+      {
+       "pt": "celular, casa (Téo)",
+       "en": "phone, home (Téo)"
+      },
+      1
+     ],
+     [
+      {
+       "pt": "rede da escola",
+       "en": "school network"
+      },
+      2
+     ],
+     [
+      {
+       "pt": "origem desconhecida B",
+       "en": "unknown origin B"
+      },
+      5
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantas origens disparam o alerta?",
+     "en": "How many origins trigger the alert?"
+    },
+    "valor": 2,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "A regra é “3 ou mais”: a origem B, com 5, também dispara.",
+       "en": "The rule is “3 or more”: origin B, with 5, also triggers."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "A rede da escola teve falhas em 2 contas: abaixo do limite.",
+       "en": "The school network had failures on 2 accounts: below the threshold."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare cada linha com o limite: 3 contas ou mais.",
+     "en": "Compare each row with the threshold: 3 accounts or more."
+    },
+    {
+     "pt": "3 conta (igual ao limite); 5 também; 1 e 2 não.",
+     "en": "3 counts (equal to the threshold); 5 does too; 1 and 2 don't."
+    },
+    {
+     "pt": "Exemplo resolvido: origem A (3) e origem B (5) disparam. Resposta: 2.",
+     "en": "Worked example: origin A (3) and origin B (5) trigger. Answer: 2."
+    }
+   ],
+   "regra": {
+    "pt": "Um bom alerta descreve o padrão (origem, contas, tempo), não cada erro isolado.",
+    "en": "A good alert describes the pattern (origin, accounts, time), not every single error."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "No seu celular chega: “Novo acesso à sua conta de e-mail · hoje, 04:20 · navegador desconhecido”. Você estava dormindo.",
+    "en": "Your phone gets: “New sign-in to your email account · today, 04:20 · unknown browser”. You were asleep."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer primeiro?",
+    "en": "What do you do first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ignorar: deve ser erro do sistema",
+      "en": "Ignore it: probably a system glitch"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode até ser, mas o custo de errar é alto. Confira antes de descartar.",
+      "en": "It might be, but being wrong is costly. Check before dismissing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Abrir o app oficial (não o link do aviso), ver os acessos recentes, encerrar as sessões estranhas e trocar a senha",
+      "en": "Open the official app (not the notice's link), check recent sign-ins, end the odd sessions and change the password"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: confirma pela via oficial, contém e reforça.",
+      "en": "Right: confirm through the official route, contain and strengthen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Responder ao e-mail do aviso perguntando se foi invasão",
+      "en": "Reply to the notice email asking if it was a break-in"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Avisos assim são imitados por golpistas. Use o app ou o site digitado por você.",
+      "en": "Notices like this are imitated by scammers. Use the app or a site you type yourself."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Evidência: um acesso às 04:20 que você não fez.",
+    "en": "Evidence: a 04:20 sign-in you didn't make."
+   },
+   {
+    "pt": "Confirme pelo caminho oficial, não pelo link do próprio aviso.",
+    "en": "Confirm through the official route, not the notice's own link."
+   },
+   {
+    "pt": "Exemplo resolvido: app oficial → atividade recente → sair de todas as sessões → senha nova e segundo fator.",
+    "en": "Worked example: official app → recent activity → sign out of all sessions → new password and second factor."
+   }
+  ],
+  "regra": {
+   "pt": "Aviso de acesso estranho: confirme pelo app oficial, encerre sessões e troque a senha.",
+   "en": "Odd sign-in notice: confirm through the official app, end sessions and change the password."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "“A conta entrou de uma origem nova.” Isso, sozinho, prova invasão?",
+    "en": "“The account signed in from a new origin.” Does that alone prove a break-in?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: é uma anomalia que pede confirmação",
+       "en": "No: it's an anomaly that calls for confirmation"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: pode ser viagem, celular novo ou invasão. Pergunte e investigue.",
+       "en": "Right: it could be travel, a new phone or a break-in. Ask and investigate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: origem nova é sempre ataque",
+       "en": "Yes: a new origin is always an attack"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pessoas viajam e trocam de aparelho. Anomalia não é prova.",
+       "en": "People travel and change devices. An anomaly isn't proof."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Log registra quando, quem, de onde e o resultado. Uma linha é anomalia; o padrão (mesma origem, várias contas, minutos colados) é o sinal. No relatório, evidência, hipótese e incerteza ficam separadas.",
+  "en": "A log records when, who, from where and the result. One line is an anomaly; the pattern (same origin, several accounts, minutes apart) is the signal. In the report, evidence, hypothesis and uncertainty stay separate."
+ }
+}
