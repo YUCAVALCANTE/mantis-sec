@@ -1,0 +1,48 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere se as missões e a ementa estão em dia com o conteúdo,
+# os links locais e as traduções, a sintaxe do JavaScript, e depois abre o jogo no Chromium: joga todas as
+# missões de ponta a ponta e roda a auditoria de acessibilidade (axe, WCAG 2.2 AA) em 3 larguras de tela.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Missões geradas a partir do conteúdo (e sem nada parecido com chave real)
+        run: python3 ferramentas/gerar_missoes.py --conferir
+      - name: Ementa gravada no HTML, links locais e traduções
+        run: |
+          node scripts/gerar-ementa.mjs --checar
+          node scripts/verificar.mjs
+      - name: Sintaxe do JavaScript
+        run: |
+          for f in js/*.js testes/*.mjs scripts/*.mjs; do node --check "$f"; done
+          for f in js/jogo/*.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || { echo "erro em $f"; exit 1; }; done
+      - name: Regras do jogo (funções puras)
+        run: node testes/regras.test.mjs
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Jogo e acessibilidade no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+          node testes/jogo.mjs http://localhost:8765/
+          node testes/acessibilidade.mjs http://localhost:8765/

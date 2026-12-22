@@ -1,0 +1,517 @@
+{
+ "id": "a-rede-da-clinica",
+ "mundo": "04",
+ "quem": "volt",
+ "titulo": {
+  "pt": "A rede da clínica",
+  "en": "The clinic's network"
+ },
+ "seo": {
+  "slug": "segmentacao-de-rede-zero-trust",
+  "titulo": {
+   "pt": "Segmentação de rede e confiança zero: aula grátis com simulador",
+   "en": "Network segmentation and zero trust: free lesson with simulator"
+  },
+  "descricao": {
+   "pt": "Escolha controles proporcionais para a rede de uma clínica fictícia: separar redes, acesso de fornecedor com prazo e confiança zero, bloqueando ataques sem quebrar o trabalho.",
+   "en": "Choose proportional controls for a fictional clinic's network: separate networks, time-limited vendor access and zero trust, blocking attacks without breaking work."
+  }
+ },
+ "abertura": {
+  "pt": "A clínica Vila Sol tem uma rede só: computadores da recepção, servidor de prontuários, câmeras, Wi-Fi dos pacientes e o acesso remoto do fornecedor. Tudo conversa com tudo. O Volt foi chamado depois que uma câmera apareceu numa lista de aparelhos invadidos.",
+  "en": "The Vila Sol clinic has one network: reception computers, the medical records server, cameras, patient Wi-Fi and the vendor's remote access. Everything talks to everything. Volt was called after a camera showed up on a list of hacked devices."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Numa rede plana, quem entra por qualquer porta chega em tudo. **Segmentar** é dividir a rede em partes com fronteiras: câmeras numa, visitantes noutra, servidores noutra, e só passa entre elas o que precisa passar.",
+    "en": "On a flat network, whoever gets in through any door reaches everything. **Segmenting** means dividing the network into parts with borders: cameras in one, visitors in another, servers in another, and only what needs to cross between them may cross."
+   },
+   {
+    "pt": "Mas defesa não é empilhar bloqueio. Um controle **proporcional** barra o ataque **sem quebrar** o trabalho legítimo. Desligar o Wi-Fi resolve o malware do visitante e também tira a internet de quem espera a consulta. E **confiança zero** lembra: estar dentro da rede não prova nada; cada acesso se confere.",
+    "en": "But defence isn't piling up blocks. A **proportional** control stops the attack **without breaking** legitimate work. Switching off Wi-Fi solves the visitor malware and also cuts internet for people waiting. And **zero trust** reminds us: being inside the network proves nothing; every access is checked."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Segmentação",
+     "en": "Segmentation"
+    },
+    "def": {
+     "pt": "Dividir a rede em zonas separadas, com regras do que pode passar de uma para outra.",
+     "en": "Dividing the network into separate zones, with rules for what may cross between them."
+    },
+    "dia": {
+     "pt": "Portas corta-fogo num prédio.",
+     "en": "Fire doors in a building."
+    },
+    "cidade": {
+     "pt": "Câmeras numa rede sem caminho até os prontuários.",
+     "en": "Cameras on a network with no path to the medical records."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Controle proporcional",
+     "en": "Proportional control"
+    },
+    "def": {
+     "pt": "Medida do tamanho do risco: barra o ataque e mantém o trabalho funcionando.",
+     "en": "A measure sized to the risk: it stops the attack and keeps work running."
+    },
+    "dia": {
+     "pt": "Trancar a porta, não emparedar a casa.",
+     "en": "Locking the door, not bricking up the house."
+    },
+    "cidade": {
+     "pt": "Wi-Fi de visitantes separado, em vez de nenhum Wi-Fi.",
+     "en": "A separate guest Wi-Fi, instead of no Wi-Fi."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Confiança zero",
+     "en": "Zero trust"
+    },
+    "def": {
+     "pt": "Nenhum aparelho ou pessoa é confiável só por estar dentro da rede. Cada acesso confirma identidade e permissão.",
+     "en": "No device or person is trusted just for being inside the network. Every access confirms identity and permission."
+    },
+    "dia": {
+     "pt": "Mostrar o crachá em cada sala, não só na portaria.",
+     "en": "Showing your badge at every room, not just the front desk."
+    },
+    "cidade": {
+     "pt": "O fornecedor entra só quando liberado, com prazo e segundo fator.",
+     "en": "The vendor gets in only when allowed, with a time limit and a second factor."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma escola tem impressoras velhas que não recebem mais atualização. Opções: jogar fora (quebra a impressão), deixar como está (risco), ou pôr as impressoras numa rede só delas, que só recebe trabalhos de impressão.",
+    "en": "A school has old printers that no longer get updates. Options: throw them out (breaks printing), leave them as they are (risk), or put the printers on their own network that only receives print jobs."
+   },
+   "passos": [
+    {
+     "pt": "Jogar fora: seguro, mas quebra o trabalho.",
+     "en": "Throw out: safe, but breaks work."
+    },
+    {
+     "pt": "Deixar: funciona, mas é a porta de entrada.",
+     "en": "Leave: works, but it's the way in."
+    },
+    {
+     "pt": "Segmentar: funciona e, se invadida, a impressora não alcança mais nada.",
+     "en": "Segment: works, and if hacked, the printer reaches nothing else."
+    }
+   ],
+   "conclusao": {
+    "pt": "Controle proporcional quase sempre é o do meio: limita o alcance em vez de cortar o serviço.",
+    "en": "The proportional control is almost always the middle one: it limits reach instead of cutting the service."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "“O notebook está na rede da empresa, então pode acessar o servidor.” Pela confiança zero, isso é…",
+    "en": "“The laptop is on the company network, so it may access the server.” Under zero trust, that's…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Errado: estar na rede não prova nada",
+      "en": "Wrong: being on the network proves nothing"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cada acesso confere quem é e se pode.",
+      "en": "Right: every access checks who it is and whether they may."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Certo: a rede é interna",
+      "en": "Right: the network is internal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Rede interna não é crachá. Um aparelho invadido também está “dentro”.",
+      "en": "An internal network isn't a badge. A hacked device is also “inside”."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Escolha até **3 controles** e simule. A meta: todo ataque bloqueado e nenhum trabalho legítimo quebrado.",
+     "en": "Choose up to **3 controls** and simulate. The goal: every attack blocked and no legitimate work broken."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Ligar **todos** os controles disponíveis seria a defesa mais segura?",
+     "en": "Would switching on **all** available controls be the safest defence?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, quanto mais bloqueio melhor",
+      "en": "Yes, the more blocking the better"
+     },
+     {
+      "pt": "Não, alguns quebram o trabalho da clínica",
+      "en": "No, some break the clinic's work"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Desligar o Wi-Fi e cortar o acesso remoto para sempre barram ataques, mas param a clínica. Defesa que quebra o serviço também é falha.",
+     "en": "Switching off Wi-Fi and cutting remote access forever stop attacks, but halt the clinic. A defence that breaks the service is also a failure."
+    }
+   },
+   "bancada": {
+    "tipo": "controles",
+    "titulo": {
+     "pt": "Simulador de defesa da rede",
+     "en": "Network defence simulator"
+    },
+    "maximo": 3,
+    "ataques": [
+     {
+      "id": "camera",
+      "texto": {
+       "pt": "Câmera invadida tenta chegar ao servidor de prontuários",
+       "en": "Hacked camera tries to reach the medical records server"
+      }
+     },
+     {
+      "id": "visitante",
+      "texto": {
+       "pt": "Notebook de paciente com malware no Wi-Fi",
+       "en": "Patient's laptop with malware on the Wi-Fi"
+      }
+     },
+     {
+      "id": "fornecedor",
+      "texto": {
+       "pt": "Senha do acesso remoto do fornecedor vaza",
+       "en": "Vendor's remote access password leaks"
+      }
+     }
+    ],
+    "tarefas": [
+     {
+      "id": "recepcao",
+      "texto": {
+       "pt": "Recepção agenda consultas no sistema",
+       "en": "Reception books appointments in the system"
+      }
+     },
+     {
+      "id": "medicos",
+      "texto": {
+       "pt": "Médicos leem prontuários",
+       "en": "Doctors read medical records"
+      }
+     },
+     {
+      "id": "wifi",
+      "texto": {
+       "pt": "Pacientes usam internet na sala de espera",
+       "en": "Patients use the internet in the waiting room"
+      }
+     },
+     {
+      "id": "manutencao",
+      "texto": {
+       "pt": "Fornecedor faz a manutenção mensal",
+       "en": "Vendor does the monthly maintenance"
+      }
+     }
+    ],
+    "controles": [
+     {
+      "id": "wifi-sep",
+      "texto": {
+       "pt": "Wi-Fi de pacientes numa rede separada, só com internet",
+       "en": "Patient Wi-Fi on a separate network, internet only"
+      },
+      "bloqueia": [
+       "visitante"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "cam-sep",
+      "texto": {
+       "pt": "Câmeras numa rede própria, sem caminho até os servidores",
+       "en": "Cameras on their own network, with no path to the servers"
+      },
+      "bloqueia": [
+       "camera"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "forn-jit",
+      "texto": {
+       "pt": "Acesso do fornecedor só quando liberado, com prazo e segundo fator",
+       "en": "Vendor access only when allowed, time-limited and with a second factor"
+      },
+      "bloqueia": [
+       "fornecedor"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "sem-wifi",
+      "texto": {
+       "pt": "Desligar todo o Wi-Fi",
+       "en": "Switch off all Wi-Fi"
+      },
+      "bloqueia": [
+       "visitante"
+      ],
+      "quebra": [
+       "wifi"
+      ]
+     },
+     {
+      "id": "sem-remoto",
+      "texto": {
+       "pt": "Bloquear todo acesso remoto para sempre",
+       "en": "Block all remote access forever"
+      },
+      "bloqueia": [
+       "fornecedor"
+      ],
+      "quebra": [
+       "manutencao"
+      ]
+     },
+     {
+      "id": "senha-forte",
+      "texto": {
+       "pt": "Trocar a senha do Wi-Fi por uma mais forte",
+       "en": "Change the Wi-Fi password to a stronger one"
+      },
+      "bloqueia": [],
+      "quebra": [],
+      "detalhe": {
+       "pt": "os pacientes recebem a senha nova na recepção",
+       "en": "patients get the new password at reception"
+      }
+     }
+    ],
+    "solucao": [
+     "wifi-sep",
+     "cam-sep",
+     "forn-jit"
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada ataque, procure o controle que barra **sem** quebrar nenhuma tarefa.",
+     "en": "For each attack, look for the control that blocks it **without** breaking any task."
+    },
+    {
+     "pt": "Separar costuma ser melhor que desligar. Liberar com prazo costuma ser melhor que proibir para sempre.",
+     "en": "Separating usually beats switching off. Time-limited access usually beats banning forever."
+    },
+    {
+     "pt": "Exemplo resolvido: Wi-Fi separado (visitante), câmeras separadas (câmera), acesso do fornecedor com prazo e segundo fator (fornecedor).",
+     "en": "Worked example: separate Wi-Fi (visitor), separate cameras (camera), vendor access time-limited with a second factor (vendor)."
+    }
+   ],
+   "regra": {
+    "pt": "Controle proporcional: barra o ataque sem quebrar o trabalho. Separar e limitar no tempo vencem desligar e proibir.",
+    "en": "A proportional control stops the attack without breaking work. Separating and time-limiting beat switching off and banning."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Depois da segmentação, um computador da recepção começa a fazer pedidos estranhos ao servidor de prontuários. Ele está na rede “confiável” dos funcionários.",
+     "en": "After segmentation, a reception computer starts making odd requests to the medical records server. It's on the “trusted” staff network."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Pela confiança zero, o servidor deve…",
+     "en": "Under zero trust, the server should…"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aceitar: o computador está na rede dos funcionários",
+       "en": "Accept: the computer is on the staff network"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estar na rede não prova nada: aparelhos internos também são invadidos.",
+       "en": "Being on the network proves nothing: internal devices get hacked too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Conferir quem pede e se aquele perfil pode ler prontuários; recepção não pode",
+       "en": "Check who's asking and whether that role may read medical records; reception may not"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: identidade e permissão a cada acesso. A recepção agenda; não lê prontuário.",
+       "en": "Right: identity and permission on every access. Reception books; it doesn't read records."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desligar a rede inteira até descobrir",
+       "en": "Shut down the whole network until it's figured out"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desproporcional: a clínica para. Barre o acesso indevido e investigue esse computador.",
+       "en": "Disproportionate: the clinic stops. Block the improper access and investigate that computer."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que a confiança zero diz sobre estar “dentro”?",
+     "en": "What does zero trust say about being “inside”?"
+    },
+    {
+     "pt": "Que tarefa a recepção tem? Ela inclui ler prontuário?",
+     "en": "What's reception's task? Does it include reading records?"
+    },
+    {
+     "pt": "Exemplo resolvido: o servidor confere perfil = recepção, ação = ler prontuário, e nega. O computador vai para investigação.",
+     "en": "Worked example: the server checks role = reception, action = read record, and denies. The computer goes for investigation."
+    }
+   ],
+   "regra": {
+    "pt": "Confiança zero: cada acesso confere identidade e permissão, mesmo vindo de dentro.",
+    "en": "Zero trust: every access checks identity and permission, even from inside."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Na sua casa: TV inteligente antiga (sem atualização), o notebook do trabalho e os celulares da família estão no mesmo Wi-Fi. O roteador permite criar uma rede de convidados.",
+    "en": "At home: an old smart TV (no updates), your work laptop and the family's phones are on the same Wi-Fi. The router can create a guest network."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a medida proporcional?",
+    "en": "What's the proportional measure?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Pôr a TV na rede de convidados",
+      "en": "Put the TV on the guest network"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a TV continua funcionando e, se invadida, não alcança o notebook.",
+      "en": "Right: the TV keeps working and, if hacked, can't reach the laptop."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Jogar a TV fora",
+      "en": "Throw the TV out"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seguro, mas quebra o uso. Separar resolve sem perder a TV.",
+      "en": "Safe, but breaks its use. Separating solves it without losing the TV."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: em casa não tem atacante",
+      "en": "Nothing: there are no attackers at home"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aparelhos sem atualização são alvos automáticos, em casa também.",
+      "en": "Unpatched devices are automatic targets, at home too."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual opção mantém tudo funcionando e limita o alcance da TV?",
+    "en": "Which option keeps everything working and limits the TV's reach?"
+   },
+   {
+    "pt": "Lembre das câmeras da clínica.",
+    "en": "Remember the clinic's cameras."
+   },
+   {
+    "pt": "Exemplo resolvido: rede de convidados para a TV e aparelhos sem atualização; notebook na rede principal.",
+    "en": "Worked example: guest network for the TV and unpatched devices; laptop on the main network."
+   }
+  ],
+  "regra": {
+   "pt": "Aparelho que não se atualiza vai para uma rede separada: funciona e não alcança o resto.",
+   "en": "A device that can't be updated goes on a separate network: it works and can't reach the rest."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Desligar o Wi-Fi da sala de espera para barrar malware de visitantes é…",
+    "en": "Switching off waiting-room Wi-Fi to stop visitor malware is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Desproporcional: quebra o serviço; separar a rede resolve",
+       "en": "Disproportionate: it breaks the service; separating the network solves it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Proporcional: barra o ataque",
+       "en": "Proportional: it stops the attack"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Barra, mas quebra a internet dos pacientes. Há opção que barra sem quebrar.",
+       "en": "It stops it, but cuts patients' internet. There's an option that blocks without breaking."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Rede plana = quem entra chega em tudo. Segmente: zonas separadas, só passa o necessário. Controle proporcional barra o ataque sem quebrar o trabalho (separar > desligar; prazo > proibir). Confiança zero: estar dentro não prova nada; cada acesso confere identidade e permissão.",
+  "en": "Flat network = whoever gets in reaches everything. Segment: separate zones, only what's needed crosses. A proportional control stops the attack without breaking work (separate > switch off; time-limit > ban). Zero trust: being inside proves nothing; every access checks identity and permission."
+ }
+}

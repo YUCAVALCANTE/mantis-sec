@@ -1,4 +1,4 @@
-// Grava no index.html a ementa em português e os dados estruturados Course,
+// Grava no ementa/index.html a ementa em português e os dados estruturados Course,
 // a partir de conteudo/ementa.js. Rode depois de mudar a ementa: node scripts/gerar-ementa.mjs
 // Com --checar, só confere se o index.html está em dia (usado no GitHub Actions).
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -36,19 +36,19 @@ const blocos = {
   course: '\n<script type="application/ld+json">\n' + JSON.stringify(course, null, 2) + '\n</script>\n'
 };
 
-const arquivo = join(raiz, 'index.html');
+const arquivo = join(raiz, 'ementa', 'index.html');
 const atual = readFileSync(arquivo, 'utf8');
 let novo = atual;
 for (const [nome, conteudo] of Object.entries(blocos)) {
   const re = new RegExp(`(<!-- ${nome}:inicio -->)[\\s\\S]*?(<!-- ${nome}:fim -->)`);
-  if (!re.test(novo)) { console.error(`Marcador ${nome} não encontrado no index.html`); process.exit(1); }
+  if (!re.test(novo)) { console.error(`Marcador ${nome} não encontrado no ementa/index.html`); process.exit(1); }
   novo = novo.replace(re, (_, a, b) => a + conteudo + b);
 }
 
 if (process.argv.includes('--checar')) {
-  if (novo !== atual) { console.error('index.html desatualizado: rode node scripts/gerar-ementa.mjs'); process.exit(1); }
-  console.log('index.html em dia com conteudo/ementa.js.');
+  if (novo !== atual) { console.error('ementa/index.html desatualizado: rode node scripts/gerar-ementa.mjs'); process.exit(1); }
+  console.log('ementa/index.html em dia com conteudo/ementa.js.');
 } else {
   writeFileSync(arquivo, novo);
-  console.log('Ementa e dados estruturados gravados no index.html.');
+  console.log('Ementa e dados estruturados gravados no ementa/index.html.');
 }

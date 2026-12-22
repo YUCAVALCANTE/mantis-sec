@@ -1,0 +1,501 @@
+{
+ "id": "tres-perfis",
+ "mundo": "02",
+ "quem": "iris",
+ "titulo": {
+  "pt": "Três perfis, uma escola",
+  "en": "Three roles, one school"
+ },
+ "seo": {
+  "slug": "permissoes-por-perfil-rbac",
+  "titulo": {
+   "pt": "Permissões por perfil (RBAC) e negar por padrão: aula grátis",
+   "en": "Role-based permissions (RBAC) and deny by default: free lesson"
+  },
+  "descricao": {
+   "pt": "Monte a matriz de permissões de três perfis numa aplicação simulada, aprenda controle de acesso por perfil (RBAC) e o princípio de negar por padrão.",
+   "en": "Build the permission matrix for three roles in a simulated application, and learn role-based access control (RBAC) and the deny-by-default principle."
+  }
+ },
+ "abertura": {
+  "pt": "Quando a Trilha Lúmen nasceu, era tudo pequeno e todo mundo era administrador. Cresceu. Agora são 2.000 alunos, 60 professores e 4 pessoas na coordenação, e cada conta ainda pode tudo.",
+  "en": "When Trilha Lúmen started, everything was small and everyone was an administrator. It grew. Now there are 2,000 students, 60 teachers and 4 coordinators, and every account can still do everything."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Dar permissão pessoa por pessoa não escala. O jeito comum é criar **perfis** (aluno, professor, coordenação) e dar permissões ao perfil. Quem entra num perfil herda o que ele pode.",
+    "en": "Granting permissions person by person doesn't scale. The common way is to create **roles** (student, teacher, coordinator) and give permissions to the role. Whoever joins a role inherits what it may do."
+   },
+   {
+    "pt": "A regra de ouro é **negar por padrão**: começa sem nada e libera só o que cada perfil precisa para trabalhar. Permissão sobrando é risco sem benefício: se a conta for roubada, o estrago é do tamanho do que ela pode.",
+    "en": "The golden rule is **deny by default**: start with nothing and allow only what each role needs to work. Leftover permission is risk without benefit: if the account is stolen, the damage is as big as what it can do."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Perfil (papel)",
+     "en": "Role"
+    },
+    "def": {
+     "pt": "Um conjunto de permissões com nome, dado a um grupo de pessoas.",
+     "en": "A named set of permissions given to a group of people."
+    },
+    "dia": {
+     "pt": "No condomínio: morador, porteiro, síndico.",
+     "en": "In a building: resident, doorman, manager."
+    },
+    "cidade": {
+     "pt": "Aluno, professor e coordenação na Trilha Lúmen.",
+     "en": "Student, teacher and coordinator at Trilha Lúmen."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Negar por padrão",
+     "en": "Deny by default"
+    },
+    "def": {
+     "pt": "Nada é permitido até que uma regra libere. O contrário (tudo liberado, bloquear o que lembrar) sempre esquece algo.",
+     "en": "Nothing is allowed until a rule allows it. The opposite (allow everything, block what you remember) always forgets something."
+    },
+    "dia": {
+     "pt": "Lista de convidados na festa, em vez de lista de barrados.",
+     "en": "A guest list at the party, instead of a banned list."
+    },
+    "cidade": {
+     "pt": "Perfil novo nasce sem permissão nenhuma.",
+     "en": "A new role starts with no permissions at all."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ação sensível",
+     "en": "Sensitive action"
+    },
+    "def": {
+     "pt": "Ação cujo abuso causa estrago grande ou difícil de desfazer: apagar, exportar tudo, mudar permissões.",
+     "en": "An action whose misuse causes large or hard-to-undo damage: deleting, exporting everything, changing permissions."
+    },
+    "dia": {
+     "pt": "Transferir dinheiro, apagar fotos da nuvem.",
+     "en": "Transferring money, deleting cloud photos."
+    },
+    "cidade": {
+     "pt": "Exportar todos os dados dos alunos.",
+     "en": "Exporting all student data."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Na biblioteca: leitor pega livro emprestado; bibliotecário registra empréstimos; direção compra livros. A direção precisa registrar empréstimos? Não, então não recebe essa permissão.",
+    "en": "At the library: readers borrow books; librarians record loans; management buys books. Does management need to record loans? No, so it doesn't get that permission."
+   },
+   "passos": [
+    {
+     "pt": "Liste as tarefas de cada perfil.",
+     "en": "List each role's tasks."
+    },
+    {
+     "pt": "Para cada tarefa, a permissão mínima que ela exige.",
+     "en": "For each task, the minimum permission it needs."
+    },
+    {
+     "pt": "Tudo que não está na lista fica negado.",
+     "en": "Anything not on the list stays denied."
+    }
+   ],
+   "conclusao": {
+    "pt": "A matriz sai das tarefas, não do cargo: ser chefe não é motivo para poder tudo.",
+    "en": "The matrix comes from the tasks, not the job title: being the boss is no reason to be able to do everything."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um perfil novo de “monitor” acabou de ser criado. Com que permissões ele nasce?",
+    "en": "A new “tutor” role has just been created. What permissions does it start with?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nenhuma, até liberar o que ele precisa",
+      "en": "None, until what it needs is allowed"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: negar por padrão.",
+      "en": "Right: deny by default."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As mesmas do professor, depois a gente tira",
+      "en": "The same as a teacher, we'll remove some later"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Depois a gente tira” costuma virar nunca. Comece do zero.",
+      "en": "“We'll remove some later” tends to become never. Start from zero."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Hoje todo mundo pode tudo. Ajuste a matriz para que **cada tarefa funcione** e **nada sobre**.",
+     "en": "Today everyone can do everything. Adjust the matrix so **every task works** and **nothing is left over**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Das 18 caixas marcadas, quantas você acha que vão sobrar marcadas no fim?",
+     "en": "Of the 18 ticked boxes, how many do you think will stay ticked in the end?"
+    },
+    "opcoes": [
+     {
+      "pt": "Mais de 12",
+      "en": "More than 12"
+     },
+     {
+      "pt": "Entre 7 e 12",
+      "en": "Between 7 and 12"
+     },
+     {
+      "pt": "6 ou menos",
+      "en": "6 or fewer"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Só 6: uma para o aluno, duas para o professor e três para a coordenação. As outras 12 eram risco sem uso.",
+     "en": "Only 6: one for students, two for teachers and three for coordinators. The other 12 were unused risk."
+    }
+   },
+   "bancada": {
+    "tipo": "matriz",
+    "titulo": {
+     "pt": "Matriz de permissões",
+     "en": "Permission matrix"
+    },
+    "instrucao": {
+     "pt": "Desmarque o que sobra; mantenha o que cada tarefa precisa. Depois confira.",
+     "en": "Untick what's extra; keep what each task needs. Then check."
+    },
+    "papeis": [
+     {
+      "id": "aluno",
+      "nome": {
+       "pt": "Aluno",
+       "en": "Student"
+      }
+     },
+     {
+      "id": "prof",
+      "nome": {
+       "pt": "Professor",
+       "en": "Teacher"
+      }
+     },
+     {
+      "id": "coord",
+      "nome": {
+       "pt": "Coordenação",
+       "en": "Coordinator"
+      }
+     }
+    ],
+    "acoes": [
+     {
+      "id": "ver-proprias",
+      "texto": {
+       "pt": "Ver as próprias notas",
+       "en": "See own grades"
+      }
+     },
+     {
+      "id": "ver-turma",
+      "texto": {
+       "pt": "Ver as notas da turma",
+       "en": "See the class's grades"
+      }
+     },
+     {
+      "id": "lancar",
+      "texto": {
+       "pt": "Lançar notas",
+       "en": "Enter grades"
+      }
+     },
+     {
+      "id": "cadastro",
+      "texto": {
+       "pt": "Editar cadastro de pessoas",
+       "en": "Edit people's records"
+      },
+      "sensivel": true
+     },
+     {
+      "id": "apagar",
+      "texto": {
+       "pt": "Apagar uma turma",
+       "en": "Delete a class"
+      },
+      "sensivel": true
+     },
+     {
+      "id": "exportar",
+      "texto": {
+       "pt": "Exportar todos os dados",
+       "en": "Export all data"
+      },
+      "sensivel": true
+     }
+    ],
+    "tarefas": [
+     {
+      "papel": "aluno",
+      "texto": {
+       "pt": "acompanha o próprio boletim",
+       "en": "follows their own report card"
+      }
+     },
+     {
+      "papel": "prof",
+      "texto": {
+       "pt": "vê as notas da turma e lança as notas das provas",
+       "en": "sees the class's grades and enters test grades"
+      }
+     },
+     {
+      "papel": "coord",
+      "texto": {
+       "pt": "mantém o cadastro, fecha turmas no fim do ano e envia o relatório anual (exportação)",
+       "en": "maintains records, closes classes at year end and sends the annual report (export)"
+      }
+     }
+    ],
+    "inicial": {
+     "aluno": [
+      "ver-proprias",
+      "ver-turma",
+      "lancar",
+      "cadastro",
+      "apagar",
+      "exportar"
+     ],
+     "prof": [
+      "ver-proprias",
+      "ver-turma",
+      "lancar",
+      "cadastro",
+      "apagar",
+      "exportar"
+     ],
+     "coord": [
+      "ver-proprias",
+      "ver-turma",
+      "lancar",
+      "cadastro",
+      "apagar",
+      "exportar"
+     ]
+    },
+    "precisa": {
+     "aluno": [
+      "ver-proprias"
+     ],
+     "prof": [
+      "ver-turma",
+      "lancar"
+     ],
+     "coord": [
+      "cadastro",
+      "apagar",
+      "exportar"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Leia a tarefa de cada perfil e marque só o que ela exige.",
+     "en": "Read each role's task and tick only what it requires."
+    },
+    {
+     "pt": "A coordenação não lança notas nem precisa ver o boletim para manter o cadastro.",
+     "en": "Coordinators don't enter grades and don't need report cards to maintain records."
+    },
+    {
+     "pt": "Exemplo resolvido: aluno = ver as próprias; professor = ver turma + lançar; coordenação = cadastro + apagar turma + exportar.",
+     "en": "Worked example: student = see own; teacher = see class + enter; coordinator = records + delete class + export."
+    }
+   ],
+   "regra": {
+    "pt": "A matriz sai das tarefas: cada perfil recebe só o que o trabalho dele exige.",
+    "en": "The matrix comes from the tasks: each role gets only what its work requires."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Antes da mudança, havia 18 permissões marcadas. Agora há 6.",
+     "en": "Before the change, there were 18 ticked permissions. Now there are 6."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantas permissões eram risco sem uso?",
+     "en": "How many permissions were unused risk?"
+    },
+    "valor": 12,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 6,
+      "fb": {
+       "pt": "6 é o que ficou. Pergunta: quanto saiu?",
+       "en": "6 is what's left. The question: how many went?"
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Total antes menos o que ficou.",
+     "en": "Total before minus what's left."
+    },
+    {
+     "pt": "18 − 6.",
+     "en": "18 − 6."
+    },
+    {
+     "pt": "Exemplo resolvido: 18 − 6 = 12 permissões que só serviam para aumentar o estrago de uma conta roubada.",
+     "en": "Worked example: 18 − 6 = 12 permissions that only made a stolen account's damage bigger."
+    }
+   ],
+   "regra": {
+    "pt": "Contar o que sobrava mostra o tamanho do risco que você tirou sem quebrar nada.",
+    "en": "Counting what was left over shows the size of the risk you removed without breaking anything."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Num clube de leitura, a pasta compartilhada tem três perfis: leitor (lê os livros do mês), moderador (adiciona livros) e dono (apaga a pasta e muda permissões). Uma pessoa nova entra para **ler**.",
+    "en": "In a book club, the shared folder has three roles: reader (reads the month's books), moderator (adds books) and owner (deletes the folder and changes permissions). A new person joins to **read**."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual perfil ela recebe?",
+    "en": "Which role do they get?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Leitor",
+      "en": "Reader"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o mínimo para a tarefa dela.",
+      "en": "Right: the minimum for their task."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Moderador, para ajudar se precisar",
+      "en": "Moderator, to help if needed"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Se precisar” é motivo para pedir depois, não para dar agora.",
+      "en": "“If needed” is a reason to ask later, not to grant now."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dono, para não ter que pedir nada",
+      "en": "Owner, so they never have to ask"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dono pode apagar a pasta de todo mundo. Muito estrago para quem só vai ler.",
+      "en": "Owners can delete everyone's folder. A lot of damage for someone who'll only read."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é a tarefa dela?",
+    "en": "What's their task?"
+   },
+   {
+    "pt": "Negar por padrão: o mínimo que cumpre a tarefa.",
+    "en": "Deny by default: the minimum that does the task."
+   },
+   {
+    "pt": "Exemplo resolvido: tarefa = ler → perfil leitor.",
+    "en": "Worked example: task = read → reader role."
+   }
+  ],
+  "regra": {
+   "pt": "Perfil novo: o mínimo que cumpre a tarefa. Mais permissão se pede quando a tarefa mudar.",
+   "en": "New role: the minimum that does the task. More permission is requested when the task changes."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "iris",
+   "pergunta": {
+    "pt": "“Negar por padrão” quer dizer…",
+    "en": "“Deny by default” means…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada é permitido até uma regra liberar",
+       "en": "Nothing is allowed until a rule allows it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tudo é permitido até alguém reclamar",
+       "en": "Everything is allowed until someone complains"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o contrário, e sempre esquece algum caso.",
+       "en": "That's the opposite, and it always forgets a case."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Permissão vai para o perfil, não para a pessoa. Negar por padrão: perfil novo nasce sem nada. A matriz sai das tarefas: cada perfil recebe só o que o trabalho exige. Permissão sobrando é risco sem benefício.",
+  "en": "Permissions go to the role, not the person. Deny by default: a new role starts with nothing. The matrix comes from the tasks: each role gets only what its work requires. Leftover permission is risk without benefit."
+ }
+}

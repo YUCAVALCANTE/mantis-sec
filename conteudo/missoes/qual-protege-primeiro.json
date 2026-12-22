@@ -1,0 +1,502 @@
+{
+ "id": "qual-protege-primeiro",
+ "mundo": "01",
+ "quem": "volt",
+ "titulo": {
+  "pt": "Qual serviço protege primeiro?",
+  "en": "Which service do you protect first?"
+ },
+ "seo": {
+  "slug": "priorizar-riscos-chance-impacto",
+  "titulo": {
+   "pt": "Como priorizar riscos de segurança: chance × impacto (aula grátis)",
+   "en": "How to prioritise security risks: likelihood × impact (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a montar uma matriz de risco simples, multiplicando chance e impacto, para decidir o que proteger primeiro quando o tempo e o dinheiro são limitados.",
+   "en": "Learn to build a simple risk matrix, multiplying likelihood and impact, to decide what to protect first when time and money are limited."
+  }
+ },
+ "abertura": {
+  "pt": "O Volt tem uma semana e uma pessoa para ajudar. A lista de serviços da escola tem quatro itens e todos parecem urgentes. Proteger tudo igual não cabe na semana. Por onde começar?",
+  "en": "Volt has one week and one person to help. The school's service list has four items and all of them look urgent. Protecting everything equally won't fit in the week. Where to start?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Recursos são sempre menores que a lista de problemas. Por isso a segurança **prioriza**: dá mais atenção ao que tem mais risco.",
+    "en": "Resources are always smaller than the list of problems. That's why security **prioritises**: it gives most attention to whatever carries most risk."
+   },
+   {
+    "pt": "Um jeito simples: dar uma nota de 1 a 3 para a **chance** de algo acontecer e outra para o **impacto** se acontecer. O **risco** é chance × impacto. Nota 9 vem antes de nota 3. A **criticidade** de um serviço é o quanto a organização depende dele.",
+    "en": "A simple way: score the **likelihood** of something happening from 1 to 3, and the **impact** if it does. **Risk** is likelihood × impact. A 9 comes before a 3. A service's **criticality** is how much the organisation depends on it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Chance (probabilidade)",
+     "en": "Likelihood"
+    },
+    "def": {
+     "pt": "O quanto é provável que a ameaça aproveite a vulnerabilidade. Cresce com exposição na internet, fraqueza conhecida, interesse de atacantes.",
+     "en": "How likely the threat is to exploit the vulnerability. It grows with internet exposure, known weaknesses, attacker interest."
+    },
+    "dia": {
+     "pt": "Deixar a bicicleta sem cadeado numa rua movimentada.",
+     "en": "Leaving your bike unlocked on a busy street."
+    },
+    "cidade": {
+     "pt": "O portal de matrícula fica aberto na internet e recebe tentativas todo dia.",
+     "en": "The enrolment portal is open on the internet and gets attempts every day."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Impacto",
+     "en": "Impact"
+    },
+    "def": {
+     "pt": "O tamanho do estrago: dados expostos, serviço parado, dinheiro perdido, confiança abalada.",
+     "en": "The size of the damage: data exposed, service down, money lost, trust shaken."
+    },
+    "dia": {
+     "pt": "Perder a carteira com documentos é pior que perder um guarda-chuva.",
+     "en": "Losing a wallet with ID is worse than losing an umbrella."
+    },
+    "cidade": {
+     "pt": "Vazar o cadastro de alunos tem impacto alto; trocar um recado do mural, baixo.",
+     "en": "Leaking student records has high impact; changing a notice, low."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Matriz de risco",
+     "en": "Risk matrix"
+    },
+    "def": {
+     "pt": "Tabela que cruza chance e impacto para ordenar os riscos. Com notas de 1 a 3, o risco vai de 1 a 9.",
+     "en": "A table that crosses likelihood and impact to rank risks. With scores from 1 to 3, risk goes from 1 to 9."
+    },
+    "dia": {
+     "pt": "Decidir o que consertar primeiro na casa: telhado pingando na fiação ou porta rangendo?",
+     "en": "Deciding what to fix first at home: a roof leaking onto wiring or a squeaky door?"
+    },
+    "cidade": {
+     "pt": "Portal 3 × 3 = 9 vem antes do mural 3 × 1 = 3.",
+     "en": "Portal 3 × 3 = 9 comes before the board 3 × 1 = 3."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Dois problemas na biblioteca: (a) o catálogo público pode ser pichado (chance 3, impacto 1); (b) o computador com os empréstimos não tem backup (chance 2, impacto 3).",
+    "en": "Two problems at the library: (a) the public catalogue could be defaced (likelihood 3, impact 1); (b) the loans computer has no backup (likelihood 2, impact 3)."
+   },
+   "passos": [
+    {
+     "pt": "Risco de (a): 3 × 1 = **3**.",
+     "en": "Risk of (a): 3 × 1 = **3**."
+    },
+    {
+     "pt": "Risco de (b): 2 × 3 = **6**.",
+     "en": "Risk of (b): 2 × 3 = **6**."
+    },
+    {
+     "pt": "Começa por (b), mesmo sendo menos provável.",
+     "en": "Start with (b), even though it's less likely."
+    }
+   ],
+   "conclusao": {
+    "pt": "O mais provável nem sempre é o mais arriscado: o impacto pesa igual.",
+    "en": "The most likely isn't always the riskiest: impact weighs just as much."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Chance 1 e impacto 3. Qual o risco?",
+    "en": "Likelihood 1 and impact 3. What's the risk?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "4",
+      "en": "4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Somar não funciona aqui: multiplique.",
+      "en": "Adding doesn't work here: multiply."
+     }
+    },
+    {
+     "texto": {
+      "pt": "3",
+      "en": "3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 1 × 3 = 3.",
+      "en": "Right: 1 × 3 = 3."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse seria o risco com impacto 1. Multiplique os dois.",
+      "en": "That would be the risk with impact 1. Multiply both."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Aqui estão os quatro serviços com as notas que a equipe deu. Ordene do maior para o menor risco.",
+     "en": "Here are the four services with the scores the team gave. Rank them from highest to lowest risk."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Serviços da Trilha Lúmen (cenário fictício) · chance e impacto de 1 a 3",
+     "en": "Trilha Lúmen services (fictional scenario) · likelihood and impact from 1 to 3"
+    },
+    "colunas": [
+     {
+      "pt": "serviço",
+      "en": "service"
+     },
+     {
+      "pt": "o que guarda",
+      "en": "what it holds"
+     },
+     {
+      "pt": "chance",
+      "en": "likelihood"
+     },
+     {
+      "pt": "impacto",
+      "en": "impact"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Portal de matrícula",
+       "en": "Enrolment portal"
+      },
+      {
+       "pt": "dados pessoais de 2.000 alunos",
+       "en": "personal data of 2,000 students"
+      },
+      3,
+      3
+     ],
+     [
+      {
+       "pt": "Pagamentos",
+       "en": "Payments"
+      },
+      {
+       "pt": "cobranças e recibos",
+       "en": "invoices and receipts"
+      },
+      2,
+      3
+     ],
+     [
+      {
+       "pt": "Wiki dos professores",
+       "en": "Teachers' wiki"
+      },
+      {
+       "pt": "planos de aula",
+       "en": "lesson plans"
+      },
+      2,
+      2
+     ],
+     [
+      {
+       "pt": "Mural de avisos",
+       "en": "Notice board"
+      },
+      {
+       "pt": "recados públicos",
+       "en": "public notices"
+      },
+      3,
+      1
+     ]
+    ]
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O mural de avisos tem a chance mais alta (3). Ele fica entre os dois primeiros?",
+     "en": "The notice board has the highest likelihood (3). Does it make the top two?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, chance alta é o que mais pesa",
+      "en": "Yes, high likelihood matters most"
+     },
+     {
+      "pt": "Não, o impacto baixo puxa o risco para baixo",
+      "en": "No, the low impact pulls the risk down"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "3 × 1 = 3: o menor risco da lista, apesar da chance alta.",
+     "en": "3 × 1 = 3: the lowest risk on the list, despite the high likelihood."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Fila de prioridades",
+     "en": "Priority queue"
+    },
+    "instrucao": {
+     "pt": "Use as setas para pôr o maior risco no topo. Risco = chance × impacto.",
+     "en": "Use the arrows to put the highest risk on top. Risk = likelihood × impact."
+    },
+    "topo": {
+     "pt": "Maior risco",
+     "en": "Highest risk"
+    },
+    "fim": {
+     "pt": "Menor risco",
+     "en": "Lowest risk"
+    },
+    "itens": [
+     {
+      "id": "mural",
+      "texto": {
+       "pt": "Mural de avisos",
+       "en": "Notice board"
+      },
+      "detalhe": {
+       "pt": "chance 3 · impacto 1",
+       "en": "likelihood 3 · impact 1"
+      }
+     },
+     {
+      "id": "wiki",
+      "texto": {
+       "pt": "Wiki dos professores",
+       "en": "Teachers' wiki"
+      },
+      "detalhe": {
+       "pt": "chance 2 · impacto 2",
+       "en": "likelihood 2 · impact 2"
+      }
+     },
+     {
+      "id": "pag",
+      "texto": {
+       "pt": "Pagamentos",
+       "en": "Payments"
+      },
+      "detalhe": {
+       "pt": "chance 2 · impacto 3",
+       "en": "likelihood 2 · impact 3"
+      }
+     },
+     {
+      "id": "portal",
+      "texto": {
+       "pt": "Portal de matrícula",
+       "en": "Enrolment portal"
+      },
+      "detalhe": {
+       "pt": "chance 3 · impacto 3",
+       "en": "likelihood 3 · impact 3"
+      }
+     }
+    ],
+    "ordem": [
+     "portal",
+     "pag",
+     "wiki",
+     "mural"
+    ],
+    "dica": {
+     "pt": "Calcule cada um: 9, 6, 4 e 3.",
+     "en": "Work each one out: 9, 6, 4 and 3."
+    },
+    "fbOk": {
+     "pt": "Portal 9, pagamentos 6, wiki 4, mural 3.",
+     "en": "Portal 9, payments 6, wiki 4, board 3."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Multiplique chance por impacto em cada linha.",
+     "en": "Multiply likelihood by impact on each row."
+    },
+    {
+     "pt": "Portal: 3 × 3. Pagamentos: 2 × 3. Wiki: 2 × 2. Mural: 3 × 1.",
+     "en": "Portal: 3 × 3. Payments: 2 × 3. Wiki: 2 × 2. Board: 3 × 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 9 (portal), 6 (pagamentos), 4 (wiki), 3 (mural). Essa é a ordem.",
+     "en": "Worked example: 9 (portal), 6 (payments), 4 (wiki), 3 (board). That's the order."
+    }
+   ],
+   "regra": {
+    "pt": "Ordene por chance × impacto; chance alta com impacto baixo fica no fim da fila.",
+    "en": "Rank by likelihood × impact; high likelihood with low impact goes to the back of the queue."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "A equipe instalou segundo fator no portal. Agora a chance de alguém entrar com senha roubada caiu de 3 para 1. O impacto continua 3.",
+     "en": "The team added a second factor to the portal. Now the likelihood of someone getting in with a stolen password dropped from 3 to 1. Impact is still 3."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Qual o novo risco do portal?",
+     "en": "What's the portal's new risk?"
+    },
+    "valor": 3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 9,
+      "fb": {
+       "pt": "Esse era o risco antes do controle. A chance mudou.",
+       "en": "That was the risk before the control. The likelihood changed."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "Somar não vale: multiplique 1 × 3.",
+       "en": "Adding doesn't count: multiply 1 × 3."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O controle mexeu em qual das duas notas?",
+     "en": "Which of the two scores did the control change?"
+    },
+    {
+     "pt": "Nova chance 1, impacto 3.",
+     "en": "New likelihood 1, impact 3."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 × 3 = 3. O portal sai do topo e os pagamentos (6) viram a prioridade.",
+     "en": "Worked example: 1 × 3 = 3. The portal leaves the top and payments (6) become the priority."
+    }
+   ],
+   "regra": {
+    "pt": "Um controle reduz a chance, o impacto ou os dois; depois dele, recalcule e reordene a fila.",
+    "en": "A control reduces the likelihood, the impact or both; after it, recalculate and re-rank the queue."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Seu celular tem três coisas a proteger: (a) o app do banco, que já pede biometria (chance 1, impacto 3); (b) o e-mail, sem segundo fator (chance 2, impacto 3); (c) um jogo com conta salva (chance 2, impacto 1).",
+    "en": "Your phone has three things to protect: (a) the banking app, which already asks for biometrics (likelihood 1, impact 3); (b) email, with no second factor (likelihood 2, impact 3); (c) a game with a saved account (likelihood 2, impact 1)."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual você protege primeiro?",
+    "en": "Which do you protect first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O banco: é onde está o dinheiro",
+      "en": "The bank: that's where the money is"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O impacto é alto, mas a chance já é 1: risco 3.",
+      "en": "Impact is high, but the likelihood is already 1: risk 3."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O e-mail: risco 6, o maior dos três",
+      "en": "Email: risk 6, the highest of the three"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. E ainda recupera as outras contas, o que aumenta o impacto real.",
+      "en": "Right. And it also recovers the other accounts, which raises the real impact."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O jogo: é o mais fácil de proteger",
+      "en": "The game: it's the easiest to protect"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Fácil não é critério de prioridade. Risco 2 × 1 = 2.",
+      "en": "Easy isn't a priority criterion. Risk 2 × 1 = 2."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Calcule os três riscos.",
+    "en": "Work out the three risks."
+   },
+   {
+    "pt": "Banco 1 × 3, e-mail 2 × 3, jogo 2 × 1.",
+    "en": "Bank 1 × 3, email 2 × 3, game 2 × 1."
+   },
+   {
+    "pt": "Exemplo resolvido: 3, 6 e 2. O e-mail vem primeiro: ligue o segundo fator nele.",
+    "en": "Worked example: 3, 6 and 2. Email comes first: turn on its second factor."
+   }
+  ],
+  "regra": {
+   "pt": "Priorize pelo risco calculado, não pelo que parece mais importante nem pelo que é mais fácil.",
+   "en": "Prioritise by calculated risk, not by what seems most important or what's easiest."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Chance 2 e impacto 2 dão risco…",
+    "en": "Likelihood 2 and impact 2 give a risk of…"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Recursos são limitados: priorize. Risco = chance × impacto (notas de 1 a 3 dão de 1 a 9). Chance alta com impacto baixo vai para o fim da fila. Depois de um controle, recalcule e reordene.",
+  "en": "Resources are limited: prioritise. Risk = likelihood × impact (scores from 1 to 3 give 1 to 9). High likelihood with low impact goes to the back. After a control, recalculate and re-rank."
+ }
+}

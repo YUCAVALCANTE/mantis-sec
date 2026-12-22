@@ -1,0 +1,629 @@
+{
+ "id": "a-chave-que-vazou",
+ "mundo": "03",
+ "quem": "volt",
+ "titulo": {
+  "pt": "A chave que vazou",
+  "en": "The key that leaked"
+ },
+ "seo": {
+  "slug": "chave-secreta-vazou-no-github",
+  "titulo": {
+   "pt": "Chave secreta vazou no GitHub: o que fazer (aula grátis)",
+   "en": "Secret key leaked on GitHub: what to do (free lesson)"
+  },
+  "descricao": {
+   "pt": "Diferença entre chave publicável e chave secreta, por que apagar o commit não basta, como girar a chave e como a varredura de segredos e a proteção de push evitam o próximo vazamento.",
+   "en": "The difference between publishable and secret keys, why deleting the commit isn't enough, how to rotate the key and how secret scanning and push protection prevent the next leak."
+  }
+ },
+ "abertura": {
+  "pt": "Segunda-feira, 08:12. Chega um e-mail automático do serviço de código: “Encontramos um possível segredo no repositório trilha-lumen”. Alguém, com pressa, subiu o arquivo de configuração com a chave secreta do banco da escola.",
+  "en": "Monday, 08:12. An automatic email arrives from the code service: “We found a possible secret in the trilha-lumen repository”. Someone in a hurry pushed the config file with the school database's secret key."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Muitos serviços dão **duas chaves**. A **chave publicável** só identifica o projeto e pode ir para o navegador: quem protege os dados são as **regras de acesso** do servidor. A **chave secreta** passa por cima dessas regras e **nunca** pode sair do servidor.",
+    "en": "Many services give you **two keys**. The **publishable key** only identifies the project and may go in the browser: what protects the data are the server's **access rules**. The **secret key** bypasses those rules and must **never** leave the server."
+   },
+   {
+    "pt": "Se uma chave secreta vazou, **apagar o arquivo não basta**: o histórico do repositório guarda tudo, e robôs varrem repositórios públicos em minutos. O certo é **girar** a chave (gerar uma nova e revogar a antiga) e só depois limpar. Para não repetir: **varredura de segredos** e **proteção de push**, que barram o envio antes de ele acontecer.",
+    "en": "If a secret key leaked, **deleting the file isn't enough**: the repository history keeps everything, and bots scan public repositories within minutes. The right move is to **rotate** the key (generate a new one and revoke the old) and only then clean up. To avoid a repeat: **secret scanning** and **push protection**, which block the push before it happens."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Chave publicável",
+     "en": "Publishable key"
+    },
+    "def": {
+     "pt": "Identifica o projeto para o navegador. Sozinha, não dá acesso a nada que as regras do servidor não liberem.",
+     "en": "Identifies the project to the browser. On its own, it gives access to nothing the server's rules don't allow."
+    },
+    "dia": {
+     "pt": "O número do prédio: todo mundo vê, mas não abre a porta.",
+     "en": "The building's street number: everyone sees it, but it doesn't open the door."
+    },
+    "cidade": {
+     "pt": "pub_demo_q7Rk, no código do site da escola.",
+     "en": "pub_demo_q7Rk, in the school website's code."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Chave secreta",
+     "en": "Secret key"
+    },
+    "def": {
+     "pt": "Dá acesso total, passando por cima das regras. Fica só no servidor, em variável de ambiente ou cofre de segredos.",
+     "en": "Gives full access, bypassing the rules. It stays on the server only, in an environment variable or a secrets vault."
+    },
+    "dia": {
+     "pt": "A chave mestra do prédio.",
+     "en": "The building's master key."
+    },
+    "cidade": {
+     "pt": "sec_demo_••••: nunca no repositório, nunca no navegador.",
+     "en": "sec_demo_••••: never in the repository, never in the browser."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Girar (rotacionar) a chave",
+     "en": "Rotate the key"
+    },
+    "def": {
+     "pt": "Gerar uma chave nova, trocar nos lugares legítimos e revogar a antiga, que deixa de funcionar.",
+     "en": "Generate a new key, swap it in the legitimate places and revoke the old one, which stops working."
+    },
+    "dia": {
+     "pt": "Trocar a fechadura depois de perder a chave de casa.",
+     "en": "Changing the lock after losing your house key."
+    },
+    "cidade": {
+     "pt": "A chave vazada para de abrir o banco da escola.",
+     "en": "The leaked key stops opening the school database."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Varredura de segredos e proteção de push",
+     "en": "Secret scanning and push protection"
+    },
+    "def": {
+     "pt": "O serviço de código procura padrões de chaves no repositório e avisa; com a proteção de push, ele recusa o envio que contém um segredo.",
+     "en": "The code service looks for key patterns in the repository and alerts; with push protection, it refuses a push that contains a secret."
+    },
+    "dia": {
+     "pt": "Detector de metais na porta do banco.",
+     "en": "A metal detector at the bank door."
+    },
+    "cidade": {
+     "pt": "O e-mail de 08:12 veio da varredura. A proteção de push teria barrado antes.",
+     "en": "The 08:12 email came from scanning. Push protection would have stopped it earlier."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A pessoa vê o alerta e apaga o arquivo num commit novo. Parece resolvido. Mas o commit antigo continua no histórico, e cópias do repositório (forks, clones, caches) podem já ter a chave.",
+    "en": "The person sees the alert and deletes the file in a new commit. It looks solved. But the old commit is still in the history, and copies of the repository (forks, clones, caches) may already have the key."
+   },
+   "passos": [
+    {
+     "pt": "Primeiro, **girar**: gerar chave nova no painel do serviço e revogar a antiga.",
+     "en": "First, **rotate**: generate a new key in the service dashboard and revoke the old one."
+    },
+    {
+     "pt": "Depois, pôr a chave nova só no servidor (variável de ambiente).",
+     "en": "Then put the new key on the server only (environment variable)."
+    },
+    {
+     "pt": "Conferir os registros: a chave antiga foi usada por alguém estranho?",
+     "en": "Check the logs: was the old key used by anyone unexpected?"
+    },
+    {
+     "pt": "Por fim, limpar o código e ligar a proteção de push.",
+     "en": "Finally, clean up the code and switch on push protection."
+    }
+   ],
+   "conclusao": {
+    "pt": "Girar torna o vazamento inofensivo. Apagar sem girar só esconde o problema de quem não procura.",
+    "en": "Rotating makes the leak harmless. Deleting without rotating only hides the problem from those not looking."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "A chave publicável apareceu no código do site. Isso é um vazamento?",
+    "en": "The publishable key appears in the website's code. Is that a leak?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não, se as regras de acesso no servidor estiverem certas",
+      "en": "No, as long as the server's access rules are right"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ela foi feita para ficar no navegador. O que protege os dados são as regras.",
+      "en": "Right: it's made to live in the browser. What protects the data are the rules."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, toda chave é segredo",
+      "en": "Yes, every key is a secret"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A publicável é pública por desenho. A secreta, não.",
+      "en": "The publishable one is public by design. The secret one isn't."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O arquivo de configuração tinha seis valores. Quais podem ficar no código do site (que qualquer pessoa lê no navegador) e quais só no servidor?",
+     "en": "The config file had six values. Which can stay in the website's code (which anyone can read in the browser) and which only on the server?"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Arquivo de configuração (valores fictícios)",
+     "en": "Config file (fictional values)"
+    },
+    "colunas": [
+     {
+      "pt": "nome",
+      "en": "name"
+     },
+     {
+      "pt": "valor",
+      "en": "value"
+     }
+    ],
+    "linhas": [
+     [
+      "BANCO_URL",
+      "https://banco.trilha-lumen.exemplo"
+     ],
+     [
+      "BANCO_CHAVE_PUBLICA",
+      "pub_demo_q7Rk"
+     ],
+     [
+      "BANCO_CHAVE_SECRETA",
+      "sec_demo_••••"
+     ],
+     [
+      "CONTADOR_SITE_ID",
+      "trilha-lumen"
+     ],
+     [
+      "TOKEN_GIT",
+      "tok_demo_••••"
+     ],
+     [
+      "SMTP_SENHA",
+      "••••••••"
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Pública ou secreta?",
+     "en": "Public or secret?"
+    },
+    "categorias": [
+     {
+      "id": "publica",
+      "texto": {
+       "pt": "Pode ficar no navegador (pública)",
+       "en": "Can sit in the browser (public)"
+      }
+     },
+     {
+      "id": "secreta",
+      "texto": {
+       "pt": "Só no servidor (secreta)",
+       "en": "Server only (secret)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "BANCO_URL (endereço do banco)",
+       "en": "BANCO_URL (database address)"
+      },
+      "certa": "publica",
+      "fb": {
+       "pt": "O navegador precisa saber para onde mandar os pedidos. Quem protege são as regras.",
+       "en": "The browser needs to know where to send requests. The rules do the protecting."
+      }
+     },
+     {
+      "texto": {
+       "pt": "BANCO_CHAVE_PUBLICA (pub_demo_…)",
+       "en": "BANCO_CHAVE_PUBLICA (pub_demo_…)"
+      },
+      "certa": "publica",
+      "fb": {
+       "pt": "Feita para o navegador: identifica o projeto.",
+       "en": "Made for the browser: it identifies the project."
+      }
+     },
+     {
+      "texto": {
+       "pt": "BANCO_CHAVE_SECRETA (sec_demo_…)",
+       "en": "BANCO_CHAVE_SECRETA (sec_demo_…)"
+      },
+      "certa": "secreta",
+      "fb": {
+       "pt": "Passa por cima das regras: só no servidor.",
+       "en": "It bypasses the rules: server only."
+      }
+     },
+     {
+      "texto": {
+       "pt": "CONTADOR_SITE_ID (contador de visitas)",
+       "en": "CONTADOR_SITE_ID (visit counter)"
+      },
+      "certa": "publica",
+      "fb": {
+       "pt": "Só identifica o site no contador; aparece em qualquer página.",
+       "en": "It only identifies the site to the counter; it appears on every page."
+      }
+     },
+     {
+      "texto": {
+       "pt": "TOKEN_GIT (token pessoal de acesso ao código)",
+       "en": "TOKEN_GIT (personal access token for code)"
+      },
+      "certa": "secreta",
+      "fb": {
+       "pt": "Quem tiver o token age como você no serviço de código.",
+       "en": "Whoever has the token acts as you on the code service."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SMTP_SENHA (senha do e-mail que envia avisos)",
+       "en": "SMTP_SENHA (password of the email that sends notices)"
+      },
+      "certa": "secreta",
+      "fb": {
+       "pt": "Com ela, alguém manda e-mails em nome da escola.",
+       "en": "With it, someone can send emails as the school."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: se um estranho tiver esse valor, ele consegue **fazer** algo sozinho?",
+     "en": "Ask: if a stranger had this value, could they **do** something on their own?"
+    },
+    {
+     "pt": "Endereços e identificadores só dizem “onde”. Senhas, tokens e chaves secretas dizem “pode”.",
+     "en": "Addresses and identifiers only say “where”. Passwords, tokens and secret keys say “may”."
+    },
+    {
+     "pt": "Exemplo resolvido: URL, chave pública e ID do contador podem ir ao navegador; chave secreta, token e senha de e-mail ficam só no servidor.",
+     "en": "Worked example: URL, public key and counter ID may go to the browser; secret key, token and email password stay on the server only."
+    }
+   ],
+   "regra": {
+    "pt": "No navegador, só o que identifica; o que dá poder (senha, token, chave secreta) fica no servidor.",
+    "en": "In the browser, only what identifies; whatever grants power (password, token, secret key) stays on the server."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "A chave secreta está no histórico. Monte a resposta na ordem certa.",
+     "en": "The secret key is in the history. Put the response in the right order."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Apagar o arquivo num commit novo resolve o vazamento?",
+     "en": "Does deleting the file in a new commit fix the leak?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, o arquivo some do repositório",
+      "en": "Yes, the file disappears from the repository"
+     },
+     {
+      "pt": "Não, a chave continua válida e no histórico",
+      "en": "No, the key is still valid and in the history"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O histórico guarda o commit antigo, e a chave continua abrindo o banco até ser revogada.",
+     "en": "The history keeps the old commit, and the key keeps opening the database until it's revoked."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Plano de resposta ao vazamento",
+     "en": "Leak response plan"
+    },
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "fim": {
+     "pt": "Por último",
+     "en": "Last"
+    },
+    "itens": [
+     {
+      "id": "limpar",
+      "texto": {
+       "pt": "Tirar a chave do código e do histórico",
+       "en": "Remove the key from the code and the history"
+      }
+     },
+     {
+      "id": "protecao",
+      "texto": {
+       "pt": "Ligar varredura de segredos e proteção de push",
+       "en": "Turn on secret scanning and push protection"
+      }
+     },
+     {
+      "id": "girar",
+      "texto": {
+       "pt": "Girar a chave: gerar nova e revogar a antiga",
+       "en": "Rotate the key: generate a new one and revoke the old"
+      }
+     },
+     {
+      "id": "logs",
+      "texto": {
+       "pt": "Conferir nos registros se a chave antiga foi usada",
+       "en": "Check the logs for use of the old key"
+      }
+     },
+     {
+      "id": "trocar",
+      "texto": {
+       "pt": "Pôr a chave nova no servidor (variável de ambiente)",
+       "en": "Put the new key on the server (environment variable)"
+      }
+     }
+    ],
+    "ordem": [
+     "girar",
+     "trocar",
+     "logs",
+     "limpar",
+     "protecao"
+    ],
+    "dica": {
+     "pt": "O que torna a chave vazada inútil vem antes de tudo.",
+     "en": "Whatever makes the leaked key useless comes before everything."
+    },
+    "fbOk": {
+     "pt": "Girar, trocar, investigar, limpar e prevenir.",
+     "en": "Rotate, swap, investigate, clean up and prevent."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Enquanto a chave antiga funcionar, qualquer minuto conta. O que a desliga?",
+     "en": "While the old key works, every minute counts. What switches it off?"
+    },
+    {
+     "pt": "Depois de girar, o site precisa da chave nova para continuar no ar. E aí, investigar.",
+     "en": "After rotating, the site needs the new key to stay up. Then investigate."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 girar, 2 pôr a nova no servidor, 3 conferir os registros, 4 limpar código e histórico, 5 ligar a proteção.",
+     "en": "Worked example: 1 rotate, 2 put the new one on the server, 3 check logs, 4 clean code and history, 5 turn on protection."
+    }
+   ],
+   "regra": {
+    "pt": "Segredo vazado: girar primeiro (a chave antiga morre), depois trocar, investigar, limpar e prevenir.",
+    "en": "Leaked secret: rotate first (the old key dies), then swap, investigate, clean up and prevent."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A chave **publicável** está no código do site desde sempre, e isso é normal. Mas então, o que impede alguém de ler as notas de todos os alunos usando essa chave?",
+     "en": "The **publishable** key has always been in the website's code, and that's normal. So what stops someone from reading every student's grades with that key?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Quem protege os dados?",
+     "en": "What protects the data?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ninguém lê o código do site",
+       "en": "Nobody reads the website's code"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Qualquer navegador mostra o código. Esconder não protege.",
+       "en": "Any browser shows the code. Hiding doesn't protect."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As regras de acesso no banco: cada pedido só vê o que a regra libera",
+       "en": "The access rules in the database: each request sees only what the rule allows"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Com regras por linha, a chave pública sozinha não abre nada. É o assunto do próximo mundo.",
+       "en": "Right. With per-row rules, the public key alone opens nothing. That's the next world's topic."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A chave publicável é cifrada",
+       "en": "The publishable key is encrypted"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela está em texto puro, de propósito. O controle está nas regras.",
+       "en": "It's in plain text, on purpose. Control sits in the rules."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Se a chave é pública, a proteção tem que estar em outro lugar. Onde?",
+     "en": "If the key is public, protection must be somewhere else. Where?"
+    },
+    {
+     "pt": "Lembre do mundo 02: autorização vale no servidor, a cada pedido.",
+     "en": "Remember world 02: authorisation counts on the server, on every request."
+    },
+    {
+     "pt": "Exemplo resolvido: a regra “cada pessoa lê só as próprias notas” no banco. Com ela, a chave pública não dá acesso às notas dos outros.",
+     "en": "Worked example: the rule “each person reads only their own grades” in the database. With it, the public key gives no access to others' grades."
+    }
+   ],
+   "regra": {
+    "pt": "Chave publicável no navegador é normal; a segurança dos dados vem das regras de acesso no banco.",
+    "en": "A publishable key in the browser is normal; data security comes from the access rules in the database."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "Num grupo de mensagens do trabalho, um colega cola por engano o token de acesso à conta de nuvem da equipe. Ele apaga a mensagem 10 segundos depois.",
+    "en": "In a work chat group, a colleague accidentally pastes the access token for the team's cloud account. He deletes the message 10 seconds later."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer?",
+    "en": "What do you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada: a mensagem foi apagada rápido",
+      "en": "Nothing: the message was deleted quickly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Notificações, cópias e quem estava olhando já podem ter o token. Trate como vazado.",
+      "en": "Notifications, copies and anyone watching may already have the token. Treat it as leaked."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Revogar o token, gerar outro e conferir se o antigo foi usado",
+      "en": "Revoke the token, generate another and check whether the old one was used"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: girar primeiro, investigar depois.",
+      "en": "Right: rotate first, investigate after."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pedir para todo mundo apagar do celular",
+      "en": "Ask everyone to delete it from their phones"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não dá para garantir. Só revogar deixa o token inútil.",
+      "en": "You can't guarantee it. Only revoking makes the token useless."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Apagar a mensagem desfaz quem já viu?",
+    "en": "Does deleting the message undo who already saw it?"
+   },
+   {
+    "pt": "Mesma lógica do repositório: o que torna o segredo inútil?",
+    "en": "Same logic as the repository: what makes the secret useless?"
+   },
+   {
+    "pt": "Exemplo resolvido: revogar o token, emitir outro, olhar os registros do período.",
+    "en": "Worked example: revoke the token, issue another, look at the logs for that period."
+   }
+  ],
+  "regra": {
+   "pt": "Segredo exposto, por pouco tempo que seja, é segredo vazado: gire.",
+   "en": "A secret exposed, however briefly, is a leaked secret: rotate it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Uma chave secreta vazou. Qual é o primeiro passo?",
+    "en": "A secret key leaked. What's the first step?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Girar a chave (gerar nova e revogar a antiga)",
+       "en": "Rotate the key (generate a new one and revoke the old)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar o arquivo do repositório",
+       "en": "Delete the file from the repository"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Vem depois: enquanto a chave funcionar, apagar não protege.",
+       "en": "That comes later: while the key works, deleting doesn't protect."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Chave publicável identifica e pode ir ao navegador; quem protege são as regras de acesso. Chave secreta, token e senha ficam só no servidor. Vazou? Girar primeiro, depois trocar, investigar, limpar e ligar varredura de segredos e proteção de push.",
+  "en": "A publishable key identifies and may go to the browser; the access rules do the protecting. Secret keys, tokens and passwords stay on the server only. Leaked? Rotate first, then swap, investigate, clean up and turn on secret scanning and push protection."
+ }
+}

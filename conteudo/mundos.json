@@ -1,0 +1,184 @@
+{
+ "versao": 1,
+ "projeto": false,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Assets",
+   "tema": {
+    "pt": "Ativos, ameaças, vulnerabilidades e riscos",
+    "en": "Assets, threats, vulnerabilities and risks"
+   },
+   "resumo": {
+    "pt": "Fazer o inventário da cidade e priorizar a proteção por chance e impacto.",
+    "en": "Take the city's inventory and prioritise protection by likelihood and impact."
+   },
+   "missoes": [
+    "o-mapa-da-cidade",
+    "qual-protege-primeiro"
+   ]
+  },
+  {
+   "numero": "02",
+   "nome": "Identity",
+   "tema": {
+    "pt": "Autenticação e autorização",
+    "en": "Authentication and authorisation"
+   },
+   "resumo": {
+    "pt": "Separar quem é de o que pode, com fatores, perfis e menos portas de entrada.",
+    "en": "Separate who it is from what they may do, with factors, roles and fewer ways in."
+   },
+   "missoes": [
+    "quem-e-voce",
+    "tres-perfis"
+   ]
+  },
+  {
+   "numero": "03",
+   "nome": "Keys",
+   "tema": {
+    "pt": "Criptografia, hashes e segredos",
+    "en": "Cryptography, hashes and secrets"
+   },
+   "resumo": {
+    "pt": "Distinguir cifra de hash, guardar senhas direito e responder a uma chave vazada.",
+    "en": "Tell cipher from hash, store passwords properly and respond to a leaked key."
+   },
+   "missoes": [
+    "cifra-volta-hash-nao",
+    "a-chave-que-vazou"
+   ]
+  },
+  {
+   "numero": "04",
+   "nome": "Trust",
+   "tema": {
+    "pt": "Menor privilégio e segmentação",
+    "en": "Least privilege and segmentation"
+   },
+   "resumo": {
+    "pt": "Limitar acessos por linha e por rede sem derrubar o serviço.",
+    "en": "Limit access per row and per network without bringing the service down."
+   },
+   "missoes": [
+    "cada-um-ve-o-seu",
+    "a-rede-da-clinica"
+   ]
+  }
+ ],
+ "atos": [
+  {
+   "no": {
+    "pt": "Ato I",
+    "en": "Act I"
+   },
+   "nome": "Inventory",
+   "sub": {
+    "pt": "Inventário: saber o que existe",
+    "en": "Inventory: know what exists"
+   },
+   "mundos": [
+    "01"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato II",
+    "en": "Act II"
+   },
+   "nome": "Protection",
+   "sub": {
+    "pt": "Proteção: identidade, chaves e confiança",
+    "en": "Protection: identity, keys and trust"
+   },
+   "mundos": [
+    "02",
+    "03",
+    "04"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato III",
+    "en": "Act III"
+   },
+   "nome": "Investigation",
+   "sub": {
+    "pt": "Investigação: sinais, iscas, escudos e privacidade",
+    "en": "Investigation: signals, lures, shields and privacy"
+   },
+   "mundos": [
+    "05",
+    "06",
+    "07",
+    "08"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato IV",
+    "en": "Act IV"
+   },
+   "nome": "Resilience",
+   "sub": {
+    "pt": "Resiliência: responder e recuperar",
+    "en": "Resilience: respond and recover"
+   },
+   "mundos": [
+    "09",
+    "10"
+   ]
+  }
+ ],
+ "futuros": [
+  {
+   "numero": "05",
+   "nome": "Signals",
+   "tema": {
+    "pt": "Logs, alertas e anomalias",
+    "en": "Logs, alerts and anomalies"
+   }
+  },
+  {
+   "numero": "06",
+   "nome": "Deception",
+   "tema": {
+    "pt": "Phishing e engenharia social",
+    "en": "Phishing and social engineering"
+   }
+  },
+  {
+   "numero": "07",
+   "nome": "Shields",
+   "tema": {
+    "pt": "Segurança de aplicações",
+    "en": "Application security"
+   }
+  },
+  {
+   "numero": "08",
+   "nome": "Privacy",
+   "tema": {
+    "pt": "Minimização, retenção e acesso a dados",
+    "en": "Data minimisation, retention and access"
+   }
+  },
+  {
+   "numero": "09",
+   "nome": "Response",
+   "tema": {
+    "pt": "Triagem, contenção e recuperação",
+    "en": "Triage, containment and recovery"
+   }
+  },
+  {
+   "numero": "10",
+   "nome": "Resilience",
+   "tema": {
+    "pt": "Plano defensivo e continuidade",
+    "en": "Defensive plan and continuity"
+   }
+  }
+ ]
+}

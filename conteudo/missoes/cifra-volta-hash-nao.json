@@ -1,0 +1,411 @@
+{
+ "id": "cifra-volta-hash-nao",
+ "mundo": "03",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "Cifra volta, hash não",
+  "en": "A cipher comes back, a hash doesn't"
+ },
+ "seo": {
+  "slug": "criptografia-vs-hash",
+  "titulo": {
+   "pt": "Criptografia x hash: diferença, senhas e integridade (aula grátis com simulador)",
+   "en": "Encryption vs hashing: the difference, passwords and integrity (free lesson with simulator)"
+  },
+  "descricao": {
+   "pt": "Veja no simulador por que a criptografia volta com a chave e o hash não volta, como guardar senhas com hash lento e sal, e como conferir a integridade de um arquivo.",
+   "en": "See in the simulator why encryption comes back with the key and a hash doesn't, how to store passwords with a slow salted hash, and how to check a file's integrity."
+  }
+ },
+ "abertura": {
+  "pt": "O Mantis encontrou uma tabela antiga da escola com uma coluna chamada “senha_cifrada”. O nome parece seguro. Mas cifrado quer dizer que dá para voltar ao original. Será que isso é bom para senhas?",
+  "en": "Mantis found an old school table with a column called “encrypted_password”. The name sounds safe. But encrypted means it can be turned back into the original. Is that good for passwords?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Criptografia** embaralha um dado com uma **chave** e permite **voltar** ao original com a chave certa. Serve para guardar e transmitir o que precisa ser lido depois: uma mensagem, um arquivo, a conexão com um site (o cadeado do **https**).",
+    "en": "**Encryption** scrambles data with a **key** and lets you **get back** the original with the right key. It's for storing and sending things that must be read later: a message, a file, the connection to a website (the **https** padlock)."
+   },
+   {
+    "pt": "**Hash** transforma qualquer texto num resumo de tamanho fixo e **não volta**. O mesmo texto dá sempre o mesmo resumo; uma letra diferente muda o resumo inteiro. Serve para **comparar** sem guardar o original: senhas e conferência de **integridade** (o arquivo é mesmo o original?).",
+    "en": "A **hash** turns any text into a fixed-size digest and **doesn't come back**. The same text always gives the same digest; one different letter changes the whole digest. It's for **comparing** without keeping the original: passwords and **integrity** checks (is the file really the original?)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Criptografia",
+     "en": "Encryption"
+    },
+    "def": {
+     "pt": "Embaralhar com uma chave, de um jeito que quem tem a chave consegue desfazer.",
+     "en": "Scrambling with a key, in a way that whoever holds the key can undo."
+    },
+    "dia": {
+     "pt": "Cadeado de mala: com a combinação, abre.",
+     "en": "A luggage lock: with the combination, it opens."
+    },
+    "cidade": {
+     "pt": "A conexão https entre o navegador e o portal.",
+     "en": "The https connection between the browser and the portal."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Hash",
+     "en": "Hash"
+    },
+    "def": {
+     "pt": "Resumo de tamanho fixo calculado do texto. Não tem chave nem volta; só se compara.",
+     "en": "A fixed-size digest calculated from the text. No key and no way back; you only compare."
+    },
+    "dia": {
+     "pt": "Impressão digital: identifica, mas não reconstrói a pessoa.",
+     "en": "A fingerprint: it identifies, but doesn't rebuild the person."
+    },
+    "cidade": {
+     "pt": "A escola guarda o hash da senha, nunca a senha.",
+     "en": "The school stores the password's hash, never the password."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Sal e hash lento",
+     "en": "Salt and slow hash"
+    },
+    "def": {
+     "pt": "Para senhas: um valor aleatório (sal) por pessoa, misturado antes do hash, e um algoritmo feito para ser lento (como bcrypt ou Argon2). Senhas iguais ficam com resumos diferentes e tentar milhões fica caro.",
+     "en": "For passwords: a random value (salt) per person, mixed in before hashing, and an algorithm built to be slow (such as bcrypt or Argon2). Equal passwords get different digests and trying millions becomes expensive."
+    },
+    "cidade": {
+     "pt": "Duas professoras com a mesma senha ficam com hashes diferentes no banco.",
+     "en": "Two teachers with the same password get different hashes in the database."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Integridade",
+     "en": "Integrity"
+    },
+    "def": {
+     "pt": "Garantia de que o dado não foi alterado. Compara-se o hash do que chegou com o hash publicado pelo autor.",
+     "en": "Assurance the data wasn't altered. You compare the hash of what arrived with the hash the author published."
+    },
+    "dia": {
+     "pt": "Lacre de remédio intacto.",
+     "en": "An unbroken seal on medicine."
+    },
+    "cidade": {
+     "pt": "Conferir o arquivo de atualização do sistema antes de instalar.",
+     "en": "Checking the system update file before installing it."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "No simulador abaixo, calcule o hash, mude uma letra e calcule de novo. Depois cifre e decifre com a senha. Veja o que volta e o que não volta.",
+    "en": "In the simulator below, compute the hash, change one letter and compute again. Then encrypt and decrypt with the key. See what comes back and what doesn't."
+   },
+   "bancada": {
+    "tipo": "hash",
+    "texto": {
+     "pt": "Trilha Lúmen",
+     "en": "Trilha Lúmen"
+    },
+    "senha": {
+     "pt": "LUA",
+     "en": "MOON"
+    }
+   },
+   "conclusao": {
+    "pt": "Uma letra muda quase todos os 64 caracteres do hash. E não há botão “voltar” para o hash: só dá para calcular de novo e comparar.",
+    "en": "One letter changes almost all 64 characters of the hash. And there's no “back” button for the hash: you can only compute again and compare."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual destes precisa **voltar** ao original?",
+    "en": "Which of these needs to **come back** to the original?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A senha guardada no banco",
+      "en": "The password stored in the database"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para conferir a senha, basta comparar hashes. Ninguém precisa ler a senha.",
+      "en": "To check the password, comparing hashes is enough. No one needs to read it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A mensagem que a coordenação envia aos pais",
+      "en": "The message coordinators send to parents"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os pais precisam ler. Criptografia no caminho, com chave.",
+      "en": "Right: parents need to read it. Encryption in transit, with a key."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Faça as duas experiências no simulador: hash de dois textos quase iguais, e cifrar e decifrar com a senha.",
+     "en": "Run both experiments in the simulator: hashes of two nearly identical texts, and encrypting and decrypting with the key."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você trocar **uma letra** do texto, quanto do hash muda?",
+     "en": "If you change **one letter** of the text, how much of the hash changes?"
+    },
+    "opcoes": [
+     {
+      "pt": "Um ou dois caracteres",
+      "en": "One or two characters"
+     },
+     {
+      "pt": "Mais ou menos metade",
+      "en": "About half"
+     },
+     {
+      "pt": "Quase todos",
+      "en": "Almost all of them"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Efeito avalanche: em média uns 60 dos 64 caracteres mudam. Por isso o hash denuncia qualquer alteração.",
+     "en": "Avalanche effect: on average about 60 of the 64 characters change. That's why a hash exposes any alteration."
+    }
+   },
+   "bancada": {
+    "tipo": "hash",
+    "titulo": {
+     "pt": "Simulador de hash e cifra",
+     "en": "Hash and cipher simulator"
+    },
+    "instrucao": {
+     "pt": "1) Calcule o hash. 2) Mude uma letra e calcule de novo. 3) Cifre e decifre com a senha.",
+     "en": "1) Compute the hash. 2) Change a letter and compute again. 3) Encrypt and decrypt with the key."
+    },
+    "texto": {
+     "pt": "senha-da-rita",
+     "en": "ritas-password"
+    },
+    "senha": {
+     "pt": "LUA",
+     "en": "MOON"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo botão “Calcular o hash”.",
+     "en": "Start with the “Compute the hash” button."
+    },
+    {
+     "pt": "Troque uma letra do texto (por exemplo, a última) e calcule de novo. Depois use Cifrar e Decifrar.",
+     "en": "Change one letter of the text (the last one, say) and compute again. Then use Encrypt and Decrypt."
+    },
+    {
+     "pt": "Exemplo resolvido: “senha-da-rita” → “senha-da-ritA”: o hash muda quase inteiro. Cifrado com LUA e decifrado com LUA, o texto volta igual.",
+     "en": "Worked example: “ritas-password” → “ritas-passworD”: the hash changes almost entirely. Encrypted with MOON and decrypted with MOON, the text comes back unchanged."
+    }
+   ],
+   "regra": {
+    "pt": "Cifra volta com a chave; hash não volta, só se compara. Uma letra muda o hash inteiro.",
+    "en": "A cipher comes back with the key; a hash doesn't, you only compare. One letter changes the whole hash."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Voltando à coluna “senha_cifrada”: se alguém roubar o banco **e** a chave da cifra (que costuma morar no mesmo servidor), lê todas as senhas.",
+     "en": "Back to the “encrypted_password” column: if someone steals the database **and** the cipher key (which usually lives on the same server), they read every password."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Como a escola deveria guardar as senhas?",
+     "en": "How should the school store passwords?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Cifradas com uma chave mais longa",
+       "en": "Encrypted with a longer key"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Chave longa não resolve: quem tem a chave lê tudo. Senha não precisa voltar.",
+       "en": "A longer key doesn't fix it: whoever has the key reads everything. Passwords don't need to come back."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com hash lento e sal (bcrypt ou Argon2)",
+       "en": "With a slow, salted hash (bcrypt or Argon2)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: no login, calcula o hash do que a pessoa digitou e compara. Roubar o banco não entrega as senhas.",
+       "en": "Right: at login, hash what the person typed and compare. Stealing the database doesn't hand over the passwords."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com SHA-256 puro, sem sal",
+       "en": "With plain SHA-256, no salt"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "SHA-256 é rápido demais para senhas: dá para testar bilhões por segundo, e senhas iguais ficam iguais.",
+       "en": "SHA-256 is too fast for passwords: billions can be tried per second, and equal passwords stay equal."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A escola precisa **ler** a senha algum dia, ou só **conferir**?",
+     "en": "Does the school ever need to **read** the password, or only **check** it?"
+    },
+    {
+     "pt": "Conferir = comparar. Qual das duas técnicas compara sem guardar o original?",
+     "en": "Check = compare. Which technique compares without keeping the original?"
+    },
+    {
+     "pt": "Exemplo resolvido: guarda hash lento com sal; no login, calcula de novo e compara. Ninguém, nem a escola, sabe a senha.",
+     "en": "Worked example: store a slow salted hash; at login, compute again and compare. No one, not even the school, knows the password."
+    }
+   ],
+   "regra": {
+    "pt": "Senha se guarda com hash lento e sal, nunca cifrada nem em texto puro.",
+    "en": "Passwords are stored with a slow salted hash, never encrypted or in plain text."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "O fornecedor do sistema da biblioteca publica o arquivo de atualização e, ao lado, o SHA-256 dele, que começa com **9f2c…**. O arquivo que você baixou de um espelho tem SHA-256 começando com **4a71…**.",
+    "en": "The library system vendor publishes the update file and, next to it, its SHA-256, starting with **9f2c…**. The file you downloaded from a mirror has a SHA-256 starting with **4a71…**."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer?",
+    "en": "What do you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Instalar: o nome do arquivo é o mesmo",
+      "en": "Install it: the file name is the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nome não prova nada. O hash diferente mostra que o conteúdo não é o mesmo.",
+      "en": "A name proves nothing. The different hash shows the content isn't the same."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não instalar e baixar de novo da fonte oficial",
+      "en": "Don't install, and download again from the official source"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: falhou a integridade. Pode ser corrompido ou adulterado.",
+      "en": "Right: integrity failed. It could be corrupted or tampered with."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Instalar e rodar o antivírus depois",
+      "en": "Install and run antivirus afterwards"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Depois de instalar, o estrago já pode ter acontecido. Confira antes.",
+      "en": "After installing, the damage may already be done. Check before."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Os dois hashes deviam ser iguais?",
+    "en": "Should the two hashes be equal?"
+   },
+   {
+    "pt": "Mesmo arquivo → mesmo hash. Hash diferente → arquivo diferente.",
+    "en": "Same file → same hash. Different hash → different file."
+   },
+   {
+    "pt": "Exemplo resolvido: 9f2c ≠ 4a71, então o arquivo foi alterado no caminho. Descartar e baixar do site oficial.",
+    "en": "Worked example: 9f2c ≠ 4a71, so the file changed on the way. Discard it and download from the official site."
+   }
+  ],
+  "regra": {
+   "pt": "Hash diferente do publicado = arquivo diferente. Não instale.",
+   "en": "A hash different from the published one = a different file. Don't install it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "O cadeado do https protege os dados…",
+    "en": "The https padlock protects data…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "No caminho entre o navegador e o site (em trânsito)",
+       "en": "On the way between browser and site (in transit)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: criptografia em trânsito.",
+       "en": "Right: encryption in transit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Guardados no servidor do site",
+       "en": "Stored on the site's server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é proteção em repouso, outra camada. O https cuida do caminho.",
+       "en": "That's protection at rest, another layer. https covers the journey."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Criptografia: com a chave, volta (mensagens, arquivos, https). Hash: não volta, só compara (senhas, integridade). Senha se guarda com hash lento e sal (bcrypt, Argon2). Hash diferente do publicado = arquivo adulterado ou corrompido.",
+  "en": "Encryption: with the key, it comes back (messages, files, https). Hash: doesn't come back, only compares (passwords, integrity). Passwords are stored with a slow salted hash (bcrypt, Argon2). A hash different from the published one = tampered or corrupted file."
+ }
+}
