@@ -5,7 +5,7 @@
 Jogo da [Code Fauna](https://yucavalcante.com/code-fauna/) para aprender **segurança cibernética defensiva**. Uma cidade digital apresenta sinais de comprometimento em serviços essenciais, e Mantis, o louva-a-deus investigador, acompanha você na proteção de ativos, na investigação de alertas e na recuperação de operações. Tudo é simulado: sem alvos reais, sem credenciais reais, sem técnicas de ataque.
 
 **Site:** https://yucavalcante.com/mantis-sec/
-**Situação:** em construção. Por enquanto o site mostra a ementa; o jogo ainda não está disponível.
+**Situação:** jogável. Mundos 01 a 04 no ar (8 missões); os mundos 05 a 10 e o projeto final chegam aos poucos. A ementa completa fica em [/ementa/](https://yucavalcante.com/mantis-sec/ementa/).
 
 *English below.*
 
@@ -26,31 +26,41 @@ Jogo da [Code Fauna](https://yucavalcante.com/code-fauna/) para aprender **segur
 
 A referência oficial é o [GDD do Mantis.sec](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/mantis-sec.md), no repositório central da coleção. Mudanças de escopo ou identidade são registradas em [code-fauna/decisoes](https://github.com/YUCAVALCANTE/code-fauna/tree/main/decisoes).
 
+## Como o jogo funciona
+
+Cada mundo é um distrito da Cidade Digital, e cada missão é um chamado. A lição vem em tela focada, um passo por vez (a ideia, as palavras, um exemplo resolvido e uma conferência). Na missão, você faz uma previsão com grau de certeza e só então mexe no **console de defesa**: classificar ativos e ameaças, ordenar riscos, ajustar uma matriz de permissões, marcar linhas de log, ver a diferença entre cifra e hash e escolher controles proporcionais (exagerar também quebra o trabalho da cidade). No fim, um caso novo sem ajuda e uma regra que entra no **Relatório de defesa**. Há revisão espaçada, diagnóstico "Já sei um pouco", níveis, sequência de dias, insígnias e certificado com código de validação.
+
+Os casos práticos vêm do trabalho de segurança da própria Code Fauna (chave secreta no repositório, varredura de segredos, regras por linha no banco, CSP, XSS, menos formas de login), sempre num projeto fictício e com chaves falsas.
+
 ## Estrutura
 
 ```
-index.html            página inicial (ementa)
-404.html              página de erro
-css/estilo.css        tema cyberpunk neon noir (paleta do GDD)
-js/site.js            idioma PT/EN, ajustes de brilho e movimento, animações
-js/ementa-html.js     monta o HTML da ementa (navegador e gerador)
-conteudo/ementa.js    os 10 mundos e o painel de eventos, em PT e EN
-conteudo/LICENSE      licença do conteúdo (CC BY-NC-SA 4.0)
-img/                  favicon, ícones e capa para redes sociais
-scripts/verificar.mjs checagem automática (links, traduções, ementa, dados fictícios)
-scripts/gerar-ementa.mjs grava a ementa em PT e os dados estruturados Course no index.html
+index.html               o jogo (rotas por #)
+ementa/index.html        página do curso com a ementa
+404.html                 página de erro
+js/jogo/                 motor do jogo: app, motor das missões, bancadas, regras puras, mascote, cidade, conta, certificado
+js/vendor/supabase.js    biblioteca do Supabase (login opcional), servida do próprio site
+css/jogo.css             visual do jogo (neon noir); css/estilo.css é o da ementa
+css/fontes.css, fontes/  fontes locais
+ferramentas/             gerador das missões (python3 ferramentas/gerar_missoes.py)
+conteudo/                mundos.json e missoes/*.json gerados; ementa.js
+supabase/esquema.sql     tabela progresso_sec, RLS e certificado
+testes/                  jogo.mjs (joga tudo), acessibilidade.mjs (axe), regras.test.mjs
+scripts/                 verificar.mjs (links e traduções), gerar-ementa.mjs
 ```
-
-A ementa em português fica escrita direto no `index.html`, para o Google e para quem navega sem JavaScript. Depois de mudar `conteudo/ementa.js`, rode `node scripts/gerar-ementa.mjs`. O SEO segue o padrão da coleção (busca principal: "curso de segurança da informação grátis").
 
 HTML, CSS e JavaScript puros, sem etapa de build, como os outros jogos da Code Fauna. Publicado pelo GitHub Pages a partir da raiz da branch `main`.
 
 ## Rodar localmente
 
 ```bash
-python3 -m http.server 8000   # depois abra http://localhost:8000
-node scripts/verificar.mjs    # mesma checagem que roda no GitHub Actions
-node scripts/gerar-ementa.mjs # atualiza a ementa e os dados estruturados no index.html
+python3 -m http.server 8765                    # depois abra http://localhost:8765
+python3 ferramentas/gerar_missoes.py           # regrava as missões a partir de ferramentas/
+node scripts/verificar.mjs                     # links locais e traduções
+node testes/regras.test.mjs                    # regras das bancadas
+npm i --no-save playwright axe-core
+node testes/jogo.mjs http://localhost:8765/    # joga todas as missões
+node testes/acessibilidade.mjs http://localhost:8765/
 ```
 
 ## Acessibilidade
@@ -70,4 +80,4 @@ Código sob [AGPL-3.0](LICENSE). Conteúdo educacional, textos, personagens e ar
 
 **Mantis.sec** is the Code Fauna game for learning **defensive cybersecurity**. A digital city shows signs of compromise, and Mantis guides you as you protect assets, investigate alerts and restore operations. Everything is simulated: no real targets, no real credentials, no attack techniques.
 
-The site currently shows the syllabus (10 worlds in 4 acts); the game is not available yet. Plain HTML, CSS and JavaScript, no build step, served by GitHub Pages. Run `python3 -m http.server` to preview and `node scripts/verificar.mjs` to check links, translations and content. Code under AGPL-3.0, content under CC BY-NC-SA 4.0 (no commercial use); names and logos follow the Code Fauna trademark policy.
+Worlds 01 to 04 are playable (8 missions); the rest arrives step by step. Each mission has a lesson, a prediction with confidence, a defence console and a new case without help. Plain HTML, CSS and JavaScript, no build step, served by GitHub Pages. Run `python3 -m http.server` to preview and `node scripts/verificar.mjs` to check links, translations and content. Code under AGPL-3.0, content under CC BY-NC-SA 4.0 (no commercial use); names and logos follow the Code Fauna trademark policy.

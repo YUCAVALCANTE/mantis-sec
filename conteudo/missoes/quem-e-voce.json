@@ -1,0 +1,551 @@
+{
+ "id": "quem-e-voce",
+ "mundo": "02",
+ "quem": "iris",
+ "titulo": {
+  "pt": "Quem é você?",
+  "en": "Who are you?"
+ },
+ "seo": {
+  "slug": "autenticacao-vs-autorizacao",
+  "titulo": {
+   "pt": "Autenticação e autorização: diferença, fatores e login seguro (aula grátis)",
+   "en": "Authentication vs authorisation: the difference, factors and secure login (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a diferença entre autenticar (confirmar quem é) e autorizar (decidir o que pode fazer), os fatores de autenticação, segundo fator e por que oferecer menos formas de login reduz a superfície de ataque.",
+   "en": "Understand the difference between authenticating (confirming who) and authorising (deciding what they may do), authentication factors, second factor and why offering fewer login methods reduces the attack surface."
+  }
+ },
+ "abertura": {
+  "pt": "A Iris cuida da porta de entrada da Trilha Lúmen. Hoje alguém entrou com a conta de uma professora e tentou apagar uma turma. O sistema sabia quem ela era. Mas devia ter deixado?",
+  "en": "Iris looks after Trilha Lúmen's front door. Today someone signed in with a teacher's account and tried to delete a class. The system knew who she was. But should it have let her?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Duas perguntas diferentes moram na porta. **Autenticar** é confirmar **quem** está entrando. **Autorizar** é decidir **o que** essa pessoa pode fazer lá dentro. Acertar a primeira e errar a segunda ainda é um problema.",
+    "en": "Two different questions live at the door. **Authenticating** is confirming **who** is coming in. **Authorising** is deciding **what** that person may do inside. Getting the first right and the second wrong is still a problem."
+   },
+   {
+    "pt": "Para autenticar, usamos **fatores**: algo que você **sabe** (senha), algo que você **tem** (celular com app de código, chave física) e algo que você **é** (digital, rosto). Dois fatores de tipos diferentes valem mais que dois do mesmo tipo. E cada **forma de entrar** a mais é mais uma porta para vigiar.",
+    "en": "To authenticate, we use **factors**: something you **know** (password), something you **have** (phone with a code app, a physical key) and something you **are** (fingerprint, face). Two factors of different kinds are worth more than two of the same kind. And every extra **way in** is one more door to watch."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Autenticação",
+     "en": "Authentication"
+    },
+    "def": {
+     "pt": "Confirmar a identidade de quem pede acesso.",
+     "en": "Confirming the identity of whoever asks for access."
+    },
+    "dia": {
+     "pt": "Mostrar o documento na portaria.",
+     "en": "Showing ID at the front desk."
+    },
+    "cidade": {
+     "pt": "Entrar no portal com senha e código do app.",
+     "en": "Signing in to the portal with password and app code."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Autorização",
+     "en": "Authorisation"
+    },
+    "def": {
+     "pt": "Decidir o que uma identidade já confirmada pode fazer.",
+     "en": "Deciding what an already confirmed identity may do."
+    },
+    "dia": {
+     "pt": "O crachá de visitante abre a recepção, mas não o almoxarifado.",
+     "en": "The visitor badge opens reception, not the storeroom."
+    },
+    "cidade": {
+     "pt": "Aluno vê as próprias notas; só professor lança notas.",
+     "en": "Students see their own grades; only teachers enter grades."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Segundo fator (MFA)",
+     "en": "Second factor (MFA)"
+    },
+    "def": {
+     "pt": "Pedir uma prova de outro tipo além da senha. Senha roubada sozinha deixa de bastar.",
+     "en": "Asking for proof of another kind besides the password. A stolen password alone is no longer enough."
+    },
+    "dia": {
+     "pt": "Senha do banco + código que chega no app.",
+     "en": "Bank password + a code in the app."
+    },
+    "cidade": {
+     "pt": "Senha + código de 6 dígitos que muda a cada 30 segundos.",
+     "en": "Password + a 6-digit code that changes every 30 seconds."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Superfície de ataque",
+     "en": "Attack surface"
+    },
+    "def": {
+     "pt": "Tudo por onde alguém pode tentar entrar. Cada forma de login, cada serviço exposto, aumenta a superfície.",
+     "en": "Everything someone could try to get in through. Each login method and each exposed service increases it."
+    },
+    "dia": {
+     "pt": "Uma casa com cinco portas dá mais trabalho para vigiar que uma com duas.",
+     "en": "A house with five doors is harder to watch than one with two."
+    },
+    "cidade": {
+     "pt": "Login por e-mail que ninguém usa continua sendo uma porta aberta.",
+     "en": "An email login nobody uses is still an open door."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A professora Rita entra com senha e código do app. O sistema confirma que é ela (autenticação). Ela clica em “apagar turma”. O sistema confere a lista de permissões e responde: “só a coordenação apaga turmas” (autorização).",
+    "en": "Teacher Rita signs in with password and app code. The system confirms it's her (authentication). She clicks “delete class”. The system checks the permission list and replies: “only coordinators delete classes” (authorisation)."
+   },
+   "passos": [
+    {
+     "pt": "Senha = algo que ela **sabe**. Código no celular = algo que ela **tem**. Dois tipos: segundo fator de verdade.",
+     "en": "Password = something she **knows**. Code on the phone = something she **has**. Two kinds: a real second factor."
+    },
+    {
+     "pt": "Saber quem ela é não basta para deixar apagar: a regra de autorização decide.",
+     "en": "Knowing who she is isn't enough to let her delete: the authorisation rule decides."
+    }
+   ],
+   "conclusao": {
+    "pt": "No caso de hoje, a autenticação funcionou. Quem falhou foi a autorização: a conta tinha permissão de sobra.",
+    "en": "In today's case, authentication worked. What failed was authorisation: the account had permission to spare."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Senha + resposta da “pergunta secreta” (nome do primeiro pet) contam como dois fatores?",
+    "en": "Password + answer to the “secret question” (first pet's name): do they count as two factors?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, são duas provas",
+      "en": "Yes, they're two proofs"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "São duas provas do mesmo tipo: as duas são algo que se sabe (e o nome do pet costuma estar nas redes).",
+      "en": "They're two proofs of the same kind: both are something you know (and the pet's name is often on social media)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não, as duas são algo que você sabe",
+      "en": "No, both are something you know"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Segundo fator de verdade é de outro tipo: algo que você tem ou é.",
+      "en": "Right. A real second factor is of another kind: something you have or are."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Separe o que é **autenticação** (confirmar quem) do que é **autorização** (decidir o que pode).",
+     "en": "Separate **authentication** (confirming who) from **authorisation** (deciding what they may do)."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Quem é ou o que pode?",
+     "en": "Who is it, or what may they do?"
+    },
+    "categorias": [
+     {
+      "id": "autn",
+      "texto": {
+       "pt": "Autenticação (quem é)",
+       "en": "Authentication (who you are)"
+      }
+     },
+     {
+      "id": "autz",
+      "texto": {
+       "pt": "Autorização (o que pode)",
+       "en": "Authorisation (what you may do)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Pedir o código de 6 dígitos do app no login",
+       "en": "Asking for the app's 6-digit code at login"
+      },
+      "certa": "autn",
+      "fb": {
+       "pt": "Serve para provar quem é: autenticação.",
+       "en": "It proves who you are: authentication."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esconder o botão “lançar notas” de quem é aluno",
+       "en": "Hiding the “enter grades” button from students"
+      },
+      "certa": "autz",
+      "fb": {
+       "pt": "Decide o que a pessoa pode fazer: autorização.",
+       "en": "It decides what the person may do: authorisation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Entrar com a conta Google da escola",
+       "en": "Signing in with the school's Google account"
+      },
+      "certa": "autn",
+      "fb": {
+       "pt": "O Google confirma a identidade: autenticação.",
+       "en": "Google confirms the identity: authentication."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O servidor recusar “apagar turma” vindo de um professor",
+       "en": "The server refusing “delete class” from a teacher"
+      },
+      "certa": "autz",
+      "fb": {
+       "pt": "A identidade já era conhecida; a regra barrou a ação: autorização.",
+       "en": "The identity was already known; the rule blocked the action: authorisation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desbloquear o tablet da secretaria com a digital",
+       "en": "Unlocking the office tablet with a fingerprint"
+      },
+      "certa": "autn",
+      "fb": {
+       "pt": "Algo que você é: autenticação.",
+       "en": "Something you are: authentication."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Coordenação poder exportar a lista de alunos; professores não",
+       "en": "Coordinators may export the student list; teachers may not"
+      },
+      "certa": "autz",
+      "fb": {
+       "pt": "Permissão diferente por perfil: autorização.",
+       "en": "Different permission per role: authorisation."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "A ação pergunta “quem é você?” ou “você pode fazer isso?”",
+     "en": "Does the action ask “who are you?” or “may you do this?”"
+    },
+    {
+     "pt": "Senhas, códigos, digital e contas de login: identidade. Botões, regras por perfil e recusas: permissão.",
+     "en": "Passwords, codes, fingerprints and login accounts: identity. Buttons, per-role rules and refusals: permission."
+    },
+    {
+     "pt": "Exemplo resolvido: código, Google e digital são autenticação; botão escondido, recusa do servidor e exportação por perfil são autorização.",
+     "en": "Worked example: code, Google and fingerprint are authentication; hidden button, server refusal and per-role export are authorisation."
+    }
+   ],
+   "regra": {
+    "pt": "Autenticar responde “quem é”; autorizar responde “o que pode”. Uma não substitui a outra.",
+    "en": "Authenticating answers “who is it”; authorising answers “what may they do”. One doesn't replace the other."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Esconder o botão já é autorização? Um aluno curioso abre as ferramentas do navegador e manda o pedido “lançar nota” direto para o servidor.",
+     "en": "Is hiding the button already authorisation? A curious student opens the browser tools and sends the “enter grade” request straight to the server."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que impede a nota falsa?",
+     "en": "What stops the fake grade?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: o botão estava escondido, então está protegido",
+       "en": "Nothing: the button was hidden, so it's protected"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconder ajuda a interface, mas o pedido pode ser montado à mão. O navegador é da pessoa.",
+       "en": "Hiding helps the interface, but the request can be built by hand. The browser belongs to the user."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A regra no servidor (ou no banco), que confere o perfil a cada pedido",
+       "en": "The rule on the server (or in the database), which checks the role on every request"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Autorização de verdade mora do lado que a pessoa não controla.",
+       "en": "Right. Real authorisation lives on the side the user doesn't control."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedir a senha de novo antes de lançar",
+       "en": "Asking for the password again before entering"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso confirma quem é (de novo). O aluno é mesmo o aluno: falta a regra de permissão.",
+       "en": "That confirms who it is (again). The student really is the student: the permission rule is what's missing."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem controla o navegador? E quem controla o servidor?",
+     "en": "Who controls the browser? And who controls the server?"
+    },
+    {
+     "pt": "Tudo que roda no navegador pode ser mudado por quem usa.",
+     "en": "Everything running in the browser can be changed by whoever uses it."
+    },
+    {
+     "pt": "Exemplo resolvido: o servidor recebe “lançar nota”, vê que quem pediu é aluno, e recusa. O botão escondido é só conforto.",
+     "en": "Worked example: the server receives “enter grade”, sees the requester is a student, and refuses. The hidden button is just convenience."
+    }
+   ],
+   "regra": {
+    "pt": "Autorização vale no servidor ou no banco, a cada pedido. Esconder botão não protege nada.",
+    "en": "Authorisation counts on the server or in the database, on every request. Hiding a button protects nothing."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "A tela de login oferece cinco jeitos de entrar: Google, GitHub, e-mail com senha, link mágico por e-mail e um provedor de rede social. O registro dos últimos 3 meses mostra que **ninguém** entrou por e-mail com senha nem por link mágico.",
+     "en": "The login screen offers five ways in: Google, GitHub, email with password, magic link by email and a social network provider. The log for the last 3 months shows **nobody** signed in by email with password or by magic link."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Deixar ligadas as formas de entrar que ninguém usa faz diferença na segurança?",
+     "en": "Does leaving unused sign-in methods switched on make any security difference?"
+    },
+    "opcoes": [
+     {
+      "pt": "Não: se ninguém usa, não há risco",
+      "en": "No: if nobody uses them, there's no risk"
+     },
+     {
+      "pt": "Sim: cada uma é mais uma porta a vigiar",
+      "en": "Yes: each one is one more door to watch"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Quem ataca não precisa que alguém use a porta: só que ela esteja aberta. Login por senha, por exemplo, aceita robôs testando senhas vazadas.",
+     "en": "Attackers don't need anyone to use the door: only for it to be open. Password login, for instance, accepts bots trying leaked passwords."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a equipe deve fazer?",
+     "en": "What should the team do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Desligar as formas que ninguém usa e manter as que funcionam",
+       "en": "Switch off the unused methods and keep the ones that work"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: menos portas, mesma conveniência. Se um dia precisar, liga de novo.",
+       "en": "Right: fewer doors, same convenience. If it's ever needed, switch it back on."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manter tudo, para ninguém reclamar no futuro",
+       "en": "Keep everything so no one complains later"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Superfície de ataque sem benefício. Dá para religar quando alguém precisar.",
+       "en": "Attack surface with no benefit. You can re-enable it when someone needs it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desligar tudo menos e-mail com senha, que é o mais conhecido",
+       "en": "Switch everything off except email with password, the best known"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso trocaria as formas usadas pela que ninguém usa, e a mais exposta a senhas vazadas.",
+       "en": "That would swap the methods people use for the one nobody uses, and the most exposed to leaked passwords."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que uma porta fechada que ninguém usa custa? E o que ela evita?",
+     "en": "What does closing a door nobody uses cost? And what does it prevent?"
+    },
+    {
+     "pt": "Pense em superfície de ataque: cada forma de entrar é um caminho a mais.",
+     "en": "Think attack surface: each way in is one more path."
+    },
+    {
+     "pt": "Exemplo resolvido: desligar e-mail com senha e link mágico. Ninguém perde acesso, e some o caminho mais visado por robôs.",
+     "en": "Worked example: switch off email-with-password and magic link. Nobody loses access, and the path bots target most disappears."
+    }
+   ],
+   "regra": {
+    "pt": "Ofereça só as formas de entrar que as pessoas usam; cada porta extra é superfície de ataque.",
+    "en": "Offer only the sign-in methods people use; every extra door is attack surface."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Depois do login, o provedor devolve a pessoa para um endereço da lista de **endereços de retorno permitidos**. Um site falso tenta pedir o retorno para ele mesmo, para pegar o código de acesso.",
+    "en": "After login, the provider sends the person back to an address on the list of **allowed redirect addresses**. A fake site tries to ask for the redirect to itself, to grab the access code."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual lista é a mais segura para a Trilha Lúmen?",
+    "en": "Which list is safest for Trilha Lúmen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Qualquer endereço (*), para não dar erro",
+      "en": "Any address (*), to avoid errors"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Assim o site falso também entra na lista e recebe o código.",
+      "en": "Then the fake site is on the list too and receives the code."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só os endereços da própria escola, como https://trilha-lumen.exemplo/**",
+      "en": "Only the school's own addresses, like https://trilha-lumen.exemplo/**"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o provedor recusa devolver o código para qualquer outro lugar.",
+      "en": "Right: the provider refuses to send the code anywhere else."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os endereços da escola e também qualquer http:// de teste",
+      "en": "The school's addresses plus any http:// for testing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "http sem cadeado e endereço de teste esquecido viram brecha. Teste fica em outro projeto.",
+      "en": "Plain http and forgotten test addresses become gaps. Testing belongs in another project."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem pode estar na lista sem você querer?",
+    "en": "Who could be on the list without you wanting it?"
+   },
+   {
+    "pt": "A lista é uma autorização: para onde o código pode ir.",
+    "en": "The list is an authorisation: where the code may go."
+   },
+   {
+    "pt": "Exemplo resolvido: só https://trilha-lumen.exemplo/**. Endereço de teste esquecido é removido.",
+    "en": "Worked example: only https://trilha-lumen.exemplo/**. Forgotten test addresses are removed."
+   }
+  ],
+  "regra": {
+   "pt": "Endereços de retorno do login: só os seus, com https, e nada de curinga aberto.",
+   "en": "Login redirect addresses: only yours, with https, and no open wildcard."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "iris",
+   "pergunta": {
+    "pt": "Senha + código que chega no app do celular é…",
+    "en": "Password + a code in your phone app is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Dois fatores: algo que se sabe e algo que se tem",
+       "en": "Two factors: something you know and something you have"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um fator só, porque os dois são digitados",
+       "en": "Only one factor, because both are typed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O código prova que você tem o celular: outro tipo de fator.",
+       "en": "The code proves you have the phone: another kind of factor."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Autenticar = quem é; autorizar = o que pode. Fatores de tipos diferentes (sabe, tem, é) valem mais. Autorização vale no servidor, a cada pedido; botão escondido não protege. Ofereça só as formas de entrar que as pessoas usam, e só endereços de retorno seus, com https.",
+  "en": "Authenticate = who; authorise = what they may do. Factors of different kinds (know, have, are) are worth more. Authorisation counts on the server, on every request; a hidden button protects nothing. Offer only the sign-in methods people use, and only your own redirect addresses, with https."
+ }
+}

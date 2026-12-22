@@ -1,0 +1,654 @@
+{
+ "id": "cada-um-ve-o-seu",
+ "mundo": "04",
+ "quem": "iris",
+ "titulo": {
+  "pt": "Cada um vê o que é seu",
+  "en": "Everyone sees their own"
+ },
+ "seo": {
+  "slug": "regras-por-linha-rls-menor-privilegio",
+  "titulo": {
+   "pt": "Menor privilégio no banco de dados: regras por linha (RLS) explicadas",
+   "en": "Least privilege in the database: row-level security (RLS) explained"
+  },
+  "descricao": {
+   "pt": "Aprenda menor privilégio na prática: regras por linha (row level security), negar por padrão e por que uma regra “using (true)” libera tudo, com exercícios num banco fictício.",
+   "en": "Learn least privilege in practice: row-level security, deny by default and why a “using (true)” rule opens everything, with exercises on a fictional database."
+  }
+ },
+ "abertura": {
+  "pt": "A Trilha Lúmen lançou um caderno de anotações online. Cada aluno escreve as próprias anotações. Todas moram na mesma tabela do banco. A Iris quer garantir que a Ana nunca leia o rascunho da redação do Bruno.",
+  "en": "Trilha Lúmen launched an online notebook. Each student writes their own notes. They all live in the same database table. Iris wants to make sure Ana never reads Bruno's essay draft."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Menor privilégio**: cada pessoa, programa ou chave recebe o mínimo de acesso para cumprir a tarefa, e nada mais. No mundo 02 isso foi por perfil. Aqui vamos mais fundo: **por linha** da tabela.",
+    "en": "**Least privilege**: every person, program or key gets the minimum access to do the task, and nothing more. In world 02 that was per role. Here we go deeper: **per row** of the table."
+   },
+   {
+    "pt": "Uma **regra por linha** (em inglês, *row level security*, RLS) é uma condição que o banco confere em cada pedido: “só devolva linhas cujo **dono** é quem está pedindo”. Ligada a regra, o banco **nega por padrão**: sem uma regra que libere, nenhuma linha sai. Uma regra “sempre verdadeiro” (using true) libera tudo, e é o mesmo que não ter regra.",
+    "en": "A **row-level rule** (*row level security*, RLS) is a condition the database checks on every request: “only return rows whose **owner** is whoever is asking”. With it on, the database **denies by default**: without a rule that allows, no row comes out. An “always true” rule (using true) allows everything, which is the same as having no rule."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Menor privilégio",
+     "en": "Least privilege"
+    },
+    "def": {
+     "pt": "Dar só o acesso mínimo para a tarefa, pelo tempo necessário.",
+     "en": "Granting only the minimum access for the task, for as long as needed."
+    },
+    "dia": {
+     "pt": "Chave do armário, não do prédio inteiro.",
+     "en": "The locker key, not the whole building's."
+    },
+    "cidade": {
+     "pt": "Cada aluno lê e grava só as próprias anotações.",
+     "en": "Each student reads and writes only their own notes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Regra por linha (RLS)",
+     "en": "Row-level security (RLS)"
+    },
+    "def": {
+     "pt": "Condição que o banco aplica a cada linha em cada pedido. Com RLS ligada e sem regra que libere, nada sai.",
+     "en": "A condition the database applies to every row on every request. With RLS on and no rule that allows, nothing comes out."
+    },
+    "cidade": {
+     "pt": "dono = quem_entrou(): a Ana só recebe as linhas em que ela é dona.",
+     "en": "owner = signed_in_user(): Ana only gets the rows she owns."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Concessão (grant)",
+     "en": "Grant"
+    },
+    "def": {
+     "pt": "Permissão de um papel do banco para uma operação numa tabela (ler, inserir, atualizar, apagar). Também segue o menor privilégio.",
+     "en": "A database role's permission for an operation on a table (select, insert, update, delete). It also follows least privilege."
+    },
+    "cidade": {
+     "pt": "Visitante sem conta não recebe nenhuma concessão na tabela de anotações.",
+     "en": "A visitor with no account gets no grant on the notes table."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Tabela de anotações com seis linhas: três da Ana, duas do Bruno, uma do Caio. Regra: “ler quando dono = quem entrou”.",
+    "en": "A notes table with six rows: three by Ana, two by Bruno, one by Caio. Rule: “read when owner = signed-in user”."
+   },
+   "passos": [
+    {
+     "pt": "Ana entra e pede “todas as anotações”.",
+     "en": "Ana signs in and asks for “all notes”."
+    },
+    {
+     "pt": "O banco testa a regra linha por linha.",
+     "en": "The database tests the rule row by row."
+    },
+    {
+     "pt": "Devolve 3 linhas, as dela. As outras nem aparecem.",
+     "en": "It returns 3 rows, hers. The others don't even show up."
+    }
+   ],
+   "conclusao": {
+    "pt": "O site pode pedir “tudo” sem medo: quem filtra é o banco, não o código do navegador.",
+    "en": "The website can ask for “everything” without fear: the database filters, not the browser's code."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "A RLS está ligada na tabela, mas ninguém criou regra nenhuma. O que um aluno logado consegue ler?",
+    "en": "RLS is on for the table, but nobody created any rule. What can a signed-in student read?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada",
+      "en": "Nothing"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: com RLS ligada, sem regra que libere, o banco nega.",
+      "en": "Right: with RLS on and no rule that allows, the database denies."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo",
+      "en": "Everything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria assim com a RLS desligada. Ligada, sem regra, nada sai.",
+      "en": "That's how it'd be with RLS off. On, with no rule, nothing comes out."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "A Ana entrou e o site pede todas as anotações. Com a regra “dono = quem entrou”, quais linhas o banco devolve?",
+     "en": "Ana signed in and the website asks for all notes. With the rule “owner = signed-in user”, which rows does the database return?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantas linhas a Ana recebe?",
+     "en": "How many rows does Ana get?"
+    },
+    "opcoes": [
+     {
+      "pt": "6, porque o site pediu todas",
+      "en": "6, because the site asked for all"
+     },
+     {
+      "pt": "3, só as dela",
+      "en": "3, only hers"
+     },
+     {
+      "pt": "0, porque ela não é professora",
+      "en": "0, because she isn't a teacher"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A regra roda em cada linha: só as linhas com dono = ana passam.",
+     "en": "The rule runs on every row: only rows with owner = ana pass."
+    }
+   },
+   "bancada": {
+    "tipo": "marcar",
+    "estilo": "logs",
+    "titulo": {
+     "pt": "O que o banco devolve para a Ana?",
+     "en": "What does the database return to Ana?"
+    },
+    "instrucao": {
+     "pt": "Marque as linhas que passam pela regra e confira.",
+     "en": "Flag the rows that pass the rule and check."
+    },
+    "legendaTabela": {
+     "pt": "Tabela anotacoes (fictícia)",
+     "en": "Table anotacoes (fictional)"
+    },
+    "colunas": [
+     {
+      "pt": "id",
+      "en": "id"
+     },
+     {
+      "pt": "dono",
+      "en": "owner"
+     },
+     {
+      "pt": "título",
+      "en": "title"
+     }
+    ],
+    "itens": [
+     {
+      "celulas": [
+       "1",
+       "ana",
+       {
+        "pt": "Resumo de frações",
+        "en": "Fractions summary"
+       }
+      ],
+      "certo": true
+     },
+     {
+      "celulas": [
+       "2",
+       "bruno",
+       {
+        "pt": "Lista de verbos",
+        "en": "Verb list"
+       }
+      ],
+      "certo": false,
+      "fb": {
+       "pt": "Dono = bruno, não ana: a regra barra.",
+       "en": "Owner = bruno, not ana: the rule blocks it."
+      }
+     },
+     {
+      "celulas": [
+       "3",
+       "ana",
+       {
+        "pt": "Mapa da Revolução",
+        "en": "Revolution map"
+       }
+      ],
+      "certo": true
+     },
+     {
+      "celulas": [
+       "4",
+       "caio",
+       {
+        "pt": "Dúvidas de química",
+        "en": "Chemistry questions"
+       }
+      ],
+      "certo": false,
+      "fb": {
+       "pt": "Dono = caio, não ana: a regra barra.",
+       "en": "Owner = caio, not ana: the rule blocks it."
+      }
+     },
+     {
+      "celulas": [
+       "5",
+       "ana",
+       {
+        "pt": "Plano de estudo",
+        "en": "Study plan"
+       }
+      ],
+      "certo": true
+     },
+     {
+      "celulas": [
+       "6",
+       "bruno",
+       {
+        "pt": "Rascunho da redação",
+        "en": "Essay draft"
+       }
+      ],
+      "certo": false,
+      "fb": {
+       "pt": "Dono = bruno, não ana: a regra barra.",
+       "en": "Owner = bruno, not ana: the rule blocks it."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Olhe só a coluna “dono”.",
+     "en": "Look only at the “owner” column."
+    },
+    {
+     "pt": "A regra compara dono com quem entrou: ana.",
+     "en": "The rule compares owner with the signed-in user: ana."
+    },
+    {
+     "pt": "Exemplo resolvido: linhas 1, 3 e 5 (dono = ana).",
+     "en": "Worked example: rows 1, 3 and 5 (owner = ana)."
+    }
+   ],
+   "regra": {
+    "pt": "Com regra por linha, o banco filtra cada pedido: o pedido pode ser “tudo”, a resposta é “só o seu”.",
+    "en": "With a row rule, the database filters every request: the request may be “everything”, the answer is “only yours”."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Na revisão do código, aparecem três versões da regra de leitura. Uma pessoa disse: “coloquei a primeira porque estava dando erro”.",
+     "en": "In code review, three versions of the read rule show up. Someone said: “I used the first one because it was throwing errors”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual regra mantém o menor privilégio?",
+     "en": "Which rule keeps least privilege?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "using (true)",
+       "en": "using (true)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "“Sempre verdadeiro” libera todas as linhas para todos: o erro sumiu junto com a proteção.",
+       "en": "“Always true” opens every row to everyone: the error went away along with the protection."
+      }
+     },
+     {
+      "texto": {
+       "pt": "using (dono = quem_entrou())",
+       "en": "using (owner = signed_in_user())"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada pessoa só alcança as linhas dela.",
+       "en": "Right: each person only reaches their own rows."
+      }
+     },
+     {
+      "texto": {
+       "pt": "using (dono is not null)",
+       "en": "using (owner is not null)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Toda linha tem dono, então isso também libera tudo.",
+       "en": "Every row has an owner, so this opens everything too."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada regra, pergunte: para quantas linhas ela é verdadeira?",
+     "en": "For each rule, ask: for how many rows is it true?"
+    },
+    {
+     "pt": "Se é verdadeira para todas as linhas, vale o mesmo que não ter regra.",
+     "en": "If it's true for every row, it's the same as no rule."
+    },
+    {
+     "pt": "Exemplo resolvido: true → todas; dono is not null → todas; dono = quem_entrou() → só as suas.",
+     "en": "Worked example: true → all; owner is not null → all; owner = signed_in_user() → only yours."
+    }
+   ],
+   "regra": {
+    "pt": "Regra que é verdadeira para todas as linhas (using true) não protege nada; amarre ao dono.",
+    "en": "A rule true for every row (using true) protects nothing; tie it to the owner."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Além das linhas, cada **papel do banco** recebe concessões. Ajuste para que cada papel faça só o que precisa.",
+     "en": "Besides rows, each **database role** gets grants. Adjust so each role does only what it needs."
+    }
+   ],
+   "bancada": {
+    "tipo": "matriz",
+    "titulo": {
+     "pt": "Concessões por papel",
+     "en": "Grants per role"
+    },
+    "instrucao": {
+     "pt": "Desmarque o que sobra e confira.",
+     "en": "Untick what's extra and check."
+    },
+    "papeis": [
+     {
+      "id": "visit",
+      "nome": {
+       "pt": "Visitante (sem conta)",
+       "en": "Visitor (no account)"
+      }
+     },
+     {
+      "id": "aluno",
+      "nome": {
+       "pt": "Aluno logado",
+       "en": "Signed-in student"
+      }
+     },
+     {
+      "id": "mod",
+      "nome": {
+       "pt": "Moderação",
+       "en": "Moderator"
+      }
+     }
+    ],
+    "acoes": [
+     {
+      "id": "mural",
+      "texto": {
+       "pt": "Ler o mural público",
+       "en": "Read the public board"
+      }
+     },
+     {
+      "id": "ler",
+      "texto": {
+       "pt": "Ler as próprias anotações",
+       "en": "Read own notes"
+      }
+     },
+     {
+      "id": "gravar",
+      "texto": {
+       "pt": "Gravar as próprias anotações",
+       "en": "Write own notes"
+      }
+     },
+     {
+      "id": "outros",
+      "texto": {
+       "pt": "Ler anotações de outras pessoas",
+       "en": "Read other people's notes"
+      },
+      "sensivel": true
+     },
+     {
+      "id": "apagar-mural",
+      "texto": {
+       "pt": "Apagar recados do mural",
+       "en": "Delete board notices"
+      },
+      "sensivel": true
+     },
+     {
+      "id": "apagar-tabela",
+      "texto": {
+       "pt": "Apagar a tabela inteira",
+       "en": "Drop the whole table"
+      },
+      "sensivel": true
+     }
+    ],
+    "tarefas": [
+     {
+      "papel": "visit",
+      "texto": {
+       "pt": "lê o mural público da escola",
+       "en": "reads the school's public board"
+      }
+     },
+     {
+      "papel": "aluno",
+      "texto": {
+       "pt": "lê o mural e escreve e lê as próprias anotações",
+       "en": "reads the board and writes and reads their own notes"
+      }
+     },
+     {
+      "papel": "mod",
+      "texto": {
+       "pt": "lê o mural e apaga recados impróprios",
+       "en": "reads the board and deletes inappropriate notices"
+      }
+     }
+    ],
+    "inicial": {
+     "visit": [
+      "mural",
+      "ler",
+      "gravar",
+      "outros"
+     ],
+     "aluno": [
+      "mural",
+      "ler",
+      "gravar",
+      "outros",
+      "apagar-mural"
+     ],
+     "mod": [
+      "mural",
+      "ler",
+      "gravar",
+      "outros",
+      "apagar-mural",
+      "apagar-tabela"
+     ]
+    },
+    "precisa": {
+     "visit": [
+      "mural"
+     ],
+     "aluno": [
+      "mural",
+      "ler",
+      "gravar"
+     ],
+     "mod": [
+      "mural",
+      "apagar-mural"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ninguém, em nenhuma tarefa, precisa ler as anotações dos outros nem apagar a tabela.",
+     "en": "Nobody, in any task, needs to read others' notes or drop the table."
+    },
+    {
+     "pt": "A moderação cuida do mural; não escreve anotações.",
+     "en": "Moderators look after the board; they don't write notes."
+    },
+    {
+     "pt": "Exemplo resolvido: visitante = mural; aluno = mural + ler + gravar as próprias; moderação = mural + apagar recados.",
+     "en": "Worked example: visitor = board; student = board + read + write own; moderator = board + delete notices."
+    }
+   ],
+   "regra": {
+    "pt": "Concessões também seguem o menor privilégio: nada de “apagar tabela” para quem usa o site.",
+    "en": "Grants follow least privilege too: no “drop table” for anyone using the website."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Num app de consultas da clínica Vila Sol, todos os pacientes ficam na tabela “consultas”. Um paciente logado abre o app.",
+    "en": "In the Vila Sol clinic's appointments app, all patients are in the “appointments” table. A signed-in patient opens the app."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Que regra de leitura faz sentido?",
+    "en": "Which read rule makes sense?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ler quando paciente = quem entrou",
+      "en": "Read when patient = signed-in user"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: menor privilégio por linha.",
+      "en": "Right: least privilege per row."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ler tudo, e o app filtra na tela",
+      "en": "Read everything, and the app filters on screen"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O filtro na tela pode ser contornado; os dados de todos já saíram do banco.",
+      "en": "An on-screen filter can be bypassed; everyone's data has already left the database."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sem RLS, porque o app é só para pacientes",
+      "en": "No RLS, because the app is only for patients"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Paciente A ainda poderia ver as consultas do paciente B.",
+      "en": "Patient A could still see patient B's appointments."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem deve filtrar: o banco ou a tela?",
+    "en": "Who should filter: the database or the screen?"
+   },
+   {
+    "pt": "Mesma ideia das anotações: amarre ao dono.",
+    "en": "Same idea as the notes: tie it to the owner."
+   },
+   {
+    "pt": "Exemplo resolvido: using (paciente = quem_entrou()).",
+    "en": "Worked example: using (patient = signed_in_user())."
+   }
+  ],
+  "regra": {
+   "pt": "Dados de muitas pessoas na mesma tabela: regra por linha amarrada ao dono, sempre no banco.",
+   "en": "Many people's data in one table: a row rule tied to the owner, always in the database."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "iris",
+   "pergunta": {
+    "pt": "Uma regra “using (true)” na tabela de anotações…",
+    "en": "A “using (true)” rule on the notes table…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Libera todas as linhas para todos",
+       "en": "Opens every row to everyone"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é o mesmo que não ter regra.",
+       "en": "Right: same as having no rule."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Libera só as linhas do dono",
+       "en": "Opens only the owner's rows"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Para isso a regra precisa comparar o dono com quem entrou.",
+       "en": "For that the rule must compare the owner with the signed-in user."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Menor privilégio: o mínimo para a tarefa. Regra por linha (RLS) filtra no banco, a cada pedido; ligada e sem regra, nega tudo. using (true) libera tudo: amarre ao dono. Concessões por papel também seguem o mínimo.",
+  "en": "Least privilege: the minimum for the task. Row-level security filters in the database, on every request; on with no rule, it denies all. using (true) opens all: tie it to the owner. Per-role grants follow the minimum too."
+ }
+}

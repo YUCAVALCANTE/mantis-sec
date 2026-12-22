@@ -1,5 +1,5 @@
 // Checagem rápida do site, sem dependências: node scripts/verificar.mjs
-// 1. Todo arquivo local citado no HTML existe.
+// 1. Todo arquivo local citado no HTML (jogo, ementa e 404) existe.
 // 2. Todo texto com data-pt tem data-en (e vice-versa).
 // 3. A ementa tem 10 mundos, com PT e EN completos.
 // 4. Nenhuma linha do painel de eventos contém IP, e-mail ou URL (só dados fictícios).
@@ -10,13 +10,15 @@ import vm from 'node:vm';
 const raiz = join(dirname(new URL(import.meta.url).pathname), '..');
 const erros = [];
 
-for (const pagina of ['index.html']) {
+for (const pagina of ['index.html', 'ementa/index.html', '404.html']) {
   const html = readFileSync(join(raiz, pagina), 'utf8');
   for (const [, ref] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(ref)) continue;
     if (ref.startsWith('/code-fauna/')) continue; // arquivos comuns servidos pelo hub (ex.: medicao.js)
     const arquivo = ref.split('?')[0];
-    if (!existsSync(join(raiz, arquivo))) erros.push(`${pagina}: arquivo não encontrado: ${arquivo}`);
+    if (!arquivo || arquivo.startsWith('#')) continue;
+    const local = arquivo.startsWith('/mantis-sec/') ? join(raiz, arquivo.slice('/mantis-sec/'.length)) : join(raiz, dirname(pagina), arquivo);
+    if (!existsSync(local)) erros.push(`${pagina}: arquivo não encontrado: ${arquivo}`);
   }
   for (const [tag] of html.matchAll(/<[^>]+data-(?:pt|en)="[^>]*>/g)) {
     if (tag.includes('data-pt="') !== tag.includes('data-en="')) erros.push(`${pagina}: tradução faltando em ${tag.slice(0, 80)}…`);

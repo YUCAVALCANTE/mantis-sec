@@ -1,0 +1,527 @@
+{
+ "id": "o-mapa-da-cidade",
+ "mundo": "01",
+ "quem": "mantis",
+ "titulo": {
+  "pt": "O mapa da cidade",
+  "en": "The city map"
+ },
+ "seo": {
+  "slug": "ativo-ameaca-vulnerabilidade-risco",
+  "titulo": {
+   "pt": "Ativo, ameaça, vulnerabilidade e risco: aula grátis de cibersegurança",
+   "en": "Asset, threat, vulnerability and risk: free cybersecurity lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a diferença entre ativo, ameaça, vulnerabilidade, controle e risco, a base de toda decisão em segurança da informação, com exercícios num cenário fictício.",
+   "en": "Learn the difference between asset, threat, vulnerability, control and risk, the basis of every information security decision, with exercises in a fictional scenario."
+  }
+ },
+ "abertura": {
+  "pt": "Três da manhã na Cidade Digital. O painel da escola Trilha Lúmen acende com vinte alertas ao mesmo tempo. Antes de correr atrás de qualquer um, o Mantis abre o mapa: o que existe aqui que vale a pena proteger?",
+  "en": "Three in the morning in the Digital City. The Trilha Lúmen school's dashboard lights up with twenty alerts at once. Before chasing any of them, Mantis opens the map: what is there here worth protecting?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Segurança não começa pelo ataque: começa pelo **inventário**. Se você não sabe o que tem, não sabe o que proteger nem o que perdeu.",
+    "en": "Security doesn't start with the attack: it starts with the **inventory**. If you don't know what you have, you don't know what to protect or what you lost."
+   },
+   {
+    "pt": "Quatro palavras organizam tudo. **Ativo** é o que tem valor (dados, serviços, chaves, pessoas). **Ameaça** é quem ou o que pode causar dano. **Vulnerabilidade** é a fraqueza que a ameaça aproveita. **Controle** é a medida que reduz a chance ou o estrago. O **risco** aparece quando uma ameaça pode explorar uma vulnerabilidade de um ativo e isso causaria impacto.",
+    "en": "Four words organise everything. An **asset** is what has value (data, services, keys, people). A **threat** is who or what can cause harm. A **vulnerability** is the weakness the threat exploits. A **control** is the measure that lowers the chance or the damage. **Risk** appears when a threat can exploit a vulnerability of an asset and that would cause impact."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Ativo",
+     "en": "Asset"
+    },
+    "def": {
+     "pt": "Tudo que tem valor para quem você protege: dados, sistemas, serviços, chaves de acesso, a reputação e as pessoas.",
+     "en": "Anything of value to whoever you protect: data, systems, services, access keys, reputation and people."
+    },
+    "dia": {
+     "pt": "Seu celular, suas fotos, a conta de e-mail.",
+     "en": "Your phone, your photos, your email account."
+    },
+    "cidade": {
+     "pt": "O cadastro de alunos e o portal de matrícula da Trilha Lúmen.",
+     "en": "Trilha Lúmen's student records and enrolment portal."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ameaça e vulnerabilidade",
+     "en": "Threat and vulnerability"
+    },
+    "def": {
+     "pt": "**Ameaça** é o agente ou evento que pode causar dano (um golpista, um robô, uma enchente). **Vulnerabilidade** é a fraqueza que ele aproveita (senha padrão, programa desatualizado).",
+     "en": "A **threat** is the agent or event that can cause harm (a scammer, a bot, a flood). A **vulnerability** is the weakness it exploits (default password, outdated software)."
+    },
+    "dia": {
+     "pt": "O ladrão é a ameaça; a janela aberta é a vulnerabilidade.",
+     "en": "The burglar is the threat; the open window is the vulnerability."
+    },
+    "cidade": {
+     "pt": "Um robô testando senhas vazadas (ameaça) contra contas sem segundo fator (vulnerabilidade).",
+     "en": "A bot trying leaked passwords (threat) against accounts with no second factor (vulnerability)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Controle e risco",
+     "en": "Control and risk"
+    },
+    "def": {
+     "pt": "**Controle** é qualquer medida que reduz a chance ou o impacto. **Risco** combina a chance de algo acontecer com o tamanho do estrago se acontecer.",
+     "en": "A **control** is any measure that reduces the chance or the impact. **Risk** combines how likely something is with how bad it would be."
+    },
+    "dia": {
+     "pt": "Trancar a janela é um controle; o seguro reduz o impacto.",
+     "en": "Locking the window is a control; insurance reduces the impact."
+    },
+    "cidade": {
+     "pt": "O backup diário é um controle: não evita o problema, mas encurta o estrago.",
+     "en": "The daily backup is a control: it doesn't prevent the problem, but it shortens the damage."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma frase do relatório do Volt: “Um robô (ameaça) testa senhas vazadas (ataque) no portal de matrícula (ativo), que aceita só senha (vulnerabilidade). Pedir um segundo fator (controle) reduz o risco.”",
+    "en": "A line from Volt's report: “A bot (threat) tries leaked passwords (attack) on the enrolment portal (asset), which only asks for a password (vulnerability). Asking for a second factor (control) reduces the risk.”"
+   },
+   "passos": [
+    {
+     "pt": "Pergunte primeiro: **o que tem valor aqui?** O portal e os dados dele.",
+     "en": "Ask first: **what has value here?** The portal and its data."
+    },
+    {
+     "pt": "Depois: **quem pode causar dano?** O robô.",
+     "en": "Then: **who can cause harm?** The bot."
+    },
+    {
+     "pt": "Depois: **que fraqueza ele usa?** Aceitar só senha.",
+     "en": "Then: **what weakness does it use?** Accepting only a password."
+    },
+    {
+     "pt": "Por fim: **o que reduz a chance ou o estrago?** O segundo fator.",
+     "en": "Finally: **what reduces the chance or the damage?** The second factor."
+    }
+   ],
+   "conclusao": {
+    "pt": "Sem o ativo não há o que perder; sem a vulnerabilidade a ameaça não entra. O risco mora no encontro dos três.",
+    "en": "Without the asset there's nothing to lose; without the vulnerability the threat can't get in. Risk lives where the three meet."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Na frase “o servidor da escola ainda usa a senha de fábrica”, a senha de fábrica é…",
+    "en": "In “the school's server still uses the factory password”, the factory password is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um ativo",
+      "en": "An asset"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O ativo é o servidor. A senha de fábrica é o ponto fraco dele.",
+      "en": "The asset is the server. The factory password is its weak spot."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma vulnerabilidade",
+      "en": "A vulnerability"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: uma fraqueza que qualquer ameaça pode aproveitar, já que senhas de fábrica são públicas.",
+      "en": "Right: a weakness any threat can exploit, since factory passwords are public."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma ameaça",
+      "en": "A threat"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ameaça é quem age (um invasor, um robô). A senha só fica ali, esperando.",
+      "en": "A threat is whoever acts (an intruder, a bot). The password just sits there, waiting."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Os vinte alertas viraram uma lista de coisas soltas. Me ajuda a pôr cada uma na gaveta certa?",
+     "en": "The twenty alerts turned into a list of loose things. Help me put each in the right drawer?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Uma **chave secreta de API** guardada no servidor é o quê?",
+     "en": "A **secret API key** stored on the server is what?"
+    },
+    "opcoes": [
+     {
+      "pt": "Ativo",
+      "en": "Asset"
+     },
+     {
+      "pt": "Vulnerabilidade",
+      "en": "Vulnerability"
+     },
+     {
+      "pt": "Controle",
+      "en": "Control"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "É um ativo: tem valor, e quem a tiver age em nome da escola. Ela vira vulnerabilidade só se ficar exposta.",
+     "en": "It's an asset: it has value, and whoever holds it acts on the school's behalf. It only becomes a vulnerability if exposed."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "As gavetas do inventário",
+     "en": "The inventory drawers"
+    },
+    "instrucao": {
+     "pt": "Escolha uma gaveta para cada item e confira.",
+     "en": "Pick a drawer for each item and check."
+    },
+    "categorias": [
+     {
+      "id": "ativo",
+      "texto": {
+       "pt": "Ativo",
+       "en": "Asset"
+      }
+     },
+     {
+      "id": "ameaca",
+      "texto": {
+       "pt": "Ameaça",
+       "en": "Threat"
+      }
+     },
+     {
+      "id": "vuln",
+      "texto": {
+       "pt": "Vulnerabilidade",
+       "en": "Vulnerability"
+      }
+     },
+     {
+      "id": "controle",
+      "texto": {
+       "pt": "Controle",
+       "en": "Control"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Cadastro com nome e e-mail de 2.000 alunos",
+       "en": "Records with name and email of 2,000 students"
+      },
+      "certa": "ativo",
+      "fb": {
+       "pt": "Dados pessoais têm valor e precisam de proteção: ativo.",
+       "en": "Personal data has value and needs protecting: asset."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Roteador ainda com a senha de fábrica",
+       "en": "Router still on its factory password"
+      },
+      "certa": "vuln",
+      "fb": {
+       "pt": "É uma fraqueza à espera de alguém: vulnerabilidade.",
+       "en": "It's a weakness waiting for someone: vulnerability."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Golpista que liga fingindo ser do suporte",
+       "en": "Scammer who calls pretending to be support"
+      },
+      "certa": "ameaca",
+      "fb": {
+       "pt": "É quem age para causar dano: ameaça.",
+       "en": "It's who acts to cause harm: threat."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Backup diário guardado fora do servidor",
+       "en": "Daily backup kept off the server"
+      },
+      "certa": "controle",
+      "fb": {
+       "pt": "Reduz o estrago se algo der errado: controle.",
+       "en": "It reduces the damage if something goes wrong: control."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Plugin do site sem atualização há dois anos",
+       "en": "Website plugin not updated for two years"
+      },
+      "certa": "vuln",
+      "fb": {
+       "pt": "Falhas conhecidas ficam abertas: vulnerabilidade.",
+       "en": "Known flaws stay open: vulnerability."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Robô que testa senhas vazadas de outros sites",
+       "en": "Bot that tries passwords leaked from other sites"
+      },
+      "certa": "ameaca",
+      "fb": {
+       "pt": "Um agente automático tentando entrar: ameaça.",
+       "en": "An automated agent trying to get in: threat."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Segundo fator no login dos professores",
+       "en": "Second factor on teachers' login"
+      },
+      "certa": "controle",
+      "fb": {
+       "pt": "Dificulta o uso de senha roubada: controle.",
+       "en": "It makes a stolen password harder to use: control."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte para cada item: ele **tem valor**, **age**, é uma **fraqueza** ou **protege**?",
+     "en": "Ask of each item: does it **have value**, does it **act**, is it a **weakness** or does it **protect**?"
+    },
+    {
+     "pt": "Pessoas ou robôs que fazem algo são ameaças. Coisas desatualizadas ou de fábrica são vulnerabilidades.",
+     "en": "People or bots that do something are threats. Outdated or factory-default things are vulnerabilities."
+    },
+    {
+     "pt": "Exemplo resolvido: cadastro = ativo; roteador de fábrica e plugin velho = vulnerabilidades; golpista e robô = ameaças; backup e segundo fator = controles.",
+     "en": "Worked example: records = asset; factory router and old plugin = vulnerabilities; scammer and bot = threats; backup and second factor = controls."
+    }
+   ],
+   "regra": {
+    "pt": "Ativo tem valor, ameaça age, vulnerabilidade é a fraqueza, controle reduz chance ou estrago.",
+    "en": "An asset has value, a threat acts, a vulnerability is the weakness, a control reduces chance or damage."
+   }
+  },
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "O plugin velho está no **mural de avisos**, que só mostra recados públicos. O roteador de fábrica está na rede do **portal de matrícula**, com os dados dos alunos.",
+     "en": "The old plugin is on the **notice board**, which only shows public notices. The factory router is on the network of the **enrolment portal**, with the students' data."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual frase descreve melhor o risco?",
+     "en": "Which sentence best describes the risk?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os dois têm o mesmo risco: as duas são vulnerabilidades",
+       "en": "Both carry the same risk: both are vulnerabilities"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A vulnerabilidade sozinha não diz o tamanho do risco. Pesa também o valor do que está atrás dela.",
+       "en": "The vulnerability alone doesn't size the risk. The value of what's behind it matters too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O roteador pesa mais: a fraqueza está na frente de um ativo valioso",
+       "en": "The router weighs more: the weakness sits in front of a valuable asset"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Risco = chance × impacto, e o impacto de expor dados pessoais é bem maior que o de um mural público.",
+       "en": "Right. Risk = likelihood × impact, and exposing personal data has a far larger impact than a public board."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O plugin pesa mais: é mais velho",
+       "en": "The plugin weighs more: it's older"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A idade aumenta a chance, mas o mural guarda só recados públicos. O impacto é pequeno.",
+       "en": "Age raises the likelihood, but the board only holds public notices. The impact is small."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que se perde se cada um for explorado?",
+     "en": "What is lost if each one is exploited?"
+    },
+    {
+     "pt": "Risco junta chance e impacto. Compare o impacto dos dois.",
+     "en": "Risk combines likelihood and impact. Compare the impact of both."
+    },
+    {
+     "pt": "Exemplo resolvido: mural invadido = recado trocado (impacto baixo). Portal invadido = dados de 2.000 pessoas (impacto alto). Mesmo tipo de fraqueza, riscos diferentes.",
+     "en": "Worked example: board hacked = notice changed (low impact). Portal hacked = 2,000 people's data (high impact). Same kind of weakness, different risks."
+    }
+   ],
+   "regra": {
+    "pt": "A mesma vulnerabilidade gera riscos diferentes conforme o valor do ativo que ela expõe.",
+    "en": "The same vulnerability creates different risks depending on the value of the asset it exposes."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "iris",
+  "pergunta": [
+   {
+    "pt": "Em casa: a sua conta de e-mail recupera a senha de todas as outras contas (banco, jogos, redes). Ela usa uma senha que você também usa num fórum antigo.",
+    "en": "At home: your email account recovers the password of every other account (bank, games, social). It uses a password you also use on an old forum."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Onde está a vulnerabilidade?",
+    "en": "Where is the vulnerability?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No e-mail em si: ele é o ativo mais valioso",
+      "en": "In the email itself: it's the most valuable asset"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele é o ativo, e por isso merece cuidado. A fraqueza é outra.",
+      "en": "It's the asset, which is why it deserves care. The weakness is something else."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na senha repetida: se o fórum vazar, a mesma senha abre o e-mail",
+      "en": "In the reused password: if the forum leaks, the same password opens the email"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. A repetição liga um ativo pouco protegido a um muito valioso.",
+      "en": "Right. Reuse links a poorly protected asset to a very valuable one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No fórum antigo: ele é a ameaça",
+      "en": "In the old forum: it's the threat"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O fórum não age contra você. A ameaça seria quem usa a senha vazada.",
+      "en": "The forum doesn't act against you. The threat would be whoever uses the leaked password."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é a fraqueza que deixa uma ameaça entrar?",
+    "en": "Which weakness lets a threat in?"
+   },
+   {
+    "pt": "Pense no caminho: fórum vaza → alguém testa a senha → …",
+    "en": "Think of the path: forum leaks → someone tries the password → …"
+   },
+   {
+    "pt": "Exemplo resolvido: ativo = e-mail; ameaça = quem testa senhas vazadas; vulnerabilidade = senha repetida; controle = senha única + segundo fator.",
+    "en": "Worked example: asset = email; threat = whoever tries leaked passwords; vulnerability = reused password; control = unique password + second factor."
+   }
+  ],
+  "regra": {
+   "pt": "Senha repetida liga o ativo mais fraco ao mais valioso: é vulnerabilidade.",
+   "en": "A reused password links the weakest asset to the most valuable: it's a vulnerability."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "mantis",
+   "pergunta": {
+    "pt": "“Instalamos um antivírus nos computadores da secretaria.” O antivírus é…",
+    "en": "“We installed antivirus on the office computers.” The antivirus is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Um controle",
+       "en": "A control"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: reduz a chance de um programa malicioso agir.",
+       "en": "Right: it lowers the chance of malicious software acting."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma ameaça",
+       "en": "A threat"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ameaça é o programa malicioso; o antivírus o combate.",
+       "en": "The threat is the malicious software; antivirus fights it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma vulnerabilidade",
+       "en": "A vulnerability"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Vulnerabilidade seria a falta dele, ou ele desatualizado.",
+       "en": "The vulnerability would be not having it, or having it outdated."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Inventário primeiro. Ativo é o que tem valor; ameaça é quem ou o que age; vulnerabilidade é a fraqueza aproveitada; controle reduz a chance ou o estrago. Risco aparece quando os três se encontram, e cresce com o valor do ativo.",
+  "en": "Inventory first. An asset has value; a threat acts; a vulnerability is the weakness exploited; a control reduces the chance or the damage. Risk appears where the three meet, and grows with the value of the asset."
+ }
+}
