@@ -2,7 +2,7 @@
 
 ## Auditoria do jogo, 22/12/2026
 
-`testes/acessibilidade.mjs` agora audita o **jogo** além da ementa, no computador, no celular emulado e em 320 px: início (primeira visita e com progresso), os quatro passos da lição em tela focada, a previsão com grau de certeza, a bancada de cada uma das 8 missões com retorno, o diagnóstico, o relatório de defesa, a revisão, o certificado, os ajustes, o início em inglês, a ementa (PT e EN) e a 404. Também confere foco visível no teclado e que nada se mexe com "reduzir movimento". Roda no job `conteudo` do CI.
+`testes/acessibilidade.mjs` agora audita o **jogo** além da ementa, no computador, no celular emulado e em 320 px: início (primeira visita e com progresso), os quatro passos da lição em tela focada, a previsão com grau de certeza, a bancada de cada missão com retorno, o diagnóstico, o relatório de defesa, a revisão, o certificado, os ajustes, o início em inglês, a ementa (PT e EN) e a 404. Também confere foco visível no teclado e que nada se mexe com "reduzir movimento". Roda no job `conteudo` do CI.
 
 **Resultado:** 0 problemas em todas as telas, nos três tamanhos. `testes/jogo.mjs` também roda o axe em cada missão.
 
@@ -34,7 +34,7 @@ Antes: 4 apontamentos (o mesmo problema em 320 px, PT e EN, temas claro e escuro
 
 ## O que ainda falta
 
-1. Mundos 05 a 10 e projeto final: entram no teste conforme chegam.
+1. Mundos 09 e 10 e projeto final: entram no teste conforme chegam.
 2. Leitor de tela de verdade (NVDA, VoiceOver, TalkBack).
 3. Celular real: o teste usa emulação.
 

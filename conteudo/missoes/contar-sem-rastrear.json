@@ -1,0 +1,573 @@
+{
+ "id": "contar-sem-rastrear",
+ "mundo": "08",
+ "quem": "volt",
+ "titulo": {
+  "pt": "Contar sem rastrear",
+  "en": "Count without tracking"
+ },
+ "seo": {
+  "slug": "metricas-sem-dados-pessoais",
+  "titulo": {
+   "pt": "Métricas sem dados pessoais: como medir um site respeitando a privacidade (aula grátis)",
+   "en": "Metrics without personal data: measuring a site while respecting privacy (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a decidir o que um evento de métrica pode guardar, a anonimizar e agregar dados e a definir quem acessa o quê, num cenário fictício.",
+   "en": "Learn to decide what a metrics event may store, to anonymise and aggregate data and to define who accesses what, in a fictional scenario."
+  }
+ },
+ "abertura": {
+  "pt": "A equipe da Trilha Lúmen quer saber em que lição os alunos travam. O Volt pode medir isso de dois jeitos: rastreando cada pessoa ou contando o que acontece. Só um deles precisa de dados pessoais.",
+  "en": "The Trilha Lúmen team wants to know which lesson students get stuck on. Volt can measure it two ways: tracking each person or counting what happens. Only one of them needs personal data."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Para melhorar um curso, quase sempre basta **contar**: quantas pessoas chegaram à etapa 3, quantas erraram a pergunta 2. Isso não exige saber **quem** foi. Um evento de métrica bem desenhado guarda o **que** aconteceu, não **quem** fez.",
+    "en": "To improve a course, **counting** is almost always enough: how many people reached step 3, how many got question 2 wrong. That doesn't require knowing **who**. A well-designed metrics event stores **what** happened, not **who** did it."
+   },
+   {
+    "pt": "Quando não dá para evitar um dado, **anonimize** (tire o que identifica) ou **agregue** (guarde só o total). E defina o **acesso**: cada papel vê só o que sua tarefa exige, de preferência o resumo, não a linha crua.",
+    "en": "When a piece of data can't be avoided, **anonymise** it (remove what identifies) or **aggregate** it (keep only the total). And define **access**: each role sees only what its task requires, preferably the summary, not the raw row."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dado pessoal",
+     "en": "Personal data"
+    },
+    "def": {
+     "pt": "Qualquer informação que identifica uma pessoa, direta ou indiretamente: nome, e-mail, endereço de rede, combinações raras.",
+     "en": "Any information that identifies a person, directly or indirectly: name, email, network address, rare combinations."
+    },
+    "dia": {
+     "pt": "Seu nome é direto; “a única canhota ruiva da turma” é indireto.",
+     "en": "Your name is direct; “the only red-haired left-hander in the class” is indirect."
+    },
+    "cidade": {
+     "pt": "E-mail do aluno no evento de “errou a pergunta 2”.",
+     "en": "Student's email in the “got question 2 wrong” event."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Anonimizar e agregar",
+     "en": "Anonymise and aggregate"
+    },
+    "def": {
+     "pt": "**Anonimizar** é tirar o que identifica. **Agregar** é guardar só totais e médias.",
+     "en": "**Anonymise** means removing what identifies. **Aggregate** means keeping only totals and averages."
+    },
+    "dia": {
+     "pt": "A pesquisa de satisfação sem nome; o placar sem a lista de quem votou.",
+     "en": "The satisfaction survey without names; the score without the list of voters."
+    },
+    "cidade": {
+     "pt": "“143 alunos chegaram à etapa 3” em vez da lista de quem chegou.",
+     "en": "“143 students reached step 3” instead of the list of who did."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Menor acesso",
+     "en": "Least access"
+    },
+    "def": {
+     "pt": "Cada papel vê só o que precisa. Quem analisa o curso vê totais; quem acompanha o aluno vê o progresso dele.",
+     "en": "Each role sees only what it needs. Whoever analyses the course sees totals; whoever supports the student sees their progress."
+    },
+    "dia": {
+     "pt": "O caixa vê o valor da compra, não o seu histórico de compras.",
+     "en": "The cashier sees the purchase amount, not your purchase history."
+    },
+    "cidade": {
+     "pt": "Professor vê o resumo da turma; aluno vê o próprio progresso.",
+     "en": "A teacher sees the class summary; a student sees their own progress."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Evento proposto: {aluno: \"teo@trilha-lumen.exemplo\", lição: 3, etapa: 2, acertou: false, horário: 14:03:22}.",
+    "en": "Proposed event: {student: \"teo@trilha-lumen.exemplo\", lesson: 3, step: 2, correct: false, time: 14:03:22}."
+   },
+   "passos": [
+    {
+     "pt": "A pergunta é “onde travam?”: lição, etapa e acertou bastam.",
+     "en": "The question is “where do they get stuck?”: lesson, step and correct are enough."
+    },
+    {
+     "pt": "O e-mail sai: identifica e não ajuda a responder.",
+     "en": "The email goes: it identifies and doesn't help answer."
+    },
+    {
+     "pt": "O horário pode virar só o dia: hora exata ajuda a reidentificar.",
+     "en": "The time can become just the day: exact time helps re-identify."
+    }
+   ],
+   "conclusao": {
+    "pt": "Evento enxuto: {lição: 3, etapa: 2, acertou: false, dia: terça}. Responde a pergunta e não aponta ninguém.",
+    "en": "Lean event: {lesson: 3, step: 2, correct: false, day: Tuesday}. It answers the question and points at no one."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Para saber “quantos alunos terminaram o mundo 1”, o evento precisa do nome do aluno?",
+    "en": "To know “how many students finished world 1”, does the event need the student's name?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, para contar certo",
+      "en": "Yes, to count correctly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Contar não exige saber quem: basta um evento por conclusão.",
+      "en": "Counting doesn't require knowing who: one event per completion is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não, basta contar os eventos de conclusão",
+      "en": "No, counting the completion events is enough"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a pergunta é sobre quantos, não sobre quem.",
+      "en": "Right: the question is about how many, not who."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Este é o rascunho de um evento “resposta”. Decida o que fica.",
+     "en": "This is the draft of an “answer” event. Decide what stays."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O endereço de rede (IP) completo do aluno ajuda a responder “onde os alunos travam”?",
+     "en": "Does the student's full network address (IP) help answer “where do students get stuck”?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, para separar alunos",
+      "en": "Yes, to tell students apart"
+     },
+     {
+      "pt": "Não, e ele identifica a pessoa",
+      "en": "No, and it identifies the person"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Endereço de rede é dado pessoal e não responde a pergunta. Fica de fora.",
+     "en": "A network address is personal data and doesn't answer the question. It stays out."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Campos do evento",
+     "en": "Event fields"
+    },
+    "instrucao": {
+     "pt": "Escolha o destino de cada campo e confira. Pergunta: em que etapa os alunos travam?",
+     "en": "Choose what happens to each field and check. Question: which step do students get stuck on?"
+    },
+    "categorias": [
+     {
+      "id": "guardar",
+      "texto": {
+       "pt": "Pode guardar",
+       "en": "Can keep"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Não guardar",
+       "en": "Don't keep"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Mundo, lição e etapa",
+       "en": "World, lesson and step"
+      },
+      "certa": "guardar",
+      "fb": {
+       "pt": "É exatamente o que a pergunta precisa.",
+       "en": "It's exactly what the question needs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Acertou ou errou",
+       "en": "Correct or wrong"
+      },
+      "certa": "guardar",
+      "fb": {
+       "pt": "Mostra onde travam.",
+       "en": "It shows where they get stuck."
+      }
+     },
+     {
+      "texto": {
+       "pt": "E-mail do aluno",
+       "en": "Student's email"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Identifica e não ajuda a contar.",
+       "en": "It identifies and doesn't help count."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Endereço de rede completo",
+       "en": "Full network address"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Dado pessoal, sem uso para a pergunta.",
+       "en": "Personal data, no use for the question."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nome digitado no certificado",
+       "en": "Name typed on the certificate"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Nome não tem lugar num evento de métrica.",
+       "en": "A name has no place in a metrics event."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Idioma da tela (PT ou EN)",
+       "en": "Screen language (PT or EN)"
+      },
+      "certa": "guardar",
+      "fb": {
+       "pt": "Ajuda a ver se uma tradução confunde; não identifica ninguém.",
+       "en": "Helps see if a translation confuses; identifies no one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Texto livre que o aluno escreveu na resposta",
+       "en": "Free text the student wrote in the answer"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Texto livre pode conter qualquer coisa, inclusive dados pessoais.",
+       "en": "Free text can contain anything, including personal data."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada campo: ele ajuda a responder **onde travam**? Ele **identifica** alguém?",
+     "en": "For each field: does it help answer **where they get stuck**? Does it **identify** someone?"
+    },
+    {
+     "pt": "Texto livre é perigoso: a pessoa pode escrever o próprio nome ou telefone.",
+     "en": "Free text is risky: the person may write their own name or phone number."
+    },
+    {
+     "pt": "Exemplo resolvido: guardar = mundo/lição/etapa, acertou, idioma; não guardar = e-mail, endereço de rede, nome, texto livre.",
+     "en": "Worked example: keep = world/lesson/step, correct, language; don't keep = email, network address, name, free text."
+    }
+   ],
+   "regra": {
+    "pt": "Evento de métrica guarda o que aconteceu, não quem fez; texto livre e identificadores ficam de fora.",
+    "en": "A metrics event stores what happened, not who did it; free text and identifiers stay out."
+   }
+  },
+  {
+   "quem": "iris",
+   "pergunta": [
+    {
+     "pt": "Agora o acesso. Cada papel recebe permissões sobre os dados do curso. Ajuste para o mínimo.",
+     "en": "Now access. Each role gets permissions on the course data. Trim to the minimum."
+    }
+   ],
+   "bancada": {
+    "tipo": "matriz",
+    "titulo": {
+     "pt": "Quem vê o quê",
+     "en": "Who sees what"
+    },
+    "instrucao": {
+     "pt": "Desmarque o que sobra e confira.",
+     "en": "Untick what's extra and check."
+    },
+    "papeis": [
+     {
+      "id": "aluno",
+      "nome": {
+       "pt": "Aluno",
+       "en": "Student"
+      }
+     },
+     {
+      "id": "prof",
+      "nome": {
+       "pt": "Professor",
+       "en": "Teacher"
+      }
+     },
+     {
+      "id": "analise",
+      "nome": {
+       "pt": "Equipe do curso",
+       "en": "Course team"
+      }
+     }
+    ],
+    "acoes": [
+     {
+      "id": "proprio",
+      "texto": {
+       "pt": "Ver o próprio progresso",
+       "en": "See own progress"
+      }
+     },
+     {
+      "id": "turma",
+      "texto": {
+       "pt": "Ver o resumo da própria turma",
+       "en": "See own class summary"
+      }
+     },
+     {
+      "id": "totais",
+      "texto": {
+       "pt": "Ver totais anônimos do curso",
+       "en": "See anonymous course totals"
+      }
+     },
+     {
+      "id": "outros",
+      "texto": {
+       "pt": "Ver o progresso individual de qualquer aluno",
+       "en": "See any student's individual progress"
+      },
+      "sensivel": true
+     },
+     {
+      "id": "exportar",
+      "texto": {
+       "pt": "Exportar todos os dados crus",
+       "en": "Export all raw data"
+      },
+      "sensivel": true
+     }
+    ],
+    "tarefas": [
+     {
+      "papel": "aluno",
+      "texto": {
+       "pt": "acompanha o próprio progresso",
+       "en": "follows their own progress"
+      }
+     },
+     {
+      "papel": "prof",
+      "texto": {
+       "pt": "ajuda a turma dele a destravar",
+       "en": "helps their class get unstuck"
+      }
+     },
+     {
+      "papel": "analise",
+      "texto": {
+       "pt": "descobre em que etapa o curso confunde",
+       "en": "finds which step of the course confuses"
+      }
+     }
+    ],
+    "inicial": {
+     "aluno": [
+      "proprio",
+      "turma",
+      "totais",
+      "outros"
+     ],
+     "prof": [
+      "proprio",
+      "turma",
+      "totais",
+      "outros",
+      "exportar"
+     ],
+     "analise": [
+      "proprio",
+      "turma",
+      "totais",
+      "outros",
+      "exportar"
+     ]
+    },
+    "precisa": {
+     "aluno": [
+      "proprio"
+     ],
+     "prof": [
+      "turma"
+     ],
+     "analise": [
+      "totais"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Leia a tarefa de cada papel e marque só o que ela exige.",
+     "en": "Read each role's task and tick only what it requires."
+    },
+    {
+     "pt": "Ninguém, em nenhuma tarefa, precisa exportar tudo cru ou ver qualquer aluno.",
+     "en": "Nobody, in any task, needs to export everything raw or see any student."
+    },
+    {
+     "pt": "Exemplo resolvido: aluno = próprio progresso; professor = resumo da turma; equipe = totais anônimos.",
+     "en": "Worked example: student = own progress; teacher = class summary; team = anonymous totals."
+    }
+   ],
+   "regra": {
+    "pt": "Cada papel vê o que a tarefa exige, de preferência o resumo; exportar tudo cru não é tarefa de ninguém.",
+    "en": "Each role sees what its task requires, preferably the summary; exporting everything raw is nobody's task."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "O grupo de mensagens do condomínio quer fazer uma planilha “para facilitar”: nome, apartamento, telefone, placa do carro e horário em que cada um sai de casa. A planilha ficaria aberta para o grupo inteiro.",
+    "en": "The building's chat group wants a spreadsheet “to make things easier”: name, flat, phone, car plate and the time each person leaves home. The spreadsheet would be open to the whole group."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que você propõe?",
+    "en": "What do you propose?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ótimo, quanto mais informação, mais segurança",
+      "en": "Great, more information, more safety"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Horário de saída de cada casa numa planilha aberta é um mapa para quem quiser invadir.",
+      "en": "Each home's departure time in an open spreadsheet is a map for anyone who wants to break in."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Definir para que serve; guardar só o necessário (ex.: apartamento e telefone de contato), com acesso só da portaria, e tirar o horário de saída",
+      "en": "Define what it's for; keep only what's needed (e.g. flat and contact phone), with access only for the front desk, and drop the departure time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: finalidade, mínimo e acesso restrito.",
+      "en": "Right: purpose, minimum and restricted access."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fazer a planilha, mas sem o nome",
+      "en": "Make the spreadsheet, but without names"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Apartamento + horário de saída continua identificando e expondo cada casa.",
+      "en": "Flat + departure time still identifies and exposes each home."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é a finalidade? Algum campo serve a ela?",
+    "en": "What's the purpose? Does each field serve it?"
+   },
+   {
+    "pt": "Quem precisa ver? O grupo inteiro?",
+    "en": "Who needs to see it? The whole group?"
+   },
+   {
+    "pt": "Exemplo resolvido: finalidade (contato de emergência) → apartamento e telefone → só a portaria vê → horário de saída fora.",
+    "en": "Worked example: purpose (emergency contact) → flat and phone → only the front desk sees it → departure time out."
+   }
+  ],
+  "regra": {
+   "pt": "Antes de juntar dados de pessoas: finalidade, mínimo necessário e acesso só de quem precisa.",
+   "en": "Before gathering people's data: purpose, bare minimum and access only for those who need it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Um evento de métrica pode guardar o texto livre que o aluno digitou?",
+    "en": "Can a metrics event store the free text the student typed?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: pode conter dados pessoais e não é preciso para contar",
+       "en": "No: it may contain personal data and isn't needed to count"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: guarde o que aconteceu, não o que a pessoa escreveu.",
+       "en": "Right: store what happened, not what the person wrote."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, se o aluno estiver logado",
+       "en": "Yes, if the student is signed in"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estar logado não muda o risco do texto livre.",
+       "en": "Being signed in doesn't change the risk of free text."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Para medir, conte o que acontece, não quem fez. Evento sem identificadores nem texto livre; anonimize ou agregue o que der. Cada papel vê o que a tarefa exige, de preferência o resumo.",
+  "en": "To measure, count what happens, not who did it. Events with no identifiers or free text; anonymise or aggregate where possible. Each role sees what its task requires, preferably the summary."
+ }
+}

@@ -65,6 +65,70 @@
     "cada-um-ve-o-seu",
     "a-rede-da-clinica"
    ]
+  },
+  {
+   "numero": "05",
+   "nome": "Signals",
+   "tema": {
+    "pt": "Logs, alertas e anomalias",
+    "en": "Logs, alerts and anomalies"
+   },
+   "resumo": {
+    "pt": "Ler registros, separar evidência de hipótese e fazer a triagem dos alertas.",
+    "en": "Read logs, separate evidence from hypothesis and triage alerts."
+   },
+   "missoes": [
+    "o-login-das-tres-da-manha",
+    "o-painel-que-nao-para-de-apitar"
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Deception",
+   "tema": {
+    "pt": "Phishing e engenharia social",
+    "en": "Phishing and social engineering"
+   },
+   "resumo": {
+    "pt": "Reconhecer sinais de golpe e confirmar por um canal que você já conhecia.",
+    "en": "Spot scam signs and confirm through a channel you already knew."
+   },
+   "missoes": [
+    "a-mensagem-do-diretor",
+    "o-suporte-que-liga"
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Shields",
+   "tema": {
+    "pt": "Segurança de aplicações",
+    "en": "Application security"
+   },
+   "resumo": {
+    "pt": "Mostrar dado como texto, usar CSP, atualizar peças e autorizar no servidor.",
+    "en": "Show data as text, use CSP, update parts and authorise on the server."
+   },
+   "missoes": [
+    "o-campo-do-recado",
+    "as-pecas-do-portal"
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Privacy",
+   "tema": {
+    "pt": "Minimização, retenção e acesso a dados",
+    "en": "Data minimisation, retention and access"
+   },
+   "resumo": {
+    "pt": "Pedir só o necessário, guardar pelo tempo certo e medir sem rastrear.",
+    "en": "Ask only for what's needed, keep it for the right time and measure without tracking."
+   },
+   "missoes": [
+    "o-formulario-da-oficina",
+    "contar-sem-rastrear"
+   ]
   }
  ],
  "atos": [
@@ -132,38 +196,6 @@
   }
  ],
  "futuros": [
-  {
-   "numero": "05",
-   "nome": "Signals",
-   "tema": {
-    "pt": "Logs, alertas e anomalias",
-    "en": "Logs, alerts and anomalies"
-   }
-  },
-  {
-   "numero": "06",
-   "nome": "Deception",
-   "tema": {
-    "pt": "Phishing e engenharia social",
-    "en": "Phishing and social engineering"
-   }
-  },
-  {
-   "numero": "07",
-   "nome": "Shields",
-   "tema": {
-    "pt": "Segurança de aplicações",
-    "en": "Application security"
-   }
-  },
-  {
-   "numero": "08",
-   "nome": "Privacy",
-   "tema": {
-    "pt": "Minimização, retenção e acesso a dados",
-    "en": "Data minimisation, retention and access"
-   }
-  },
   {
    "numero": "09",
    "nome": "Response",

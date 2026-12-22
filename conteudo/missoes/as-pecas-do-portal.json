@@ -1,0 +1,515 @@
+{
+ "id": "as-pecas-do-portal",
+ "mundo": "07",
+ "quem": "volt",
+ "titulo": {
+  "pt": "As peças do portal",
+  "en": "The portal's parts"
+ },
+ "seo": {
+  "slug": "seguranca-de-aplicacoes-web-basico",
+  "titulo": {
+   "pt": "Segurança de aplicações web: atualização, validação e autorização no servidor (aula grátis)",
+   "en": "Web application security: updates, validation and server-side authorisation (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda três controles básicos de segurança de aplicações: manter dependências atualizadas, validar entradas no servidor e conferir a autorização a cada pedido.",
+   "en": "Learn three basic application security controls: keep dependencies updated, validate input on the server and check authorisation on every request."
+  }
+ },
+ "abertura": {
+  "pt": "O portal de boletins da Trilha Lúmen foi montado com peças prontas (bibliotecas) e um pouco de código próprio. Uma auditoria achou três problemas. O Volt tem um orçamento de três controles e não pode tirar o portal do ar em semana de provas.",
+  "en": "The Trilha Lúmen report-card portal was built from ready-made parts (libraries) and a bit of its own code. An audit found three problems. Volt has a budget of three controls and can't take the portal down during exam week."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Quase todo site é montado com **dependências**: bibliotecas de outras pessoas. Elas também têm falhas, que são descobertas e corrigidas em versões novas. Ferramentas como o **Dependabot** avisam e propõem a atualização; o trabalho é atualizar com testes.",
+    "en": "Almost every site is built from **dependencies**: other people's libraries. They have flaws too, found and fixed in new versions. Tools like **Dependabot** warn you and propose the update; the job is to update with tests."
+   },
+   {
+    "pt": "Duas regras de ouro do código próprio: **validar a entrada no servidor** (tamanho, tipo, formato), porque o navegador pode ser contornado; e **conferir a autorização a cada pedido**: esconder o botão não impede ninguém de pedir o boletim de outra pessoa trocando um número no endereço.",
+    "en": "Two golden rules for your own code: **validate input on the server** (size, type, format), because the browser can be bypassed; and **check authorisation on every request**: hiding the button doesn't stop anyone from asking for someone else's report card by changing a number in the address."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dependência",
+     "en": "Dependency"
+    },
+    "def": {
+     "pt": "Código de terceiros que o seu sistema usa. Falha nela é falha no seu sistema.",
+     "en": "Third-party code your system uses. A flaw in it is a flaw in your system."
+    },
+    "dia": {
+     "pt": "As peças de um carro que vêm de outros fabricantes.",
+     "en": "Car parts that come from other manufacturers."
+    },
+    "cidade": {
+     "pt": "A biblioteca que gera os PDFs dos boletins.",
+     "en": "The library that generates the report-card PDFs."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Validação no servidor",
+     "en": "Server-side validation"
+    },
+    "def": {
+     "pt": "Conferir no servidor se o que chegou é do tamanho, tipo e formato esperados. A conferência do navegador ajuda a pessoa, mas não protege.",
+     "en": "Checking on the server that what arrived has the expected size, type and format. The browser check helps the person, but doesn't protect."
+    },
+    "dia": {
+     "pt": "O caixa conferir a nota, mesmo que a máquina da entrada já tenha conferido.",
+     "en": "The cashier checking the banknote, even if the entrance machine already did."
+    },
+    "cidade": {
+     "pt": "O servidor recusar arquivo de 2 GB mesmo que o formulário diga “máx. 5 MB”.",
+     "en": "The server refusing a 2 GB file even if the form says “max 5 MB”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Autorização por objeto",
+     "en": "Object-level authorisation"
+    },
+    "def": {
+     "pt": "A cada pedido, conferir se **este** usuário pode ver **este** registro, não só se está logado.",
+     "en": "On every request, check whether **this** user may see **this** record, not just whether they're signed in."
+    },
+    "dia": {
+     "pt": "O porteiro conferir se o apartamento é seu, não só se você mora no prédio.",
+     "en": "The doorman checking the flat is yours, not just that you live in the building."
+    },
+    "cidade": {
+     "pt": "boletim?id=1043 só abre se o 1043 for do aluno logado.",
+     "en": "report?id=1043 only opens if 1043 belongs to the signed-in student."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um app de academia mostra a ficha em fichas.exemplo/ficha?id=210. Um aluno troca para id=211 e vê a ficha de outra pessoa.",
+    "en": "A gym app shows your plan at plans.example/plan?id=210. A member changes it to id=211 and sees someone else's plan."
+   },
+   "passos": [
+    {
+     "pt": "O servidor só conferia se havia alguém logado.",
+     "en": "The server only checked that someone was signed in."
+    },
+    {
+     "pt": "Correção: antes de devolver a ficha 211, conferir se ela pertence a quem pediu.",
+     "en": "Fix: before returning plan 211, check that it belongs to the requester."
+    },
+    {
+     "pt": "Esconder o número do endereço não resolve: ele pode ser adivinhado.",
+     "en": "Hiding the number from the address doesn't fix it: it can be guessed."
+    }
+   ],
+   "conclusao": {
+    "pt": "Autorização se confere no servidor, objeto por objeto, a cada pedido.",
+    "en": "Authorisation is checked on the server, object by object, on every request."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O formulário tem “máximo 5 MB” no navegador. Isso basta?",
+    "en": "The form says “max 5 MB” in the browser. Is that enough?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, o navegador já barra",
+      "en": "Yes, the browser already blocks it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quem quiser burlar manda o pedido direto, sem o formulário.",
+      "en": "Anyone who wants to bypass it sends the request directly, without the form."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não, o servidor também precisa conferir",
+      "en": "No, the server must check too"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a conferência do navegador ajuda a pessoa; a do servidor protege.",
+      "en": "Right: the browser check helps the person; the server check protects."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Três problemas, três controles no orçamento. E o portal não pode parar.",
+     "en": "Three problems, three controls in the budget. And the portal can't stop."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "“Esconder o link para boletins de outros alunos” resolve o problema do número trocado no endereço?",
+     "en": "Does “hide the link to other students' report cards” fix the changed-number-in-the-address problem?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, ninguém acha o link",
+      "en": "Yes, nobody finds the link"
+     },
+     {
+      "pt": "Não, o pedido ainda pode ser feito à mão",
+      "en": "No, the request can still be made by hand"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O servidor continua respondendo a quem pedir. Esconder é cosmético.",
+     "en": "The server still answers whoever asks. Hiding is cosmetic."
+    }
+   },
+   "bancada": {
+    "tipo": "controles",
+    "titulo": {
+     "pt": "Simulador do portal",
+     "en": "Portal simulator"
+    },
+    "maximo": 3,
+    "ataques": [
+     {
+      "id": "biblioteca",
+      "texto": {
+       "pt": "Falha conhecida na biblioteca de PDF (versão antiga)",
+       "en": "Known flaw in the PDF library (old version)"
+      }
+     },
+     {
+      "id": "idor",
+      "texto": {
+       "pt": "Aluno troca o número no endereço e vê o boletim de outro",
+       "en": "Student changes the number in the address and sees another's report card"
+      }
+     },
+     {
+      "id": "arquivo",
+      "texto": {
+       "pt": "Envio de arquivo de 2 GB trava o servidor",
+       "en": "Uploading a 2 GB file freezes the server"
+      }
+     }
+    ],
+    "tarefas": [
+     {
+      "id": "boletins",
+      "texto": {
+       "pt": "Alunos baixam o próprio boletim em PDF",
+       "en": "Students download their own report card as PDF"
+      }
+     },
+     {
+      "id": "trabalhos",
+      "texto": {
+       "pt": "Professores recebem trabalhos em PDF",
+       "en": "Teachers receive assignments as PDF"
+      }
+     },
+     {
+      "id": "notas",
+      "texto": {
+       "pt": "Professores lançam notas",
+       "en": "Teachers enter grades"
+      }
+     }
+    ],
+    "controles": [
+     {
+      "id": "atualizar",
+      "texto": {
+       "pt": "Atualizar a biblioteca pela proposta do Dependabot, com os testes verdes",
+       "en": "Update the library via Dependabot's proposal, with green tests"
+      },
+      "bloqueia": [
+       "biblioteca"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "dono",
+      "texto": {
+       "pt": "No servidor, conferir se o boletim pedido é do aluno logado",
+       "en": "On the server, check the requested report card belongs to the signed-in student"
+      },
+      "bloqueia": [
+       "idor"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "limite",
+      "texto": {
+       "pt": "No servidor, aceitar só PDF de até 10 MB",
+       "en": "On the server, accept only PDFs up to 10 MB"
+      },
+      "bloqueia": [
+       "arquivo"
+      ],
+      "quebra": []
+     },
+     {
+      "id": "esconder",
+      "texto": {
+       "pt": "Esconder o link para boletins de outros alunos",
+       "en": "Hide the link to other students' report cards"
+      },
+      "bloqueia": [],
+      "quebra": []
+     },
+     {
+      "id": "sem-envio",
+      "texto": {
+       "pt": "Desligar o envio de arquivos",
+       "en": "Turn off file uploads"
+      },
+      "bloqueia": [
+       "arquivo"
+      ],
+      "quebra": [
+       "trabalhos"
+      ]
+     },
+     {
+      "id": "sem-pdf",
+      "texto": {
+       "pt": "Remover a biblioteca de PDF",
+       "en": "Remove the PDF library"
+      },
+      "bloqueia": [
+       "biblioteca"
+      ],
+      "quebra": [
+       "boletins"
+      ]
+     },
+     {
+      "id": "so-navegador",
+      "texto": {
+       "pt": "Limitar o tamanho só no formulário do navegador",
+       "en": "Limit the size only in the browser form"
+      },
+      "bloqueia": [],
+      "quebra": []
+     }
+    ],
+    "solucao": [
+     "atualizar",
+     "dono",
+     "limite"
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada problema, ache o controle que age **no servidor** ou **na peça** e não desliga nenhuma tarefa.",
+     "en": "For each problem, find the control that acts **on the server** or **on the part** and doesn't switch off any task."
+    },
+    {
+     "pt": "Esconder link e limitar só no navegador não barram nada: o pedido direto passa.",
+     "en": "Hiding a link and limiting only in the browser block nothing: the direct request gets through."
+    },
+    {
+     "pt": "Exemplo resolvido: atualizar com testes (biblioteca), conferir o dono no servidor (número trocado), limite de tipo e tamanho no servidor (arquivo).",
+     "en": "Worked example: update with tests (library), check the owner on the server (changed number), type and size limit on the server (file)."
+    }
+   ],
+   "regra": {
+    "pt": "Atualize dependências com testes, valide no servidor e confira a autorização a cada pedido.",
+    "en": "Update dependencies with tests, validate on the server and check authorisation on every request."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Chega a proposta do Dependabot: “Atualizar biblioteca-pdf de 2.1 para 2.4 (correção de segurança)”. Os testes do portal rodam automaticamente na proposta.",
+     "en": "Dependabot's proposal arrives: “Update pdf-library from 2.1 to 2.4 (security fix)”. The portal's tests run automatically on the proposal."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é o caminho certo?",
+     "en": "What's the right path?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aceitar na hora, sem olhar os testes: é correção de segurança",
+       "en": "Accept it right away, without looking at the tests: it's a security fix"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Atualização também quebra coisas. Os testes existem para isso.",
+       "en": "Updates can break things too. That's what tests are for."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ler o que mudou, conferir os testes verdes e aceitar logo; se algo quebrar, corrigir e aceitar",
+       "en": "Read what changed, check the tests are green and accept soon; if something breaks, fix it and accept"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: rápido, mas com rede de segurança.",
+       "en": "Right: fast, but with a safety net."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fechar a proposta: se está funcionando, não mexe",
+       "en": "Close the proposal: if it works, don't touch it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funcionando e com falha conhecida aberta. A dívida cresce a cada mês.",
+       "en": "Working, with a known flaw open. The debt grows every month."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Ignorar e aceitar às cegas são os dois extremos.",
+     "en": "Ignoring and accepting blindly are the two extremes."
+    },
+    {
+     "pt": "O que os testes dizem sobre a versão nova?",
+     "en": "What do the tests say about the new version?"
+    },
+    {
+     "pt": "Exemplo resolvido: notas da versão → testes verdes → aceitar. Teste vermelho → ajustar o código → aceitar.",
+     "en": "Worked example: release notes → green tests → accept. Red test → adjust the code → accept."
+    }
+   ],
+   "regra": {
+    "pt": "Correção de dependência se aceita logo, mas com testes verdes; nunca às cegas, nunca ignorada.",
+    "en": "A dependency fix gets accepted soon, but with green tests; never blindly, never ignored."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "Seu celular mostra: “Atualização de segurança disponível. 5 minutos para instalar.” Você está no meio do dia.",
+    "en": "Your phone shows: “Security update available. 5 minutes to install.” You're in the middle of the day."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer?",
+    "en": "What do you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Adiar para sempre: o celular está funcionando",
+      "en": "Postpone forever: the phone works"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A falha corrigida fica aberta no seu aparelho.",
+      "en": "The fixed flaw stays open on your device."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Agendar para a noite, com o celular carregando e o backup em dia",
+      "en": "Schedule it for tonight, with the phone charging and the backup up to date"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: atualiza logo, com cuidado.",
+      "en": "Right: update soon, carefully."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Instalar só se aparecer algum problema",
+      "en": "Install only if a problem shows up"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quando o problema aparecer, já foi explorado.",
+      "en": "By the time the problem shows up, it's been exploited."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Atualização de segurança fecha uma falha conhecida.",
+    "en": "A security update closes a known flaw."
+   },
+   {
+    "pt": "Qual opção é rápida e cuidadosa ao mesmo tempo?",
+    "en": "Which option is both quick and careful?"
+   },
+   {
+    "pt": "Exemplo resolvido: instalar hoje à noite, carregando, com backup.",
+    "en": "Worked example: install tonight, charging, with a backup."
+   }
+  ],
+  "regra": {
+   "pt": "Atualização de segurança: logo, com backup; adiar para sempre deixa a porta aberta.",
+   "en": "Security update: soon, with a backup; postponing forever leaves the door open."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "O aluno troca o número no endereço e vê outro boletim. A correção é…",
+    "en": "The student changes the number in the address and sees another report card. The fix is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Conferir no servidor se o boletim é do aluno logado",
+       "en": "Check on the server that the report card belongs to the signed-in student"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: autorização por objeto, a cada pedido.",
+       "en": "Right: object-level authorisation, on every request."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esconder o número do endereço",
+       "en": "Hide the number from the address"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Números podem ser adivinhados.",
+       "en": "Numbers can be guessed."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Dependências: aceitar correções logo, com testes verdes. Entrada: validar tipo, tamanho e formato no servidor. Autorização: a cada pedido, conferir se este usuário pode ver este registro. Esconder botão não protege.",
+  "en": "Dependencies: accept fixes soon, with green tests. Input: validate type, size and format on the server. Authorisation: on every request, check this user may see this record. Hiding a button doesn't protect."
+ }
+}

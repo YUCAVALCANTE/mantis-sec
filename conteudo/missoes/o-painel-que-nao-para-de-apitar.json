@@ -1,0 +1,529 @@
+{
+ "id": "o-painel-que-nao-para-de-apitar",
+ "mundo": "05",
+ "quem": "volt",
+ "titulo": {
+  "pt": "O painel que não para de apitar",
+  "en": "The dashboard that won't stop beeping"
+ },
+ "seo": {
+  "slug": "triagem-de-alertas-de-seguranca",
+  "titulo": {
+   "pt": "Triagem de alertas de segurança e fadiga de alertas (aula grátis)",
+   "en": "Security alert triage and alert fatigue (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a separar alerta urgente, alerta para investigar e ruído, e a ajustar checagens automáticas para que o alarme importante não se perca.",
+   "en": "Learn to separate urgent alerts, alerts to investigate and noise, and to tune automatic checks so the important alarm doesn't get lost."
+  }
+ },
+ "abertura": {
+  "pt": "O painel da Trilha Lúmen apita quarenta vezes por dia. A equipe parou de olhar. Ontem, no meio do barulho, veio um alerta de verdade: uma chave secreta apareceu no repositório do site. O Volt quer arrumar o painel antes que isso aconteça de novo.",
+  "en": "The Trilha Lúmen dashboard beeps forty times a day. The team stopped looking. Yesterday, amid the noise, a real alert came in: a secret key showed up in the site's repository. Volt wants to fix the dashboard before it happens again."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Alerta demais vira alerta nenhum: é a **fadiga de alertas**. Quando tudo apita, as pessoas param de olhar, e o alarme importante passa despercebido.",
+    "en": "Too many alerts become no alerts: that's **alert fatigue**. When everything beeps, people stop looking, and the important alarm slips by."
+   },
+   {
+    "pt": "Por isso cada alerta passa por uma **triagem**: agir agora (dano em curso ou segredo exposto), investigar (estranho, mas sem prova), ou ruído (o alerta está mal ajustado). E o ruído se resolve **ajustando a regra**, por exemplo tentando de novo antes de acusar uma falha passageira.",
+    "en": "That's why each alert goes through **triage**: act now (damage in progress or a secret exposed), investigate (odd, but no proof), or noise (the alert is badly tuned). And noise is fixed by **tuning the rule**, for example retrying before reporting a passing failure."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Triagem",
+     "en": "Triage"
+    },
+    "def": {
+     "pt": "Decidir rápido a urgência de cada alerta, como num pronto-socorro.",
+     "en": "Quickly deciding how urgent each alert is, like in an emergency room."
+    },
+    "dia": {
+     "pt": "No pronto-socorro, corte fundo passa na frente de resfriado.",
+     "en": "In the ER, a deep cut goes ahead of a cold."
+    },
+    "cidade": {
+     "pt": "Chave secreta no repositório passa na frente de “site lento por 1 minuto”.",
+     "en": "A secret key in the repository goes ahead of “site slow for 1 minute”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Falso positivo",
+     "en": "False positive"
+    },
+    "def": {
+     "pt": "Alerta que dispara sem problema real. Alguns são inevitáveis; muitos são sinal de regra mal ajustada.",
+     "en": "An alert that fires with no real problem. Some are unavoidable; many are a sign of a badly tuned rule."
+    },
+    "dia": {
+     "pt": "O alarme de fumaça que toca toda vez que você faz torrada.",
+     "en": "The smoke alarm that goes off every time you make toast."
+    },
+    "cidade": {
+     "pt": "A checagem diária acusa “site fora do ar” porque uma única tentativa demorou.",
+     "en": "The daily check reports “site down” because a single attempt was slow."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Varredura de segredos",
+     "en": "Secret scanning"
+    },
+    "def": {
+     "pt": "Ferramenta do repositório que procura chaves e tokens no código e avisa (ou bloqueia o envio) quando acha um.",
+     "en": "A repository tool that looks for keys and tokens in the code and warns (or blocks the push) when it finds one."
+    },
+    "dia": {
+     "pt": "Um corretor que avisa antes de você mandar uma foto do seu cartão.",
+     "en": "A checker that warns you before you send a photo of your card."
+    },
+    "cidade": {
+     "pt": "“Possível chave secreta encontrada no arquivo config.js”.",
+     "en": "“Possible secret key found in config.js”."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A checagem diária da biblioteca testa o site uma vez e acusa falha 3 vezes por semana. Em todas, o site estava no ar um minuto depois.",
+    "en": "The library's daily check tests the site once and reports failure 3 times a week. Each time, the site was up a minute later."
+   },
+   "passos": [
+    {
+     "pt": "É ruído: falha passageira de rede, não site fora do ar.",
+     "en": "It's noise: a passing network blip, not the site being down."
+    },
+    {
+     "pt": "Ajuste: tentar **3 vezes**, com uma pausa, antes de acusar.",
+     "en": "Tune it: try **3 times**, with a pause, before reporting."
+    },
+    {
+     "pt": "Resultado: o alerta só toca quando o site fica fora de verdade.",
+     "en": "Result: the alert only fires when the site is really down."
+    }
+   ],
+   "conclusao": {
+    "pt": "Ajustar o alerta não é ignorar o problema: é proteger a atenção para quando ele for real.",
+    "en": "Tuning the alert isn't ignoring the problem: it's saving attention for when it's real."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O alarme de fumaça toca sempre que alguém faz torrada. O melhor é…",
+    "en": "The smoke alarm goes off whenever someone makes toast. The best move is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Tirar a bateria",
+      "en": "Remove the battery"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí ele não toca nem no incêndio. Isso é desligar a defesa.",
+      "en": "Then it won't go off in a fire either. That's switching the defence off."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mudar o alarme de lugar ou trocar por um modelo menos sensível a vapor",
+      "en": "Move the alarm or swap it for a model less sensitive to steam"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ajusta o alerta sem perder a proteção.",
+      "en": "Right: it tunes the alert without losing protection."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Acostumar-se com o barulho",
+      "en": "Get used to the noise"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o caminho da fadiga: um dia ninguém levanta para ver.",
+      "en": "That's the road to fatigue: one day nobody gets up to check."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "volt",
+   "pergunta": [
+    {
+     "pt": "Estes são os alertas de ontem. Faça a triagem de cada um.",
+     "en": "These are yesterday's alerts. Triage each one."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Dos 7 alertas, quantos você acha que pedem ação **imediata**?",
+     "en": "Of the 7 alerts, how many do you think need **immediate** action?"
+    },
+    "opcoes": [
+     {
+      "pt": "Quase todos",
+      "en": "Almost all"
+     },
+     {
+      "pt": "Uns dois",
+      "en": "About two"
+     },
+     {
+      "pt": "Nenhum",
+      "en": "None"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "São 2: o segredo exposto e a conta entrando depois de várias falhas. O resto é investigar ou ajustar.",
+     "en": "It's 2: the exposed secret and the account signing in after many failures. The rest is investigate or tune."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Triagem do painel",
+     "en": "Dashboard triage"
+    },
+    "instrucao": {
+     "pt": "Escolha a categoria de cada alerta e confira.",
+     "en": "Pick a category for each alert and check."
+    },
+    "categorias": [
+     {
+      "id": "agir",
+      "texto": {
+       "pt": "Agir agora",
+       "en": "Act now"
+      }
+     },
+     {
+      "id": "investigar",
+      "texto": {
+       "pt": "Investigar",
+       "en": "Investigate"
+      }
+     },
+     {
+      "id": "ruido",
+      "texto": {
+       "pt": "Ruído: ajustar o alerta",
+       "en": "Noise: tune the alert"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Varredura de segredos: chave **sec_demo_••••** encontrada no último envio ao repositório público",
+       "en": "Secret scanning: key **sec_demo_••••** found in the latest push to the public repository"
+      },
+      "certa": "agir",
+      "fb": {
+       "pt": "Segredo exposto em repositório público: girar a chave já.",
+       "en": "A secret exposed in a public repository: rotate the key now."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Conta coord.lia entrou depois de 40 senhas erradas seguidas",
+       "en": "Account coord.lia signed in after 40 wrong passwords in a row"
+      },
+      "certa": "agir",
+      "fb": {
+       "pt": "Padrão de adivinhação que deu certo: conter a conta.",
+       "en": "A guessing pattern that worked: contain the account."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Checagem diária: site não respondeu 1 vez; respondeu na tentativa seguinte",
+       "en": "Daily check: site didn't respond once; it did on the next attempt"
+      },
+      "certa": "ruido",
+      "fb": {
+       "pt": "Falha passageira: ajuste a regra para tentar de novo antes de acusar.",
+       "en": "A passing blip: tune the rule to retry before reporting."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Professor baixou 300 arquivos da wiki em 10 minutos, numa sexta à noite",
+       "en": "A teacher downloaded 300 wiki files in 10 minutes, on a Friday night"
+      },
+      "certa": "investigar",
+      "fb": {
+       "pt": "Estranho, mas pode ser preparo de aula: pergunte antes.",
+       "en": "Odd, but it could be lesson prep: ask first."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aviso de atualização de segurança para uma biblioteca do site (Dependabot)",
+       "en": "Security update notice for a site library (Dependabot)"
+      },
+      "certa": "investigar",
+      "fb": {
+       "pt": "Leia o aviso e planeje a atualização com testes: não é pânico, nem é para ignorar.",
+       "en": "Read the notice and plan the update with tests: not panic, and not to be ignored."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“CPU acima de 50%” às 10h, horário de aula",
+       "en": "“CPU above 50%” at 10 a.m., during classes"
+      },
+      "certa": "ruido",
+      "fb": {
+       "pt": "Uso normal em horário de pico: o limite está baixo demais.",
+       "en": "Normal use at peak time: the threshold is too low."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Login do aluno.teo vindo de dois países diferentes em 5 minutos",
+       "en": "Sign-in from aluno.teo in two different countries within 5 minutes"
+      },
+      "certa": "investigar",
+      "fb": {
+       "pt": "Viagem impossível pede investigação (pode ser VPN).",
+       "en": "Impossible travel calls for investigation (it could be a VPN)."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "“Agir agora” é quando há dano em curso ou um segredo exposto.",
+     "en": "“Act now” is for damage in progress or an exposed secret."
+    },
+    {
+     "pt": "“Ruído” é quando o alerta dispara em situação normal: o problema está na regra.",
+     "en": "“Noise” is when the alert fires in a normal situation: the problem is the rule."
+    },
+    {
+     "pt": "Exemplo resolvido: agir = segredo exposto e conta após 40 falhas; investigar = 300 arquivos, aviso de atualização, dois países; ruído = falha única e CPU em horário de pico.",
+     "en": "Worked example: act = exposed secret and account after 40 failures; investigate = 300 files, update notice, two countries; noise = single failure and CPU at peak time."
+    }
+   ],
+   "regra": {
+    "pt": "Triagem: agir no dano em curso, investigar o estranho, ajustar o que é ruído.",
+    "en": "Triage: act on damage in progress, investigate the odd, tune what's noise."
+   }
+  },
+  {
+   "quem": "mantis",
+   "pergunta": [
+    {
+     "pt": "Agora o segredo exposto. A chave **sec_demo_••••** está num envio ao repositório público. Ordene a resposta.",
+     "en": "Now the exposed secret. Key **sec_demo_••••** is in a push to the public repository. Put the response in order."
+    }
+   ],
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Resposta ao alerta de segredo",
+     "en": "Secret alert response"
+    },
+    "instrucao": {
+     "pt": "Use as setas: o primeiro passo no topo.",
+     "en": "Use the arrows: first step on top."
+    },
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "fim": {
+     "pt": "Por último",
+     "en": "Last"
+    },
+    "itens": [
+     {
+      "id": "bloqueio",
+      "texto": {
+       "pt": "Ligar a proteção que barra segredos antes do envio",
+       "en": "Turn on protection that blocks secrets before the push"
+      }
+     },
+     {
+      "id": "girar",
+      "texto": {
+       "pt": "Girar a chave: gerar uma nova e desativar a exposta",
+       "en": "Rotate the key: create a new one and disable the exposed one"
+      }
+     },
+     {
+      "id": "trocar",
+      "texto": {
+       "pt": "Pôr a chave nova só no servidor (variável secreta)",
+       "en": "Put the new key only on the server (secret variable)"
+      }
+     },
+     {
+      "id": "logs",
+      "texto": {
+       "pt": "Olhar os registros: a chave exposta foi usada?",
+       "en": "Check the logs: was the exposed key used?"
+      }
+     }
+    ],
+    "ordem": [
+     "girar",
+     "trocar",
+     "logs",
+     "bloqueio"
+    ],
+    "dica": {
+     "pt": "Enquanto a chave antiga funciona, qualquer um pode usá-la. O que vem primeiro?",
+     "en": "While the old key works, anyone can use it. What comes first?"
+    },
+    "fbOk": {
+     "pt": "Girar, trocar, investigar, prevenir.",
+     "en": "Rotate, replace, investigate, prevent."
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Apagar o arquivo não basta: o histórico e as cópias continuam com a chave.",
+     "en": "Deleting the file isn't enough: history and copies still hold the key."
+    },
+    {
+     "pt": "Primeiro tire o valor da chave exposta; depois veja se ela foi usada; por fim, evite a próxima.",
+     "en": "First make the exposed key worthless; then see if it was used; finally, prevent the next one."
+    },
+    {
+     "pt": "Exemplo resolvido: girar → chave nova no servidor → registros → proteção antes do envio.",
+     "en": "Worked example: rotate → new key on the server → logs → protection before the push."
+    }
+   ],
+   "regra": {
+    "pt": "Segredo exposto: girar primeiro (a chave vazada perde o valor), depois investigar e prevenir.",
+    "en": "Exposed secret: rotate first (the leaked key loses its value), then investigate and prevent."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "volt",
+  "pergunta": [
+   {
+    "pt": "O grupo da família recebe 30 avisos por dia do app da câmera da garagem: “movimento detectado”. Quase sempre é o gato.",
+    "en": "The family group gets 30 notices a day from the garage camera app: “motion detected”. It's almost always the cat."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual ajuste protege sem cansar todo mundo?",
+    "en": "Which tweak protects without wearing everyone out?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Silenciar o app de vez",
+      "en": "Mute the app for good"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí o aviso da invasão também some.",
+      "en": "Then the break-in notice disappears too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Avisar só quando detectar pessoa, ou só fora do horário em que a família está em casa",
+      "en": "Only notify when it detects a person, or only outside the hours the family is home"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a regra fica mais precisa e o aviso volta a significar algo.",
+      "en": "Right: the rule gets sharper and the notice means something again."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mandar os avisos para mais pessoas",
+      "en": "Send the notices to more people"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais gente cansada não resolve o ruído.",
+      "en": "More tired people doesn't fix the noise."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O problema é o aviso ou a câmera?",
+    "en": "Is the problem the notice or the camera?"
+   },
+   {
+    "pt": "Ruído se resolve deixando a regra mais precisa, não desligando.",
+    "en": "Noise is fixed by sharpening the rule, not switching off."
+   },
+   {
+    "pt": "Exemplo resolvido: filtrar por pessoa e por horário mantém o alarme útil.",
+    "en": "Worked example: filtering by person and by time keeps the alarm useful."
+   }
+  ],
+  "regra": {
+   "pt": "Alerta barulhento se ajusta (mais preciso), não se desliga.",
+   "en": "A noisy alert gets tuned (sharper), not switched off."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "volt",
+   "pergunta": {
+    "pt": "Uma chave secreta apareceu num repositório público. O primeiro passo é…",
+    "en": "A secret key appeared in a public repository. The first step is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Girar a chave",
+       "en": "Rotate the key"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a chave exposta precisa deixar de funcionar.",
+       "en": "Right: the exposed key must stop working."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar o arquivo e seguir",
+       "en": "Delete the file and move on"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O histórico e as cópias continuam com ela.",
+       "en": "History and copies still hold it."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Alerta demais vira alerta nenhum. Triagem: agir no dano em curso (segredo exposto, conta tomada), investigar o estranho, ajustar o ruído (tentar de novo antes de acusar). Segredo exposto: girar, trocar, investigar, prevenir.",
+  "en": "Too many alerts become no alerts. Triage: act on damage in progress (exposed secret, taken account), investigate the odd, tune the noise (retry before reporting). Exposed secret: rotate, replace, investigate, prevent."
+ }
+}
