@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Vira zero",
-      "en": "Becomes zero"
+      "pt": "Vira zero, desde que cada controle seja testado todo mês",
+      "en": "Becomes zero, as long as every single control is tested each month"
      },
      "ok": false,
      "fb": {
@@ -159,8 +159,8 @@
     },
     "opcoes": [
      {
-      "pt": "Não, o Volt é de confiança",
-      "en": "No, Volt is trustworthy"
+      "pt": "Não: o Volt é de confiança e nunca sairia da escola",
+      "en": "No: Volt is trustworthy and would never leave us"
      },
      {
       "pt": "Sim, ele pode não estar disponível",
@@ -411,8 +411,8 @@
     },
     {
      "texto": {
-      "pt": "Lacuna: o tema do trabalho",
-      "en": "Gap: the project's topic"
+      "pt": "Lacuna: o tema do trabalho é difícil demais para um grupo só. Correção: trocar o tema e avisar a professora antes do prazo final",
+      "en": "Gap: the project's topic is too hard for a single group. Fix: change the topic and tell the teacher before the final deadline"
      },
      "ok": false,
      "fb": {
@@ -464,8 +464,8 @@
      },
      {
       "texto": {
-       "pt": "Desligar os servidores para ver o que acontece",
-       "en": "Switching off the servers to see what happens"
+       "pt": "Desligar os servidores para ver o que acontece com a escola",
+       "en": "Switching off the servers to see what happens to the whole school"
       },
       "ok": false,
       "fb": {

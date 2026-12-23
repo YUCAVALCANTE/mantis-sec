@@ -124,8 +124,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, o sistema diz que o backup terminou",
-      "en": "Yes, the system says the backup finished"
+      "pt": "Sim: o sistema avisa toda noite que o backup terminou bem",
+      "en": "Yes: every night the system says the backup finished well"
      },
      "ok": false,
      "fb": {
@@ -399,8 +399,8 @@
      },
      {
       "texto": {
-       "pt": "Passou uma semana sem ninguém reclamar",
-       "en": "A week went by without complaints"
+       "pt": "Passou uma semana sem ninguém reclamar, a página abre rápido em todos os computadores e o aviso de erro sumiu da tela de entrada",
+       "en": "A week went by without complaints, the page loads fast on every computer and the error notice is gone from the home screen"
       },
       "ok": false,
       "fb": {

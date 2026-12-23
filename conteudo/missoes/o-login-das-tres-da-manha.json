@@ -116,8 +116,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Um robô roubou a senha do professor",
-      "en": "A bot stole the teacher's password"
+      "pt": "Um robô roubou a senha do professor durante a madrugada",
+      "en": "A bot stole the teacher's password in the middle of the night"
      },
      "ok": false,
      "fb": {
@@ -166,8 +166,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, toda senha errada é suspeita",
-      "en": "Yes, every wrong password is suspicious"
+      "pt": "Sim: toda senha errada é suspeita e entra na lista",
+      "en": "Yes: every wrong password is suspicious and goes in"
      },
      {
       "pt": "Não, é um erro isolado e com contexto normal",
@@ -641,8 +641,8 @@
     },
     {
      "texto": {
-      "pt": "Responder ao e-mail do aviso perguntando se foi invasão",
-      "en": "Reply to the notice email asking if it was a break-in"
+      "pt": "Responder ao e-mail do aviso perguntando se foi invasão, e esperar a resposta antes de mexer em qualquer coisa na conta",
+      "en": "Reply to the notice email asking if it was a break-in, and wait for the answer before touching anything in the account"
      },
      "ok": false,
      "fb": {
@@ -694,8 +694,8 @@
      },
      {
       "texto": {
-       "pt": "Sim: origem nova é sempre ataque",
-       "en": "Yes: a new origin is always an attack"
+       "pt": "Sim: origem nova é sempre ataque, então dá para concluir",
+       "en": "Yes: a new origin is always an attack, so that settles it"
       },
       "ok": false,
       "fb": {

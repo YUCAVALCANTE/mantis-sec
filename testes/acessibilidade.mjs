@@ -116,8 +116,8 @@ for (const [modo, opts] of MODOS.filter(m => !process.env.MODO || m[0] === proce
   await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
   await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-confira');
   const certa = L0.confira.opcoes.findIndex(o => o.ok);
-  await p.locator('.licao-confira .opcao').nth(certa === 0 ? 1 : 0).click(); await auditar(p, 'lição: conferência com erro');
-  await p.locator('.licao-confira .opcao').nth(certa).click(); await auditar(p, 'lição: conferência certa');
+  await p.locator(`.licao-confira .opcao[data-op="${certa === 0 ? 1 : 0}"]`).click(); await auditar(p, 'lição: conferência com erro');
+  await p.locator(`.licao-confira .opcao[data-op="${certa}"]`).click(); await auditar(p, 'lição: conferência certa');
 
   // missões: a primeira com a previsão aberta, depois cada bancada já liberada
   const s0 = naMissao(IDS[0]); s0.missoes[IDS[0]].previsoes = {};

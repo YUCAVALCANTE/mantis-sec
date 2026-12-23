@@ -142,8 +142,8 @@
     },
     {
      "texto": {
-      "pt": "O número de telefone que vem na mensagem",
-      "en": "The phone number in the message"
+      "pt": "O número de telefone que vem na mensagem, se alguém atender",
+      "en": "The phone number in the message, as long as somebody answers"
      },
      "ok": false,
      "fb": {
@@ -170,8 +170,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, golpista não saberia o nome",
-      "en": "Yes, a scammer wouldn't know the name"
+      "pt": "Sim, um golpista de fora não saberia o nome",
+      "en": "Yes, a scammer from outside wouldn't know the name"
      },
      {
       "pt": "Não, nome e logo são fáceis de copiar",
@@ -342,8 +342,8 @@
      },
      {
       "texto": {
-       "pt": "Comprar só metade dos cartões, por garantia",
-       "en": "Buy only half the cards, just in case"
+       "pt": "Comprar só metade dos cartões, por garantia, e deixar a outra metade para quando ele aparecer na escola",
+       "en": "Buy only half the cards, just in case, and leave the other half for when he shows up at school"
       },
       "ok": false,
       "fb": {
@@ -412,8 +412,8 @@
     },
     {
      "texto": {
-      "pt": "Pedir uma foto dela pelo número novo",
-      "en": "Ask the new number for a photo of her"
+      "pt": "Pedir uma foto dela pelo número novo e só fazer o Pix se a foto parecer recente",
+      "en": "Ask the new number for a photo of her and only send it if the photo looks recent"
      },
      "ok": false,
      "fb": {
@@ -465,8 +465,8 @@
      },
      {
       "texto": {
-       "pt": "Sim: golpista não teria essas informações",
-       "en": "Yes: a scammer wouldn't have that information"
+       "pt": "Sim: golpista não teria essas informações da escola",
+       "en": "Yes: a scammer wouldn't have that information on us"
       },
       "ok": false,
       "fb": {

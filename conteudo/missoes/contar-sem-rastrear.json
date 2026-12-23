@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, para contar certo",
-      "en": "Yes, to count correctly"
+      "pt": "Sim, para não contar o mesmo aluno duas vezes",
+      "en": "Yes, so the same student isn't counted twice over"
      },
      "ok": false,
      "fb": {
@@ -478,8 +478,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Ótimo, quanto mais informação, mais segurança",
-      "en": "Great, more information, more safety"
+      "pt": "Ótimo, quanto mais informação, mais segurança: vale até pedir foto do documento e guardar tudo por alguns anos, para o caso de precisar",
+      "en": "Great, more information means more safety: they could even ask for a photo of the ID and keep it all for some years, in case it's needed"
      },
      "ok": false,
      "fb": {
@@ -553,8 +553,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, se o aluno estiver logado",
-       "en": "Yes, if the student is signed in"
+       "pt": "Sim, se o aluno estiver logado: aí o texto já é da escola",
+       "en": "Yes, if the student is signed in: the text then belongs to the school"
       },
       "ok": false,
       "fb": {

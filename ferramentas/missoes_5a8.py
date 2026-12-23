@@ -58,7 +58,7 @@ madrugada = {
             "conclusao": P("Uma anomalia pede pergunta, não conclusão. A incerteza fica escrita até ser resolvida.", "An anomaly calls for a question, not a conclusion. The uncertainty stays written down until it's resolved."),
         },
         "confira": {"pergunta": P("Qual destas frases é **evidência**, e não hipótese?", "Which of these sentences is **evidence**, not hypothesis?"),
-                    "opcoes": [op("Um robô roubou a senha do professor", "A bot stole the teacher's password", False, "Pode ser, mas é uma explicação: o log não mostra “robô” nem “roubo”.", "Maybe, but it's an explanation: the log doesn't show “bot” or “theft”."),
+                    "opcoes": [op("Um robô roubou a senha do professor durante a madrugada", "A bot stole the teacher's password in the middle of the night", False, "Pode ser, mas é uma explicação: o log não mostra “robô” nem “roubo”.", "Maybe, but it's an explanation: the log doesn't show “bot” or “theft”."),
                                op("A conta do professor entrou às 03:12 de uma origem nova", "The teacher's account signed in at 03:12 from a new origin", True, "Isso: é exatamente o que está registrado.", "Right: it's exactly what's recorded."),
                                op("O professor está viajando", "The teacher is travelling", False, "Outra hipótese possível. Precisa ser confirmada com ele.", "Another possible hypothesis. It needs confirming with him.")]},
     },
@@ -67,7 +67,7 @@ madrugada = {
             "quem": "mantis",
             "pergunta": [P("Aqui estão as oito linhas daquela noite. Marque só as que fazem parte do mesmo **padrão suspeito**.", "Here are the eight lines from that night. Flag only the ones that belong to the same **suspicious pattern**.")],
             "previsao": {"pergunta": P("O aluno Téo errou a senha às 08:15. Essa linha entra no padrão suspeito?", "Student Téo got his password wrong at 08:15. Does that line belong to the suspicious pattern?"),
-                         "opcoes": [P("Sim, toda senha errada é suspeita", "Yes, every wrong password is suspicious"), P("Não, é um erro isolado e com contexto normal", "No, it's an isolated error in a normal context")], "certa": 1,
+                         "opcoes": [P("Sim: toda senha errada é suspeita e entra na lista", "Yes: every wrong password is suspicious and goes in"), P("Não, é um erro isolado e com contexto normal", "No, it's an isolated error in a normal context")], "certa": 1,
                          "explica": P("Um erro só, da casa de sempre, seguido de acerto: rotina. O padrão é outro.", "A single error, from the usual home, followed by success: routine. The pattern is something else.")},
             "bancada": {"tipo": "marcar", "estilo": "logs", "titulo": P("Registro de acessos da noite", "Night access log"),
                         "instrucao": P("Marque as linhas do padrão suspeito e confira.", "Flag the lines of the suspicious pattern and check."),
@@ -114,7 +114,7 @@ madrugada = {
         "resposta": {"tipo": "escolha", "pergunta": P("O que fazer primeiro?", "What do you do first?"), "opcoes": [
             op("Ignorar: deve ser erro do sistema", "Ignore it: probably a system glitch", False, "Pode até ser, mas o custo de errar é alto. Confira antes de descartar.", "It might be, but being wrong is costly. Check before dismissing."),
             op("Abrir o app oficial (não o link do aviso), ver os acessos recentes, encerrar as sessões estranhas e trocar a senha", "Open the official app (not the notice's link), check recent sign-ins, end the odd sessions and change the password", True, "Isso: confirma pela via oficial, contém e reforça.", "Right: confirm through the official route, contain and strengthen."),
-            op("Responder ao e-mail do aviso perguntando se foi invasão", "Reply to the notice email asking if it was a break-in", False, "Avisos assim são imitados por golpistas. Use o app ou o site digitado por você.", "Notices like this are imitated by scammers. Use the app or a site you type yourself.")]},
+            op("Responder ao e-mail do aviso perguntando se foi invasão, e esperar a resposta antes de mexer em qualquer coisa na conta", "Reply to the notice email asking if it was a break-in, and wait for the answer before touching anything in the account", False, "Avisos assim são imitados por golpistas. Use o app ou o site digitado por você.", "Notices like this are imitated by scammers. Use the app or a site you type yourself.")]},
         "pistas": [P("Evidência: um acesso às 04:20 que você não fez.", "Evidence: a 04:20 sign-in you didn't make."),
                    P("Confirme pelo caminho oficial, não pelo link do próprio aviso.", "Confirm through the official route, not the notice's own link."),
                    P("Exemplo resolvido: app oficial → atividade recente → sair de todas as sessões → senha nova e segundo fator.", "Worked example: official app → recent activity → sign out of all sessions → new password and second factor.")],
@@ -123,7 +123,7 @@ madrugada = {
     "revisao": [{"quem": "mantis", "pergunta": P("“A conta entrou de uma origem nova.” Isso, sozinho, prova invasão?", "“The account signed in from a new origin.” Does that alone prove a break-in?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Não: é uma anomalia que pede confirmação", "No: it's an anomaly that calls for confirmation", True, "Isso: pode ser viagem, celular novo ou invasão. Pergunte e investigue.", "Right: it could be travel, a new phone or a break-in. Ask and investigate."),
-                     op("Sim: origem nova é sempre ataque", "Yes: a new origin is always an attack", False, "Pessoas viajam e trocam de aparelho. Anomalia não é prova.", "People travel and change devices. An anomaly isn't proof.")]}}],
+                     op("Sim: origem nova é sempre ataque, então dá para concluir", "Yes: a new origin is always an attack, so that settles it", False, "Pessoas viajam e trocam de aparelho. Anomalia não é prova.", "People travel and change devices. An anomaly isn't proof.")]}}],
     "diario": P("Log registra quando, quem, de onde e o resultado. Uma linha é anomalia; o padrão (mesma origem, várias contas, minutos colados) é o sinal. No relatório, evidência, hipótese e incerteza ficam separadas.",
                 "A log records when, who, from where and the result. One line is an anomaly; the pattern (same origin, several accounts, minutes apart) is the signal. In the report, evidence, hypothesis and uncertainty stay separate."),
 }
@@ -171,7 +171,7 @@ alertas = {
         "confira": {"pergunta": P("O alarme de fumaça toca sempre que alguém faz torrada. O melhor é…", "The smoke alarm goes off whenever someone makes toast. The best move is…"),
                     "opcoes": [op("Tirar a bateria", "Remove the battery", False, "Aí ele não toca nem no incêndio. Isso é desligar a defesa.", "Then it won't go off in a fire either. That's switching the defence off."),
                                op("Mudar o alarme de lugar ou trocar por um modelo menos sensível a vapor", "Move the alarm or swap it for a model less sensitive to steam", True, "Isso: ajusta o alerta sem perder a proteção.", "Right: it tunes the alert without losing protection."),
-                               op("Acostumar-se com o barulho", "Get used to the noise", False, "Esse é o caminho da fadiga: um dia ninguém levanta para ver.", "That's the road to fatigue: one day nobody gets up to check.")]},
+                               op("Acostumar-se com o barulho e só levantar se ele tocar por muito tempo", "Get used to the noise and only get up if it goes on for a very long time", False, "Esse é o caminho da fadiga: um dia ninguém levanta para ver.", "That's the road to fatigue: one day nobody gets up to check.")]},
     },
     "etapas": [
         {
@@ -224,7 +224,7 @@ alertas = {
         "resposta": {"tipo": "escolha", "pergunta": P("Qual ajuste protege sem cansar todo mundo?", "Which tweak protects without wearing everyone out?"), "opcoes": [
             op("Silenciar o app de vez", "Mute the app for good", False, "Aí o aviso da invasão também some.", "Then the break-in notice disappears too."),
             op("Avisar só quando detectar pessoa, ou só fora do horário em que a família está em casa", "Only notify when it detects a person, or only outside the hours the family is home", True, "Isso: a regra fica mais precisa e o aviso volta a significar algo.", "Right: the rule gets sharper and the notice means something again."),
-            op("Mandar os avisos para mais pessoas", "Send the notices to more people", False, "Mais gente cansada não resolve o ruído.", "More tired people doesn't fix the noise.")]},
+            op("Mandar os avisos para mais pessoas da família, para que pelo menos uma delas sempre olhe", "Send the notices to more people in the family, so that at least one of them always has a look", False, "Mais gente cansada não resolve o ruído.", "More tired people doesn't fix the noise.")]},
         "pistas": [P("O problema é o aviso ou a câmera?", "Is the problem the notice or the camera?"),
                    P("Ruído se resolve deixando a regra mais precisa, não desligando.", "Noise is fixed by sharpening the rule, not switching off."),
                    P("Exemplo resolvido: filtrar por pessoa e por horário mantém o alarme útil.", "Worked example: filtering by person and by time keeps the alarm useful.")],
@@ -278,14 +278,14 @@ diretor = {
         "confira": {"pergunta": P("Uma mensagem pede sua senha “para manutenção”. Qual o melhor canal para confirmar?", "A message asks for your password “for maintenance”. What's the best channel to confirm?"),
                     "opcoes": [op("Responder à própria mensagem", "Reply to the message itself", False, "Se for golpe, quem responde é o golpista.", "If it's a scam, the scammer is the one who replies."),
                                op("O telefone do suporte que já está na intranet ou no crachá", "The support number already on the intranet or your badge", True, "Isso: um canal que você conhecia antes da mensagem.", "Right: a channel you knew before the message."),
-                               op("O número de telefone que vem na mensagem", "The phone number in the message", False, "Esse número também pode ser do golpista.", "That number may belong to the scammer too.")]},
+                               op("O número de telefone que vem na mensagem, se alguém atender", "The phone number in the message, as long as somebody answers", False, "Esse número também pode ser do golpista.", "That number may belong to the scammer too.")]},
     },
     "etapas": [
         {
             "quem": "iris",
             "pergunta": [P("Aqui está a mensagem. Marque **cada trecho** que é sinal de risco. Nem tudo é.", "Here's the message. Flag **each part** that is a risk sign. Not everything is.")],
             "previsao": {"pergunta": P("A mensagem tem o nome certo do diretor e o logo da escola. Isso torna ela mais confiável?", "The message has the principal's real name and the school logo. Does that make it more trustworthy?"),
-                         "opcoes": [P("Sim, golpista não saberia o nome", "Yes, a scammer wouldn't know the name"), P("Não, nome e logo são fáceis de copiar", "No, name and logo are easy to copy")], "certa": 1,
+                         "opcoes": [P("Sim, um golpista de fora não saberia o nome", "Yes, a scammer from outside wouldn't know the name"), P("Não, nome e logo são fáceis de copiar", "No, name and logo are easy to copy")], "certa": 1,
                          "explica": P("O nome está no site da escola e o logo também. Copiar é trivial; não prova nada.", "The name is on the school website and so is the logo. Copying is trivial; it proves nothing.")},
             "bancada": {"tipo": "marcar", "estilo": "mensagem", "titulo": P("Mensagem recebida (simulada)", "Message received (simulated)"),
                         "instrucao": P("Marque os sinais de risco e confira.", "Flag the risk signs and check."),
@@ -313,7 +313,7 @@ diretor = {
             "resposta": {"tipo": "escolha", "pergunta": P("Qual é a forma segura de confirmar?", "What's the safe way to confirm?"), "opcoes": [
                 op("Responder ao e-mail perguntando “é você mesmo?”", "Reply to the email asking “is it really you?”", False, "Quem responde é quem controla aquele endereço: o golpista dirá que sim.", "Whoever controls that address replies: the scammer will say yes."),
                 op("Ligar para o ramal do diretor que está na lista oficial da escola, ou falar com a vice-diretora", "Call the principal's extension from the school's official list, or talk to the vice principal", True, "Isso: canal que a Carla já conhecia, fora da mensagem.", "Right: a channel Carla already knew, outside the message."),
-                op("Comprar só metade dos cartões, por garantia", "Buy only half the cards, just in case", False, "Metade de um golpe ainda é golpe.", "Half a scam is still a scam.")]},
+                op("Comprar só metade dos cartões, por garantia, e deixar a outra metade para quando ele aparecer na escola", "Buy only half the cards, just in case, and leave the other half for when he shows up at school", False, "Metade de um golpe ainda é golpe.", "Half a scam is still a scam.")]},
             "pistas": [P("O canal seguro existia **antes** da mensagem chegar?", "Did the safe channel exist **before** the message arrived?"),
                        P("Endereço, telefone e link da mensagem estão sob controle de quem mandou.", "The message's address, phone and link are controlled by the sender."),
                        P("Exemplo resolvido: ramal da lista oficial ou outra pessoa da diretoria.", "Worked example: the extension from the official list or someone else in leadership.")],
@@ -326,7 +326,7 @@ diretor = {
         "resposta": {"tipo": "escolha", "pergunta": P("O que fazer?", "What do you do?"), "opcoes": [
             op("Fazer o Pix: é a sua mãe", "Send it: it's your mum", False, "Número novo + pressa + dinheiro é o roteiro clássico do golpe.", "New number + haste + money is the classic scam script."),
             op("Ligar para o número antigo da sua mãe (ou alguém próximo) antes de qualquer coisa", "Call your mum's old number (or someone close) before anything else", True, "Isso: confirma pelo canal que você já tinha.", "Right: confirm through the channel you already had."),
-            op("Pedir uma foto dela pelo número novo", "Ask the new number for a photo of her", False, "Fotos são fáceis de achar em redes sociais.", "Photos are easy to find on social media.")]},
+            op("Pedir uma foto dela pelo número novo e só fazer o Pix se a foto parecer recente", "Ask the new number for a photo of her and only send it if the photo looks recent", False, "Fotos são fáceis de achar em redes sociais.", "Photos are easy to find on social media.")]},
         "pistas": [P("Quais sinais aparecem: número novo, pressa, dinheiro?", "Which signs show up: new number, haste, money?"),
                    P("Que canal você já tinha antes dessa mensagem?", "What channel did you already have before this message?"),
                    P("Exemplo resolvido: ligar para o número antigo; se não atender, outro familiar.", "Worked example: call the old number; if no answer, another relative.")],
@@ -335,7 +335,7 @@ diretor = {
     "revisao": [{"quem": "iris", "pergunta": P("O e-mail tem o nome certo do diretor e o logo da escola. Isso prova que é verdadeiro?", "The email has the principal's real name and the school logo. Does that prove it's genuine?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Não: nome e logo são públicos e fáceis de copiar", "No: name and logo are public and easy to copy", True, "Isso: confirme pelo canal conhecido.", "Right: confirm through the known channel."),
-                     op("Sim: golpista não teria essas informações", "Yes: a scammer wouldn't have that information", False, "Estão no site da escola.", "They're on the school website.")]}}],
+                     op("Sim: golpista não teria essas informações da escola", "Yes: a scammer wouldn't have that information on us", False, "Estão no site da escola.", "They're on the school website.")]}}],
     "diario": P("Phishing ataca a pressa e a confiança. Sinais: urgência, segredo, pedido fora do comum, remetente parecido, link para outro lugar e bloqueio da confirmação. Nome e logo não provam nada. Confirme por um canal que você já conhecia.",
                 "Phishing attacks haste and trust. Signs: urgency, secrecy, unusual request, lookalike sender, link elsewhere and blocking confirmation. Name and logo prove nothing. Confirm through a channel you already knew."),
 }
@@ -384,7 +384,7 @@ suporte = {
         "confira": {"pergunta": P("O “suporte” pede o código que acabou de chegar por SMS. Você…", "“Support” asks for the code that just arrived by SMS. You…"),
                     "opcoes": [op("Lê o código, já que é do suporte", "Read the code out, since it's support", False, "Suporte legítimo nunca precisa do seu código: com ele, alguém entra na sua conta.", "Legitimate support never needs your code: with it, someone gets into your account."),
                                op("Não fala o código, desliga e avisa o suporte pelo canal oficial", "Don't say the code, hang up and alert support through the official channel", True, "Isso: código não se compartilha, e o aviso ajuda a proteger os colegas.", "Right: codes aren't shared, and the alert helps protect colleagues."),
-                               op("Fala só metade do código", "Read only half the code", False, "Qualquer pedaço ajuda o golpista. Não fale nada.", "Any piece helps the scammer. Say nothing.")]},
+                               op("Fala só metade do código e espera para ver se a pessoa sabe a outra", "Read only half the code and wait to see whether the person knows the other half", False, "Qualquer pedaço ajuda o golpista. Não fale nada.", "Any piece helps the scammer. Say nothing.")]},
     },
     "etapas": [
         {
@@ -414,7 +414,7 @@ suporte = {
             "quem": "mantis",
             "pergunta": [P("A Nina quase leu o código. Ela está envergonhada e pensa em não contar para ninguém.", "Nina almost read the code. She's embarrassed and is thinking of not telling anyone.")],
             "resposta": {"tipo": "escolha", "pergunta": P("O que é melhor para a clínica?", "What's best for the clinic?"), "opcoes": [
-                op("Ficar quieta: não aconteceu nada", "Stay quiet: nothing happened", False, "O golpista vai ligar para outra pessoa. O aviso protege os colegas.", "The scammer will call someone else. Reporting protects colleagues."),
+                op("Ficar quieta: não aconteceu nada, e contar só faria a equipe perder tempo com um susto", "Stay quiet: nothing happened, and telling people would only waste the team's time over a scare", False, "O golpista vai ligar para outra pessoa. O aviso protege os colegas.", "The scammer will call someone else. Reporting protects colleagues."),
                 op("Avisar a equipe de TI sem medo de bronca; a clínica agradece e alerta os outros", "Tell the IT team without fear of blame; the clinic thanks her and warns the others", True, "Isso: cultura sem culpa faz as pessoas avisarem cedo.", "Right: a blame-free culture makes people report early."),
                 op("Trocar de número de telefone", "Change phone number", False, "Não resolve: o golpe mira a clínica, não o aparelho.", "It doesn't help: the scam targets the clinic, not the phone.")]},
             "pistas": [P("Quem mais pode receber a mesma ligação hoje?", "Who else might get the same call today?"),
@@ -427,7 +427,7 @@ suporte = {
         "quem": "volt",
         "pergunta": [P("Você vende uma bicicleta num site de anúncios. O “comprador” diz: “Já paguei! Para liberar o dinheiro, entre neste link e confirme com o código que vai chegar no seu celular.”", "You're selling a bike on a listings site. The “buyer” says: “I've paid! To release the money, open this link and confirm with the code that will arrive on your phone.”")],
         "resposta": {"tipo": "escolha", "pergunta": P("O que está acontecendo?", "What's going on?"), "opcoes": [
-            op("É o procedimento normal do site", "It's the site's normal procedure", False, "Quem recebe dinheiro não precisa digitar código em link de terceiros.", "Someone receiving money doesn't need to enter a code on a third-party link."),
+            op("É o procedimento normal do site: o código confirma a venda, e o link abre a página onde o dinheiro fica guardado", "It's the site's normal procedure: the code confirms the sale, and the link opens the page where the money is being held", False, "Quem recebe dinheiro não precisa digitar código em link de terceiros.", "Someone receiving money doesn't need to enter a code on a third-party link."),
             op("É golpe: o código é para entrar na sua conta. Confira o pagamento no app do banco e não use o link", "It's a scam: the code is to get into your account. Check the payment in your bank app and don't use the link", True, "Isso: pretexto + link + código = tomada de conta.", "Right: pretext + link + code = account takeover."),
             op("Basta conferir se o link tem cadeado", "Just check the link has a padlock", False, "Cadeado só diz que a conexão é cifrada, não que o site é honesto.", "The padlock only means the connection is encrypted, not that the site is honest.")]},
         "pistas": [P("Para que serve um código de verificação?", "What is a verification code for?"),
@@ -489,14 +489,14 @@ recado = {
         "confira": {"pergunta": P("Qual é a defesa **principal** contra XSS?", "What's the **main** defence against XSS?"),
                     "opcoes": [op("Pedir para os alunos não escreverem etiquetas", "Ask students not to write tags", False, "Não dá para depender da boa vontade de quem digita.", "You can't depend on the goodwill of whoever types."),
                                op("Mostrar o dado de fora como texto (ou escapado)", "Show outside data as text (or escaped)", True, "Isso: o navegador nunca interpreta o recado como código.", "Right: the browser never interprets the message as code."),
-                               op("Esconder o mural de quem não está logado", "Hide the board from people not signed in", False, "Quem está logado também pode escrever um recado malicioso.", "Signed-in people can write a malicious message too.")]},
+                               op("Esconder o mural de quem não está logado no portal", "Hide the board from people who aren't signed in there", False, "Quem está logado também pode escrever um recado malicioso.", "Signed-in people can write a malicious message too.")]},
     },
     "etapas": [
         {
             "quem": "mantis",
             "pergunta": [P("Estas são as linhas do mural que põem o recado na tela. Diga quais são seguras.", "These are the board lines that put the message on screen. Say which are safe.")],
             "previsao": {"pergunta": P("Montar HTML com o recado **escapado** (`esc(recado)`) é seguro?", "Building HTML with the **escaped** message (`esc(message)`) is safe?"),
-                         "opcoes": [P("Sim: os símbolos viram texto antes de entrar", "Yes: the symbols become text before going in"), P("Não: qualquer innerHTML é perigoso", "No: any innerHTML is dangerous")], "certa": 0,
+                         "opcoes": [P("Sim: os símbolos viram texto antes de entrar", "Yes: the symbols become text before going in"), P("Não: qualquer innerHTML é perigoso, até com texto fixo", "No: any innerHTML is dangerous, even with fixed text in it")], "certa": 0,
                          "explica": P("Escapar transforma < e > em texto. O perigo é colar o dado cru.", "Escaping turns < and > into text. The danger is pasting the raw data.")},
             "bancada": {"tipo": "classificar", "titulo": P("Revisão do código do mural", "Board code review"),
                         "instrucao": P("Classifique cada linha e confira. `recado` é o texto digitado pelo aluno.", "Classify each line and check. `message` is the text typed by the student."),
@@ -532,7 +532,7 @@ recado = {
         "quem": "mantis",
         "pergunta": [P("Você mantém um blog com comentários. Uma amiga sugere: “deixa as pessoas usarem negrito e links nos comentários, fica mais bonito”.", "You run a blog with comments. A friend suggests: “let people use bold and links in comments, it looks nicer”.")],
         "resposta": {"tipo": "escolha", "pergunta": P("Qual caminho é seguro?", "Which approach is safe?"), "opcoes": [
-            op("Colar o comentário com innerHTML para o negrito funcionar", "Paste the comment with innerHTML so bold works", False, "Aí qualquer etiqueta funciona, inclusive as perigosas.", "Then any tag works, including dangerous ones."),
+            op("Colar o comentário com innerHTML para o negrito funcionar, e apagar à mão os comentários estranhos assim que alguém avisar", "Paste the comment with innerHTML so bold works, and delete odd comments by hand as soon as somebody reports them to the school", False, "Aí qualquer etiqueta funciona, inclusive as perigosas.", "Then any tag works, including dangerous ones."),
             op("Usar uma formatação simples própria (ex.: **negrito**) convertida por um filtro que só gera as etiquetas permitidas, e manter a CSP", "Use a simple formatting of your own (e.g. **bold**) converted by a filter that only produces allowed tags, and keep the CSP", True, "Isso: lista do que é permitido, o resto vira texto, e a CSP atrás.", "Right: a list of what's allowed, the rest becomes text, and the CSP behind."),
             op("Proibir comentários com o símbolo <", "Ban comments containing the < symbol", False, "Lista do que é proibido sempre deixa algo passar, e atrapalha quem escreve “a < b”.", "A list of what's banned always lets something through, and gets in the way of people writing “a < b”.")]},
         "pistas": [P("É mais seguro listar o que é **permitido** ou o que é **proibido**?", "Is it safer to list what's **allowed** or what's **banned**?"),
@@ -543,7 +543,7 @@ recado = {
     "revisao": [{"quem": "mantis", "pergunta": P("`el.innerHTML = '<li>' + nome + '</li>'`, com `nome` digitado pelo usuário, é…", "`el.innerHTML = '<li>' + name + '</li>'`, with `name` typed by the user, is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Perigoso: o nome entra cru como HTML", "Dangerous: the name goes in raw as HTML", True, "Isso: use textContent ou escape o nome.", "Right: use textContent or escape the name."),
-                     op("Seguro: está dentro de um <li>", "Safe: it's inside an <li>", False, "A etiqueta em volta não neutraliza o que está dentro.", "The surrounding tag doesn't neutralise what's inside.")]}}],
+                     op("Seguro: está dentro de um <li>, que só mostra texto", "Safe: it's inside an <li>, which can only show text", False, "A etiqueta em volta não neutraliza o que está dentro.", "The surrounding tag doesn't neutralise what's inside.")]}}],
     "diario": P("Dado de fora é dado, não código: mostre com textContent ou escapado, nunca cru em innerHTML. A CSP (script-src 'self', sem 'unsafe-inline') é a segunda camada. Para formatação, lista do permitido.",
                 "Outside data is data, not code: show it with textContent or escaped, never raw in innerHTML. The CSP (script-src 'self', no 'unsafe-inline') is the second layer. For formatting, an allow-list."),
 }
@@ -585,7 +585,7 @@ pecas = {
             "conclusao": P("Autorização se confere no servidor, objeto por objeto, a cada pedido.", "Authorisation is checked on the server, object by object, on every request."),
         },
         "confira": {"pergunta": P("O formulário tem “máximo 5 MB” no navegador. Isso basta?", "The form says “max 5 MB” in the browser. Is that enough?"),
-                    "opcoes": [op("Sim, o navegador já barra", "Yes, the browser already blocks it", False, "Quem quiser burlar manda o pedido direto, sem o formulário.", "Anyone who wants to bypass it sends the request directly, without the form."),
+                    "opcoes": [op("Sim, o navegador já barra os arquivos grandes", "Yes, the browser already blocks any large file", False, "Quem quiser burlar manda o pedido direto, sem o formulário.", "Anyone who wants to bypass it sends the request directly, without the form."),
                                op("Não, o servidor também precisa conferir", "No, the server must check too", True, "Isso: a conferência do navegador ajuda a pessoa; a do servidor protege.", "Right: the browser check helps the person; the server check protects.")]},
     },
     "etapas": [
@@ -593,7 +593,7 @@ pecas = {
             "quem": "volt",
             "pergunta": [P("Três problemas, três controles no orçamento. E o portal não pode parar.", "Three problems, three controls in the budget. And the portal can't stop.")],
             "previsao": {"pergunta": P("“Esconder o link para boletins de outros alunos” resolve o problema do número trocado no endereço?", "Does “hide the link to other students' report cards” fix the changed-number-in-the-address problem?"),
-                         "opcoes": [P("Sim, ninguém acha o link", "Yes, nobody finds the link"), P("Não, o pedido ainda pode ser feito à mão", "No, the request can still be made by hand")], "certa": 1,
+                         "opcoes": [P("Sim: sem o link na tela, ninguém chega ao boletim", "Yes: with no link on the screen, nobody gets there"), P("Não, o pedido ainda pode ser feito à mão", "No, the request can still be made by hand")], "certa": 1,
                          "explica": P("O servidor continua respondendo a quem pedir. Esconder é cosmético.", "The server still answers whoever asks. Hiding is cosmetic.")},
             "bancada": {"tipo": "controles", "titulo": P("Simulador do portal", "Portal simulator"), "maximo": 3,
                         "ataques": [{"id": "biblioteca", "texto": P("Falha conhecida na biblioteca de PDF (versão antiga)", "Known flaw in the PDF library (old version)")},
@@ -622,7 +622,7 @@ pecas = {
             "quem": "mantis",
             "pergunta": [P("Chega a proposta do Dependabot: “Atualizar biblioteca-pdf de 2.1 para 2.4 (correção de segurança)”. Os testes do portal rodam automaticamente na proposta.", "Dependabot's proposal arrives: “Update pdf-library from 2.1 to 2.4 (security fix)”. The portal's tests run automatically on the proposal.")],
             "resposta": {"tipo": "escolha", "pergunta": P("Qual é o caminho certo?", "What's the right path?"), "opcoes": [
-                op("Aceitar na hora, sem olhar os testes: é correção de segurança", "Accept it right away, without looking at the tests: it's a security fix", False, "Atualização também quebra coisas. Os testes existem para isso.", "Updates can break things too. That's what tests are for."),
+                op("Aceitar na hora, sem olhar os testes: é correção de segurança, e qualquer minuto a mais deixa o portal exposto", "Accept it right away, without looking at the tests: it's a security fix, and any extra minute leaves it exposed", False, "Atualização também quebra coisas. Os testes existem para isso.", "Updates can break things too. That's what tests are for."),
                 op("Ler o que mudou, conferir os testes verdes e aceitar logo; se algo quebrar, corrigir e aceitar", "Read what changed, check the tests are green and accept soon; if something breaks, fix it and accept", True, "Isso: rápido, mas com rede de segurança.", "Right: fast, but with a safety net."),
                 op("Fechar a proposta: se está funcionando, não mexe", "Close the proposal: if it works, don't touch it", False, "Funcionando e com falha conhecida aberta. A dívida cresce a cada mês.", "Working, with a known flaw open. The debt grows every month.")]},
             "pistas": [P("Ignorar e aceitar às cegas são os dois extremos.", "Ignoring and accepting blindly are the two extremes."),
@@ -637,7 +637,7 @@ pecas = {
         "resposta": {"tipo": "escolha", "pergunta": P("O que fazer?", "What do you do?"), "opcoes": [
             op("Adiar para sempre: o celular está funcionando", "Postpone forever: the phone works", False, "A falha corrigida fica aberta no seu aparelho.", "The fixed flaw stays open on your device."),
             op("Agendar para a noite, com o celular carregando e o backup em dia", "Schedule it for tonight, with the phone charging and the backup up to date", True, "Isso: atualiza logo, com cuidado.", "Right: update soon, carefully."),
-            op("Instalar só se aparecer algum problema", "Install only if a problem shows up", False, "Quando o problema aparecer, já foi explorado.", "By the time the problem shows up, it's been exploited.")]},
+            op("Instalar só se aparecer algum problema, porque atualização costuma estragar celular", "Install only if a problem shows up, because updates usually end up breaking phones", False, "Quando o problema aparecer, já foi explorado.", "By the time the problem shows up, it's been exploited.")]},
         "pistas": [P("Atualização de segurança fecha uma falha conhecida.", "A security update closes a known flaw."),
                    P("Qual opção é rápida e cuidadosa ao mesmo tempo?", "Which option is both quick and careful?"),
                    P("Exemplo resolvido: instalar hoje à noite, carregando, com backup.", "Worked example: install tonight, charging, with a backup.")],
@@ -646,7 +646,7 @@ pecas = {
     "revisao": [{"quem": "volt", "pergunta": P("O aluno troca o número no endereço e vê outro boletim. A correção é…", "The student changes the number in the address and sees another report card. The fix is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Conferir no servidor se o boletim é do aluno logado", "Check on the server that the report card belongs to the signed-in student", True, "Isso: autorização por objeto, a cada pedido.", "Right: object-level authorisation, on every request."),
-                     op("Esconder o número do endereço", "Hide the number from the address", False, "Números podem ser adivinhados.", "Numbers can be guessed.")]}}],
+                     op("Esconder o número do endereço, para o aluno não ter o que trocar", "Hide the number from the address, so students have nothing there to change", False, "Números podem ser adivinhados.", "Numbers can be guessed.")]}}],
     "diario": P("Dependências: aceitar correções logo, com testes verdes. Entrada: validar tipo, tamanho e formato no servidor. Autorização: a cada pedido, conferir se este usuário pode ver este registro. Esconder botão não protege.",
                 "Dependencies: accept fixes soon, with green tests. Input: validate type, size and format on the server. Authorisation: on every request, check this user may see this record. Hiding a button doesn't protect."),
 }
@@ -703,7 +703,7 @@ formulario = {
             "conclusao": P("Comece pela finalidade e só então escolha os campos. O formulário encolhe sozinho.", "Start with the purpose and only then pick the fields. The form shrinks by itself."),
         },
         "confira": {"pergunta": P("Uma lista de presença de palestra pede “religião”. Isso é…", "A talk's attendance list asks for “religion”. That's…"),
-                    "opcoes": [op("Normal: quanto mais dados, melhor", "Normal: the more data, the better", False, "Mais dados = mais risco, sem benefício para a finalidade.", "More data = more risk, with no benefit to the purpose."),
+                    "opcoes": [op("Normal: quanto mais dados, melhor o evento", "Normal: the more data, the better the event will be", False, "Mais dados = mais risco, sem benefício para a finalidade.", "More data = more risk, with no benefit to the purpose."),
                                op("Desnecessário e sensível: deve sair", "Unnecessary and sensitive: it should go", True, "Isso: dado sensível sem finalidade não entra.", "Right: sensitive data with no purpose stays out.")]},
     },
     "etapas": [
@@ -711,7 +711,7 @@ formulario = {
             "quem": "iris",
             "pergunta": [P("A finalidade: **inscrever o aluno na oficina, montar os horários e avisar o responsável**. A oficina tem lanche. Marque os campos que **devem sair**.", "The purpose: **enrol the student in the workshop, plan the schedule and notify the guardian**. The workshop includes a snack. Flag the fields that **should go**.")],
             "previsao": {"pergunta": P("O campo “alergias” é sensível (saúde). Ele deve sair?", "The “allergies” field is sensitive (health). Should it go?"),
-                         "opcoes": [P("Sim, todo dado sensível sai", "Yes, all sensitive data goes"), P("Não, aqui a finalidade exige, com acesso restrito", "No, here the purpose requires it, with restricted access")], "certa": 1,
+                         "opcoes": [P("Sim: todo dado sensível sai, seja qual for o motivo", "Yes: all sensitive data goes, whatever the reason for it may be"), P("Não, aqui a finalidade exige, com acesso restrito", "No, here the purpose requires it, with restricted access")], "certa": 1,
                          "explica": P("Com lanche, saber de alergia protege a criança. Sensível não significa proibido: significa justificado e protegido.", "With a snack, knowing about allergies protects the child. Sensitive doesn't mean forbidden: it means justified and protected.")},
             "bancada": {"tipo": "marcar", "estilo": "lista", "titulo": P("Formulário de inscrição (rascunho)", "Enrolment form (draft)"),
                         "instrucao": P("Marque os campos que não servem à finalidade e confira.", "Flag the fields that don't serve the purpose and check."),
@@ -740,7 +740,7 @@ formulario = {
             "resposta": {"tipo": "escolha", "pergunta": P("Qual plano de retenção e acesso faz sentido?", "Which retention and access plan makes sense?"), "opcoes": [
                 op("Guardar tudo para sempre, na planilha aberta a todos os professores", "Keep everything forever, in a spreadsheet open to all teachers", False, "Sem prazo e com acesso amplo: o pior dos dois mundos.", "No deadline and broad access: the worst of both worlds."),
                 op("Alergias só para quem serve o lanche e apagadas em junho; e-mail apagado alguns meses depois; nome e turma guardados com o certificado", "Allergies only for whoever serves the snack and deleted in June; email deleted a few months later; name and class kept with the certificate", True, "Isso: cada dado com seu prazo e seu público.", "Right: each piece of data with its own deadline and audience."),
-                op("Apagar tudo em junho, inclusive o que comprova o certificado", "Delete everything in June, including what backs the certificate", False, "Aí o certificado perde a comprovação. Retenção mínima, não zero.", "Then the certificate loses its proof. Minimal retention, not zero.")]},
+                op("Apagar tudo em junho, inclusive o que comprova o certificado; quem precisar da segunda via faz a oficina de novo no ano seguinte e recebe outra", "Delete everything in June, including what backs the certificate; whoever needs a copy takes the workshop again the following year and gets a new one", False, "Aí o certificado perde a comprovação. Retenção mínima, não zero.", "Then the certificate loses its proof. Minimal retention, not zero.")]},
             "pistas": [P("Cada dado tem sua finalidade, e cada finalidade acaba numa data.", "Each piece of data has its purpose, and each purpose ends on a date."),
                        P("Quem precisa ver as alergias? Todos os professores?", "Who needs to see the allergies? All the teachers?"),
                        P("Exemplo resolvido: alergias (lanche, até junho, só a equipe do lanche); e-mail (avisos, alguns meses); nome e turma (certificado).", "Worked example: allergies (snack, until June, snack team only); email (notices, a few months); name and class (certificate).")],
@@ -751,7 +751,7 @@ formulario = {
         "quem": "iris",
         "pergunta": [P("Um app de lanterna pede, ao instalar: acesso aos contatos, à localização e ao microfone.", "A flashlight app asks, on install: access to contacts, location and microphone.")],
         "resposta": {"tipo": "escolha", "pergunta": P("O que a minimização diz?", "What does minimisation say?"), "opcoes": [
-            op("Aceitar tudo: é só uma lanterna", "Accept everything: it's just a flashlight", False, "Por isso mesmo: lanterna não precisa de nada disso.", "That's exactly why: a flashlight needs none of that."),
+            op("Aceitar tudo: é só uma lanterna, e um aplicativo da loja oficial nunca pede mais do que precisa", "Accept everything: it's just a flashlight, and an app from the official store never asks for more than it needs", False, "Por isso mesmo: lanterna não precisa de nada disso.", "That's exactly why: a flashlight needs none of that."),
             op("Negar as permissões (ou usar a lanterna que já vem no celular): nenhuma serve à finalidade", "Deny the permissions (or use the phone's built-in flashlight): none of them serve the purpose", True, "Isso: permissão sem finalidade é coleta sem motivo.", "Right: a permission without a purpose is collection without a reason."),
             op("Aceitar só a localização", "Accept only location", False, "Lanterna também não precisa saber onde você está.", "A flashlight doesn't need to know where you are either.")]},
         "pistas": [P("Qual é a finalidade de uma lanterna?", "What's a flashlight's purpose?"),
@@ -762,7 +762,7 @@ formulario = {
     "revisao": [{"quem": "iris", "pergunta": P("Dado sensível (como saúde) pode ser coletado?", "Can sensitive data (like health) be collected?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Sim, se a finalidade exigir, com acesso restrito e prazo", "Yes, if the purpose requires it, with restricted access and a deadline", True, "Isso: justificado e protegido.", "Right: justified and protected."),
-                     op("Nunca, em nenhuma situação", "Never, under any circumstances", False, "Às vezes a finalidade exige (alergia com lanche). Aí se protege mais.", "Sometimes the purpose requires it (allergies with a snack). Then you protect it more.")]}}],
+                     op("Nunca, em nenhuma situação: dado de saúde não pode ser pedido por escola", "Never, under any circumstances: a school can't ask for health data at all", False, "Às vezes a finalidade exige (alergia com lanche). Aí se protege mais.", "Sometimes the purpose requires it (allergies with a snack). Then you protect it more.")]}}],
     "diario": P("Minimização: comece pela finalidade e só peça o que ela exige. Sensível só entra justificado e protegido. Cada dado tem prazo (retenção) e público (acesso): acabou a finalidade, apaga.",
                 "Minimisation: start with the purpose and only ask for what it requires. Sensitive data only goes in justified and protected. Each piece of data has a deadline (retention) and an audience (access): purpose over, delete it."),
 }
@@ -808,7 +808,7 @@ metricas = {
             "conclusao": P("Evento enxuto: {lição: 3, etapa: 2, acertou: false, dia: terça}. Responde a pergunta e não aponta ninguém.", "Lean event: {lesson: 3, step: 2, correct: false, day: Tuesday}. It answers the question and points at no one."),
         },
         "confira": {"pergunta": P("Para saber “quantos alunos terminaram o mundo 1”, o evento precisa do nome do aluno?", "To know “how many students finished world 1”, does the event need the student's name?"),
-                    "opcoes": [op("Sim, para contar certo", "Yes, to count correctly", False, "Contar não exige saber quem: basta um evento por conclusão.", "Counting doesn't require knowing who: one event per completion is enough."),
+                    "opcoes": [op("Sim, para não contar o mesmo aluno duas vezes", "Yes, so the same student isn't counted twice over", False, "Contar não exige saber quem: basta um evento por conclusão.", "Counting doesn't require knowing who: one event per completion is enough."),
                                op("Não, basta contar os eventos de conclusão", "No, counting the completion events is enough", True, "Isso: a pergunta é sobre quantos, não sobre quem.", "Right: the question is about how many, not who.")]},
     },
     "etapas": [
@@ -863,7 +863,7 @@ metricas = {
         "quem": "volt",
         "pergunta": [P("O grupo de mensagens do condomínio quer fazer uma planilha “para facilitar”: nome, apartamento, telefone, placa do carro e horário em que cada um sai de casa. A planilha ficaria aberta para o grupo inteiro.", "The building's chat group wants a spreadsheet “to make things easier”: name, flat, phone, car plate and the time each person leaves home. The spreadsheet would be open to the whole group.")],
         "resposta": {"tipo": "escolha", "pergunta": P("O que você propõe?", "What do you propose?"), "opcoes": [
-            op("Ótimo, quanto mais informação, mais segurança", "Great, more information, more safety", False, "Horário de saída de cada casa numa planilha aberta é um mapa para quem quiser invadir.", "Each home's departure time in an open spreadsheet is a map for anyone who wants to break in."),
+            op("Ótimo, quanto mais informação, mais segurança: vale até pedir foto do documento e guardar tudo por alguns anos, para o caso de precisar", "Great, more information means more safety: they could even ask for a photo of the ID and keep it all for some years, in case it's needed", False, "Horário de saída de cada casa numa planilha aberta é um mapa para quem quiser invadir.", "Each home's departure time in an open spreadsheet is a map for anyone who wants to break in."),
             op("Definir para que serve; guardar só o necessário (ex.: apartamento e telefone de contato), com acesso só da portaria, e tirar o horário de saída", "Define what it's for; keep only what's needed (e.g. flat and contact phone), with access only for the front desk, and drop the departure time", True, "Isso: finalidade, mínimo e acesso restrito.", "Right: purpose, minimum and restricted access."),
             op("Fazer a planilha, mas sem o nome", "Make the spreadsheet, but without names", False, "Apartamento + horário de saída continua identificando e expondo cada casa.", "Flat + departure time still identifies and exposes each home.")]},
         "pistas": [P("Qual é a finalidade? Algum campo serve a ela?", "What's the purpose? Does each field serve it?"),
@@ -874,7 +874,7 @@ metricas = {
     "revisao": [{"quem": "volt", "pergunta": P("Um evento de métrica pode guardar o texto livre que o aluno digitou?", "Can a metrics event store the free text the student typed?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Não: pode conter dados pessoais e não é preciso para contar", "No: it may contain personal data and isn't needed to count", True, "Isso: guarde o que aconteceu, não o que a pessoa escreveu.", "Right: store what happened, not what the person wrote."),
-                     op("Sim, se o aluno estiver logado", "Yes, if the student is signed in", False, "Estar logado não muda o risco do texto livre.", "Being signed in doesn't change the risk of free text.")]}}],
+                     op("Sim, se o aluno estiver logado: aí o texto já é da escola", "Yes, if the student is signed in: the text then belongs to the school", False, "Estar logado não muda o risco do texto livre.", "Being signed in doesn't change the risk of free text.")]}}],
     "diario": P("Para medir, conte o que acontece, não quem fez. Evento sem identificadores nem texto livre; anonimize ou agregue o que der. Cada papel vê o que a tarefa exige, de preferência o resumo.",
                 "To measure, count what happens, not who did it. Events with no identifiers or free text; anonymise or aggregate where possible. Each role sees what its task requires, preferably the summary."),
 }

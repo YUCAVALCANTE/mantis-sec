@@ -88,7 +88,7 @@ mapa = {
             "quem": "volt",
             "pergunta": [P("O plugin velho está no **mural de avisos**, que só mostra recados públicos. O roteador de fábrica está na rede do **portal de matrícula**, com os dados dos alunos.", "The old plugin is on the **notice board**, which only shows public notices. The factory router is on the network of the **enrolment portal**, with the students' data.")],
             "resposta": {"tipo": "escolha", "pergunta": P("Qual frase descreve melhor o risco?", "Which sentence best describes the risk?"), "opcoes": [
-                op("Os dois têm o mesmo risco: as duas são vulnerabilidades", "Both carry the same risk: both are vulnerabilities", False, "A vulnerabilidade sozinha não diz o tamanho do risco. Pesa também o valor do que está atrás dela.", "The vulnerability alone doesn't size the risk. The value of what's behind it matters too."),
+                op("Os dois têm o mesmo risco: as duas são vulnerabilidades, e isso basta", "Both carry the same risk: both are vulnerabilities, and that's all it takes", False, "A vulnerabilidade sozinha não diz o tamanho do risco. Pesa também o valor do que está atrás dela.", "The vulnerability alone doesn't size the risk. The value of what's behind it matters too."),
                 op("O roteador pesa mais: a fraqueza está na frente de um ativo valioso", "The router weighs more: the weakness sits in front of a valuable asset", True, "Isso. Risco = chance × impacto, e o impacto de expor dados pessoais é bem maior que o de um mural público.", "Right. Risk = likelihood × impact, and exposing personal data has a far larger impact than a public board."),
                 op("O plugin pesa mais: é mais velho", "The plugin weighs more: it's older", False, "A idade aumenta a chance, mas o mural guarda só recados públicos. O impacto é pequeno.", "Age raises the likelihood, but the board only holds public notices. The impact is small.")]},
             "pistas": [P("O que se perde se cada um for explorado?", "What is lost if each one is exploited?"),
@@ -101,7 +101,7 @@ mapa = {
         "quem": "iris",
         "pergunta": [P("Em casa: a sua conta de e-mail recupera a senha de todas as outras contas (banco, jogos, redes). Ela usa uma senha que você também usa num fórum antigo.", "At home: your email account recovers the password of every other account (bank, games, social). It uses a password you also use on an old forum.")],
         "resposta": {"tipo": "escolha", "pergunta": P("Onde está a vulnerabilidade?", "Where is the vulnerability?"), "opcoes": [
-            op("No e-mail em si: ele é o ativo mais valioso", "In the email itself: it's the most valuable asset", False, "Ele é o ativo, e por isso merece cuidado. A fraqueza é outra.", "It's the asset, which is why it deserves care. The weakness is something else."),
+            op("No e-mail em si: ele é o ativo mais valioso, e o mais valioso é sempre o mais fraco", "In the email itself: it's the most valuable asset, and that is always the weakest one", False, "Ele é o ativo, e por isso merece cuidado. A fraqueza é outra.", "It's the asset, which is why it deserves care. The weakness is something else."),
             op("Na senha repetida: se o fórum vazar, a mesma senha abre o e-mail", "In the reused password: if the forum leaks, the same password opens the email", True, "Isso. A repetição liga um ativo pouco protegido a um muito valioso.", "Right. Reuse links a poorly protected asset to a very valuable one."),
             op("No fórum antigo: ele é a ameaça", "In the old forum: it's the threat", False, "O fórum não age contra você. A ameaça seria quem usa a senha vazada.", "The forum doesn't act against you. The threat would be whoever uses the leaked password.")]},
         "pistas": [P("Qual é a fraqueza que deixa uma ameaça entrar?", "Which weakness lets a threat in?"),
@@ -174,7 +174,7 @@ prioridade = {
             "pergunta": [P("Aqui estão os quatro serviços com as notas que a equipe deu. Ordene do maior para o menor risco.", "Here are the four services with the scores the team gave. Rank them from highest to lowest risk.")],
             "dados": SERVICOS,
             "previsao": {"pergunta": P("O mural de avisos tem a chance mais alta (3). Ele fica entre os dois primeiros?", "The notice board has the highest likelihood (3). Does it make the top two?"),
-                         "opcoes": [P("Sim, chance alta é o que mais pesa", "Yes, high likelihood matters most"), P("Não, o impacto baixo puxa o risco para baixo", "No, the low impact pulls the risk down")], "certa": 1,
+                         "opcoes": [P("Sim: a chance alta é sempre o que mais pesa na conta", "Yes: high likelihood is always what matters most in the sum"), P("Não, o impacto baixo puxa o risco para baixo", "No, the low impact pulls the risk down")], "certa": 1,
                          "explica": P("3 × 1 = 3: o menor risco da lista, apesar da chance alta.", "3 × 1 = 3: the lowest risk on the list, despite the high likelihood.")},
             "bancada": {"tipo": "ordenar", "titulo": P("Fila de prioridades", "Priority queue"),
                         "instrucao": P("Use as setas para pôr o maior risco no topo. Risco = chance × impacto.", "Use the arrows to put the highest risk on top. Risk = likelihood × impact."),
@@ -292,7 +292,7 @@ identidade = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que impede a nota falsa?", "What stops the fake grade?"), "opcoes": [
                 op("Nada: o botão estava escondido, então está protegido", "Nothing: the button was hidden, so it's protected", False, "Esconder ajuda a interface, mas o pedido pode ser montado à mão. O navegador é da pessoa.", "Hiding helps the interface, but the request can be built by hand. The browser belongs to the user."),
                 op("A regra no servidor (ou no banco), que confere o perfil a cada pedido", "The rule on the server (or in the database), which checks the role on every request", True, "Isso. Autorização de verdade mora do lado que a pessoa não controla.", "Right. Real authorisation lives on the side the user doesn't control."),
-                op("Pedir a senha de novo antes de lançar", "Asking for the password again before entering", False, "Isso confirma quem é (de novo). O aluno é mesmo o aluno: falta a regra de permissão.", "That confirms who it is (again). The student really is the student: the permission rule is what's missing.")]},
+                op("Pedir a senha de novo antes de lançar, para ter certeza de quem está no teclado", "Asking for the password again before entering, to be sure who is at the keyboard", False, "Isso confirma quem é (de novo). O aluno é mesmo o aluno: falta a regra de permissão.", "That confirms who it is (again). The student really is the student: the permission rule is what's missing.")]},
             "pistas": [P("Quem controla o navegador? E quem controla o servidor?", "Who controls the browser? And who controls the server?"),
                        P("Tudo que roda no navegador pode ser mudado por quem usa.", "Everything running in the browser can be changed by whoever uses it."),
                        P("Exemplo resolvido: o servidor recebe “lançar nota”, vê que quem pediu é aluno, e recusa. O botão escondido é só conforto.", "Worked example: the server receives “enter grade”, sees the requester is a student, and refuses. The hidden button is just convenience.")],
@@ -331,7 +331,7 @@ identidade = {
     "revisao": [{"quem": "iris", "pergunta": P("Senha + código que chega no app do celular é…", "Password + a code in your phone app is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Dois fatores: algo que se sabe e algo que se tem", "Two factors: something you know and something you have", True, "Isso.", "Right."),
-                     op("Um fator só, porque os dois são digitados", "Only one factor, because both are typed", False, "O código prova que você tem o celular: outro tipo de fator.", "The code proves you have the phone: another kind of factor.")]}}],
+                     op("Um fator só, porque os dois são digitados no mesmo teclado", "Only one factor, because both are typed on the same keyboard", False, "O código prova que você tem o celular: outro tipo de fator.", "The code proves you have the phone: another kind of factor.")]}}],
     "diario": P("Autenticar = quem é; autorizar = o que pode. Fatores de tipos diferentes (sabe, tem, é) valem mais. Autorização vale no servidor, a cada pedido; botão escondido não protege. Ofereça só as formas de entrar que as pessoas usam, e só endereços de retorno seus, com https.",
                 "Authenticate = who; authorise = what they may do. Factors of different kinds (know, have, are) are worth more. Authorisation counts on the server, on every request; a hidden button protects nothing. Offer only the sign-in methods people use, and only your own redirect addresses, with https."),
 }
@@ -423,7 +423,7 @@ perfis = {
     "revisao": [{"quem": "iris", "pergunta": P("“Negar por padrão” quer dizer…", "“Deny by default” means…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Nada é permitido até uma regra liberar", "Nothing is allowed until a rule allows it", True, "Isso.", "Right."),
-                     op("Tudo é permitido até alguém reclamar", "Everything is allowed until someone complains", False, "Esse é o contrário, e sempre esquece algum caso.", "That's the opposite, and it always forgets a case.")]}}],
+                     op("Tudo é permitido até alguém reclamar de um acesso", "Everything is allowed until someone complains about it", False, "Esse é o contrário, e sempre esquece algum caso.", "That's the opposite, and it always forgets a case.")]}}],
     "diario": P("Permissão vai para o perfil, não para a pessoa. Negar por padrão: perfil novo nasce sem nada. A matriz sai das tarefas: cada perfil recebe só o que o trabalho exige. Permissão sobrando é risco sem benefício.",
                 "Permissions go to the role, not the person. Deny by default: a new role starts with nothing. The matrix comes from the tasks: each role gets only what its work requires. Leftover permission is risk without benefit."),
 }
@@ -463,7 +463,7 @@ cifra = {
             "conclusao": P("Uma letra muda quase todos os 64 caracteres do hash. E não há botão “voltar” para o hash: só dá para calcular de novo e comparar.", "One letter changes almost all 64 characters of the hash. And there's no “back” button for the hash: you can only compute again and compare."),
         },
         "confira": {"pergunta": P("Qual destes precisa **voltar** ao original?", "Which of these needs to **come back** to the original?"),
-                    "opcoes": [op("A senha guardada no banco", "The password stored in the database", False, "Para conferir a senha, basta comparar hashes. Ninguém precisa ler a senha.", "To check the password, comparing hashes is enough. No one needs to read it."),
+                    "opcoes": [op("A senha guardada no banco, para o login conferir", "The password stored in the database, for sign-in", False, "Para conferir a senha, basta comparar hashes. Ninguém precisa ler a senha.", "To check the password, comparing hashes is enough. No one needs to read it."),
                                op("A mensagem que a coordenação envia aos pais", "The message coordinators send to parents", True, "Isso: os pais precisam ler. Criptografia no caminho, com chave.", "Right: parents need to read it. Encryption in transit, with a key.")]},
     },
     "etapas": [
@@ -486,7 +486,7 @@ cifra = {
             "quem": "iris",
             "pergunta": [P("Voltando à coluna “senha_cifrada”: se alguém roubar o banco **e** a chave da cifra (que costuma morar no mesmo servidor), lê todas as senhas.", "Back to the “encrypted_password” column: if someone steals the database **and** the cipher key (which usually lives on the same server), they read every password.")],
             "resposta": {"tipo": "escolha", "pergunta": P("Como a escola deveria guardar as senhas?", "How should the school store passwords?"), "opcoes": [
-                op("Cifradas com uma chave mais longa", "Encrypted with a longer key", False, "Chave longa não resolve: quem tem a chave lê tudo. Senha não precisa voltar.", "A longer key doesn't fix it: whoever has the key reads everything. Passwords don't need to come back."),
+                op("Cifradas com uma chave longa, guardada no servidor", "Encrypted with a long key kept on the server itself", False, "Chave longa não resolve: quem tem a chave lê tudo. Senha não precisa voltar.", "A longer key doesn't fix it: whoever has the key reads everything. Passwords don't need to come back."),
                 op("Com hash lento e sal (bcrypt ou Argon2)", "With a slow, salted hash (bcrypt or Argon2)", True, "Isso: no login, calcula o hash do que a pessoa digitou e compara. Roubar o banco não entrega as senhas.", "Right: at login, hash what the person typed and compare. Stealing the database doesn't hand over the passwords."),
                 op("Com SHA-256 puro, sem sal", "With plain SHA-256, no salt", False, "SHA-256 é rápido demais para senhas: dá para testar bilhões por segundo, e senhas iguais ficam iguais.", "SHA-256 is too fast for passwords: billions can be tried per second, and equal passwords stay equal.")]},
             "pistas": [P("A escola precisa **ler** a senha algum dia, ou só **conferir**?", "Does the school ever need to **read** the password, or only **check** it?"),
@@ -502,7 +502,7 @@ cifra = {
         "resposta": {"tipo": "escolha", "pergunta": P("O que fazer?", "What do you do?"), "opcoes": [
             op("Instalar: o nome do arquivo é o mesmo", "Install it: the file name is the same", False, "Nome não prova nada. O hash diferente mostra que o conteúdo não é o mesmo.", "A name proves nothing. The different hash shows the content isn't the same."),
             op("Não instalar e baixar de novo da fonte oficial", "Don't install, and download again from the official source", True, "Isso: falhou a integridade. Pode ser corrompido ou adulterado.", "Right: integrity failed. It could be corrupted or tampered with."),
-            op("Instalar e rodar o antivírus depois", "Install and run antivirus afterwards", False, "Depois de instalar, o estrago já pode ter acontecido. Confira antes.", "After installing, the damage may already be done. Check before.")]},
+            op("Instalar e rodar o antivírus logo depois, por garantia", "Install it and run the antivirus right afterwards, to be safe", False, "Depois de instalar, o estrago já pode ter acontecido. Confira antes.", "After installing, the damage may already be done. Check before.")]},
         "pistas": [P("Os dois hashes deviam ser iguais?", "Should the two hashes be equal?"), P("Mesmo arquivo → mesmo hash. Hash diferente → arquivo diferente.", "Same file → same hash. Different hash → different file."),
                    P("Exemplo resolvido: 9f2c ≠ 4a71, então o arquivo foi alterado no caminho. Descartar e baixar do site oficial.", "Worked example: 9f2c ≠ 4a71, so the file changed on the way. Discard it and download from the official site.")],
         "regra": P("Hash diferente do publicado = arquivo diferente. Não instale.", "A hash different from the published one = a different file. Don't install it."),
@@ -510,7 +510,7 @@ cifra = {
     "revisao": [{"quem": "mantis", "pergunta": P("O cadeado do https protege os dados…", "The https padlock protects data…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("No caminho entre o navegador e o site (em trânsito)", "On the way between browser and site (in transit)", True, "Isso: criptografia em trânsito.", "Right: encryption in transit."),
-                     op("Guardados no servidor do site", "Stored on the site's server", False, "Isso é proteção em repouso, outra camada. O https cuida do caminho.", "That's protection at rest, another layer. https covers the journey.")]}}],
+                     op("Guardados no servidor do site, dentro do banco de dados", "Stored on the site's server, inside the database, for good", False, "Isso é proteção em repouso, outra camada. O https cuida do caminho.", "That's protection at rest, another layer. https covers the journey.")]}}],
     "diario": P("Criptografia: com a chave, volta (mensagens, arquivos, https). Hash: não volta, só compara (senhas, integridade). Senha se guarda com hash lento e sal (bcrypt, Argon2). Hash diferente do publicado = arquivo adulterado ou corrompido.",
                 "Encryption: with the key, it comes back (messages, files, https). Hash: doesn't come back, only compares (passwords, integrity). Passwords are stored with a slow salted hash (bcrypt, Argon2). A hash different from the published one = tampered or corrupted file."),
 }
@@ -557,7 +557,7 @@ vazou = {
         },
         "confira": {"pergunta": P("A chave publicável apareceu no código do site. Isso é um vazamento?", "The publishable key appears in the website's code. Is that a leak?"),
                     "opcoes": [op("Não, se as regras de acesso no servidor estiverem certas", "No, as long as the server's access rules are right", True, "Isso: ela foi feita para ficar no navegador. O que protege os dados são as regras.", "Right: it's made to live in the browser. What protects the data are the rules."),
-                               op("Sim, toda chave é segredo", "Yes, every key is a secret", False, "A publicável é pública por desenho. A secreta, não.", "The publishable one is public by design. The secret one isn't.")]},
+                               op("Sim: toda chave é segredo, e nenhuma pode aparecer no código do site", "Yes: every key is a secret, and none may appear in a website's code", False, "A publicável é pública por desenho. A secreta, não.", "The publishable one is public by design. The secret one isn't.")]},
     },
     "etapas": [
         {
@@ -587,7 +587,7 @@ vazou = {
             "quem": "mantis",
             "pergunta": [P("A chave secreta está no histórico. Monte a resposta na ordem certa.", "The secret key is in the history. Put the response in the right order.")],
             "previsao": {"pergunta": P("Apagar o arquivo num commit novo resolve o vazamento?", "Does deleting the file in a new commit fix the leak?"),
-                         "opcoes": [P("Sim, o arquivo some do repositório", "Yes, the file disappears from the repository"), P("Não, a chave continua válida e no histórico", "No, the key is still valid and in the history")], "certa": 1,
+                         "opcoes": [P("Sim, o arquivo some do repositório e ninguém mais acha", "Yes, the file disappears from the repository and nobody can find it"), P("Não, a chave continua válida e no histórico", "No, the key is still valid and in the history")], "certa": 1,
                          "explica": P("O histórico guarda o commit antigo, e a chave continua abrindo o banco até ser revogada.", "The history keeps the old commit, and the key keeps opening the database until it's revoked.")},
             "bancada": {"tipo": "ordenar", "titulo": P("Plano de resposta ao vazamento", "Leak response plan"),
                         "topo": P("Primeiro", "First"), "fim": P("Por último", "Last"),
@@ -611,7 +611,7 @@ vazou = {
             "resposta": {"tipo": "escolha", "pergunta": P("Quem protege os dados?", "What protects the data?"), "opcoes": [
                 op("Ninguém lê o código do site", "Nobody reads the website's code", False, "Qualquer navegador mostra o código. Esconder não protege.", "Any browser shows the code. Hiding doesn't protect."),
                 op("As regras de acesso no banco: cada pedido só vê o que a regra libera", "The access rules in the database: each request sees only what the rule allows", True, "Isso. Com regras por linha, a chave pública sozinha não abre nada. É o assunto do próximo mundo.", "Right. With per-row rules, the public key alone opens nothing. That's the next world's topic."),
-                op("A chave publicável é cifrada", "The publishable key is encrypted", False, "Ela está em texto puro, de propósito. O controle está nas regras.", "It's in plain text, on purpose. Control sits in the rules.")]},
+                op("A chave publicável é cifrada, então ninguém consegue usar fora do site", "The publishable key is encrypted, so nobody can use it outside the website", False, "Ela está em texto puro, de propósito. O controle está nas regras.", "It's in plain text, on purpose. Control sits in the rules.")]},
             "pistas": [P("Se a chave é pública, a proteção tem que estar em outro lugar. Onde?", "If the key is public, protection must be somewhere else. Where?"),
                        P("Lembre do mundo 02: autorização vale no servidor, a cada pedido.", "Remember world 02: authorisation counts on the server, on every request."),
                        P("Exemplo resolvido: a regra “cada pessoa lê só as próprias notas” no banco. Com ela, a chave pública não dá acesso às notas dos outros.", "Worked example: the rule “each person reads only their own grades” in the database. With it, the public key gives no access to others' grades.")],
@@ -624,7 +624,7 @@ vazou = {
         "resposta": {"tipo": "escolha", "pergunta": P("O que fazer?", "What do you do?"), "opcoes": [
             op("Nada: a mensagem foi apagada rápido", "Nothing: the message was deleted quickly", False, "Notificações, cópias e quem estava olhando já podem ter o token. Trate como vazado.", "Notifications, copies and anyone watching may already have the token. Treat it as leaked."),
             op("Revogar o token, gerar outro e conferir se o antigo foi usado", "Revoke the token, generate another and check whether the old one was used", True, "Isso: girar primeiro, investigar depois.", "Right: rotate first, investigate after."),
-            op("Pedir para todo mundo apagar do celular", "Ask everyone to delete it from their phones", False, "Não dá para garantir. Só revogar deixa o token inútil.", "You can't guarantee it. Only revoking makes the token useless.")]},
+            op("Pedir para todo mundo apagar do celular e confirmar no grupo que apagou", "Ask everyone to delete it from their phones and confirm in the group they did", False, "Não dá para garantir. Só revogar deixa o token inútil.", "You can't guarantee it. Only revoking makes the token useless.")]},
         "pistas": [P("Apagar a mensagem desfaz quem já viu?", "Does deleting the message undo who already saw it?"), P("Mesma lógica do repositório: o que torna o segredo inútil?", "Same logic as the repository: what makes the secret useless?"),
                    P("Exemplo resolvido: revogar o token, emitir outro, olhar os registros do período.", "Worked example: revoke the token, issue another, look at the logs for that period.")],
         "regra": P("Segredo exposto, por pouco tempo que seja, é segredo vazado: gire.", "A secret exposed, however briefly, is a leaked secret: rotate it."),
@@ -750,7 +750,7 @@ linhas = {
     "revisao": [{"quem": "iris", "pergunta": P("Uma regra “using (true)” na tabela de anotações…", "A “using (true)” rule on the notes table…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Libera todas as linhas para todos", "Opens every row to everyone", True, "Isso: é o mesmo que não ter regra.", "Right: same as having no rule."),
-                     op("Libera só as linhas do dono", "Opens only the owner's rows", False, "Para isso a regra precisa comparar o dono com quem entrou.", "For that the rule must compare the owner with the signed-in user.")]}}],
+                     op("Libera só as linhas do dono de cada conta", "Opens only the rows of each account's owner", False, "Para isso a regra precisa comparar o dono com quem entrou.", "For that the rule must compare the owner with the signed-in user.")]}}],
     "diario": P("Menor privilégio: o mínimo para a tarefa. Regra por linha (RLS) filtra no banco, a cada pedido; ligada e sem regra, nega tudo. using (true) libera tudo: amarre ao dono. Concessões por papel também seguem o mínimo.",
                 "Least privilege: the minimum for the task. Row-level security filters in the database, on every request; on with no rule, it denies all. using (true) opens all: tie it to the owner. Per-role grants follow the minimum too."),
 }
@@ -786,14 +786,14 @@ rede = {
         },
         "confira": {"pergunta": P("“O notebook está na rede da empresa, então pode acessar o servidor.” Pela confiança zero, isso é…", "“The laptop is on the company network, so it may access the server.” Under zero trust, that's…"),
                     "opcoes": [op("Errado: estar na rede não prova nada", "Wrong: being on the network proves nothing", True, "Isso: cada acesso confere quem é e se pode.", "Right: every access checks who it is and whether they may."),
-                               op("Certo: a rede é interna", "Right: the network is internal", False, "Rede interna não é crachá. Um aparelho invadido também está “dentro”.", "An internal network isn't a badge. A hacked device is also “inside”.")]},
+                               op("Certo: a rede é interna e só tem gente da clínica", "Right: the network is internal and only staff use it", False, "Rede interna não é crachá. Um aparelho invadido também está “dentro”.", "An internal network isn't a badge. A hacked device is also “inside”.")]},
     },
     "etapas": [
         {
             "quem": "volt",
             "pergunta": [P("Escolha até **3 controles** e simule. A meta: todo ataque bloqueado e nenhum trabalho legítimo quebrado.", "Choose up to **3 controls** and simulate. The goal: every attack blocked and no legitimate work broken.")],
             "previsao": {"pergunta": P("Ligar **todos** os controles disponíveis seria a defesa mais segura?", "Would switching on **all** available controls be the safest defence?"),
-                         "opcoes": [P("Sim, quanto mais bloqueio melhor", "Yes, the more blocking the better"), P("Não, alguns quebram o trabalho da clínica", "No, some break the clinic's work")], "certa": 1,
+                         "opcoes": [P("Sim: quanto mais bloqueio, mais segura ela fica", "Yes: the more blocking, the safer the clinic is"), P("Não, alguns quebram o trabalho da clínica", "No, some break the clinic's work")], "certa": 1,
                          "explica": P("Desligar o Wi-Fi e cortar o acesso remoto para sempre barram ataques, mas param a clínica. Defesa que quebra o serviço também é falha.", "Switching off Wi-Fi and cutting remote access forever stop attacks, but halt the clinic. A defence that breaks the service is also a failure.")},
             "bancada": {"tipo": "controles", "titulo": P("Simulador de defesa da rede", "Network defence simulator"), "maximo": 3,
                         "ataques": [{"id": "camera", "texto": P("Câmera invadida tenta chegar ao servidor de prontuários", "Hacked camera tries to reach the medical records server")},
@@ -823,7 +823,7 @@ rede = {
             "quem": "mantis",
             "pergunta": [P("Depois da segmentação, um computador da recepção começa a fazer pedidos estranhos ao servidor de prontuários. Ele está na rede “confiável” dos funcionários.", "After segmentation, a reception computer starts making odd requests to the medical records server. It's on the “trusted” staff network.")],
             "resposta": {"tipo": "escolha", "pergunta": P("Pela confiança zero, o servidor deve…", "Under zero trust, the server should…"), "opcoes": [
-                op("Aceitar: o computador está na rede dos funcionários", "Accept: the computer is on the staff network", False, "Estar na rede não prova nada: aparelhos internos também são invadidos.", "Being on the network proves nothing: internal devices get hacked too."),
+                op("Aceitar: o computador está na rede dos funcionários, então quem pede já foi conferido na entrada", "Accept: the computer is on the staff network, so whoever is asking was already checked on the way in", False, "Estar na rede não prova nada: aparelhos internos também são invadidos.", "Being on the network proves nothing: internal devices get hacked too."),
                 op("Conferir quem pede e se aquele perfil pode ler prontuários; recepção não pode", "Check who's asking and whether that role may read medical records; reception may not", True, "Isso: identidade e permissão a cada acesso. A recepção agenda; não lê prontuário.", "Right: identity and permission on every access. Reception books; it doesn't read records."),
                 op("Desligar a rede inteira até descobrir", "Shut down the whole network until it's figured out", False, "Desproporcional: a clínica para. Barre o acesso indevido e investigue esse computador.", "Disproportionate: the clinic stops. Block the improper access and investigate that computer.")]},
             "pistas": [P("O que a confiança zero diz sobre estar “dentro”?", "What does zero trust say about being “inside”?"), P("Que tarefa a recepção tem? Ela inclui ler prontuário?", "What's reception's task? Does it include reading records?"),
@@ -845,7 +845,7 @@ rede = {
     "revisao": [{"quem": "volt", "pergunta": P("Desligar o Wi-Fi da sala de espera para barrar malware de visitantes é…", "Switching off waiting-room Wi-Fi to stop visitor malware is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Desproporcional: quebra o serviço; separar a rede resolve", "Disproportionate: it breaks the service; separating the network solves it", True, "Isso.", "Right."),
-                     op("Proporcional: barra o ataque", "Proportional: it stops the attack", False, "Barra, mas quebra a internet dos pacientes. Há opção que barra sem quebrar.", "It stops it, but cuts patients' internet. There's an option that blocks without breaking.")]}}],
+                     op("Proporcional: barra o ataque, e a clínica pode ficar uns dias sem internet", "Proportional: it stops the attack, and the clinic can go a few days offline", False, "Barra, mas quebra a internet dos pacientes. Há opção que barra sem quebrar.", "It stops it, but cuts patients' internet. There's an option that blocks without breaking.")]}}],
     "diario": P("Rede plana = quem entra chega em tudo. Segmente: zonas separadas, só passa o necessário. Controle proporcional barra o ataque sem quebrar o trabalho (separar > desligar; prazo > proibir). Confiança zero: estar dentro não prova nada; cada acesso confere identidade e permissão.",
                 "Flat network = whoever gets in reaches everything. Segment: separate zones, only what's needed crosses. A proportional control stops the attack without breaking work (separate > switch off; time-limit > ban). Zero trust: being inside proves nothing; every access checks identity and permission."),
 }

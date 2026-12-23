@@ -634,8 +634,8 @@
      },
      {
       "texto": {
-       "pt": "Libera só as linhas do dono",
-       "en": "Opens only the owner's rows"
+       "pt": "Libera só as linhas do dono de cada conta",
+       "en": "Opens only the rows of each account's owner"
       },
       "ok": false,
       "fb": {

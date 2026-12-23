@@ -28,6 +28,8 @@ jobs:
         run: |
           node scripts/gerar-ementa.mjs --checar
           node scripts/verificar.mjs
+      - name: Respostas sem padrão (posição e tamanho das alternativas)
+        run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
         run: |
           for f in js/*.js testes/*.mjs scripts/*.mjs; do node --check "$f"; done

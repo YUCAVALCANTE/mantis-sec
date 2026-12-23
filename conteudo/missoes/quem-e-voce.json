@@ -318,8 +318,8 @@
      },
      {
       "texto": {
-       "pt": "Pedir a senha de novo antes de lançar",
-       "en": "Asking for the password again before entering"
+       "pt": "Pedir a senha de novo antes de lançar, para ter certeza de quem está no teclado",
+       "en": "Asking for the password again before entering, to be sure who is at the keyboard"
       },
       "ok": false,
       "fb": {
@@ -531,8 +531,8 @@
      },
      {
       "texto": {
-       "pt": "Um fator só, porque os dois são digitados",
-       "en": "Only one factor, because both are typed"
+       "pt": "Um fator só, porque os dois são digitados no mesmo teclado",
+       "en": "Only one factor, because both are typed on the same keyboard"
       },
       "ok": false,
       "fb": {

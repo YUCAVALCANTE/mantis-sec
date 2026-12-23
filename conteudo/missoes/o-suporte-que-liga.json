@@ -142,8 +142,8 @@
     },
     {
      "texto": {
-      "pt": "Fala só metade do código",
-      "en": "Read only half the code"
+      "pt": "Fala só metade do código e espera para ver se a pessoa sabe a outra",
+      "en": "Read only half the code and wait to see whether the person knows the other half"
      },
      "ok": false,
      "fb": {
@@ -329,8 +329,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ficar quieta: não aconteceu nada",
-       "en": "Stay quiet: nothing happened"
+       "pt": "Ficar quieta: não aconteceu nada, e contar só faria a equipe perder tempo com um susto",
+       "en": "Stay quiet: nothing happened, and telling people would only waste the team's time over a scare"
       },
       "ok": false,
       "fb": {
@@ -399,8 +399,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "É o procedimento normal do site",
-      "en": "It's the site's normal procedure"
+      "pt": "É o procedimento normal do site: o código confirma a venda, e o link abre a página onde o dinheiro fica guardado",
+      "en": "It's the site's normal procedure: the code confirms the sale, and the link opens the page where the money is being held"
      },
      "ok": false,
      "fb": {
