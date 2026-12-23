@@ -202,8 +202,8 @@
      },
      {
       "texto": {
-       "pt": "Esconder o botão “lançar notas” de quem é aluno",
-       "en": "Hiding the “enter grades” button from students"
+       "pt": "O servidor recusar “lançar nota” de quem é aluno",
+       "en": "The server refusing “enter grade” from a student"
       },
       "certa": "autz",
       "fb": {
@@ -266,12 +266,12 @@
      "en": "Does the action ask “who are you?” or “may you do this?”"
     },
     {
-     "pt": "Senhas, códigos, digital e contas de login: identidade. Botões, regras por perfil e recusas: permissão.",
-     "en": "Passwords, codes, fingerprints and login accounts: identity. Buttons, per-role rules and refusals: permission."
+     "pt": "Senhas, códigos, digital e contas de login: identidade. Regras por perfil e recusas: permissão.",
+     "en": "Passwords, codes, fingerprints and login accounts: identity. Per-role rules and refusals: permission."
     },
     {
-     "pt": "Exemplo resolvido: código, Google e digital são autenticação; botão escondido, recusa do servidor e exportação por perfil são autorização.",
-     "en": "Worked example: code, Google and fingerprint are authentication; hidden button, server refusal and per-role export are authorisation."
+     "pt": "Exemplo resolvido: código, Google e digital são autenticação; recusas do servidor e exportação por perfil são autorização.",
+     "en": "Worked example: code, Google and fingerprint are authentication; server refusals and per-role export are authorisation."
     }
    ],
    "regra": {
@@ -467,13 +467,13 @@
     },
     {
      "texto": {
-      "pt": "Só os endereços da própria escola, como https://trilha-lumen.exemplo/**",
-      "en": "Only the school's own addresses, like https://trilha-lumen.exemplo/**"
+      "pt": "Só o endereço exato de retorno da escola, como https://trilha-lumen.exemplo/entrar/retorno",
+      "en": "Only the school's exact redirect address, like https://trilha-lumen.exemplo/signin/callback"
      },
      "ok": true,
      "fb": {
-      "pt": "Isso: o provedor recusa devolver o código para qualquer outro lugar.",
-      "en": "Right: the provider refuses to send the code anywhere else."
+      "pt": "Isso: o provedor compara o endereço letra por letra e recusa devolver o código para qualquer outro lugar.",
+      "en": "Right: the provider compares the address character by character and refuses to send the code anywhere else."
      }
     },
     {
@@ -499,13 +499,13 @@
     "en": "The list is an authorisation: where the code may go."
    },
    {
-    "pt": "Exemplo resolvido: só https://trilha-lumen.exemplo/**. Endereço de teste esquecido é removido.",
-    "en": "Worked example: only https://trilha-lumen.exemplo/**. Forgotten test addresses are removed."
+    "pt": "Exemplo resolvido: só https://trilha-lumen.exemplo/entrar/retorno, sem curinga no fim. Endereço de teste esquecido é removido.",
+    "en": "Worked example: only https://trilha-lumen.exemplo/signin/callback, with no wildcard at the end. Forgotten test addresses are removed."
    }
   ],
   "regra": {
-   "pt": "Endereços de retorno do login: só os seus, com https, e nada de curinga aberto.",
-   "en": "Login redirect addresses: only yours, with https, and no open wildcard."
+   "pt": "Endereços de retorno do login: só os seus, completos, com https e sem curinga.",
+   "en": "Login redirect addresses: only yours, written in full, with https and no wildcard."
   }
  },
  "revisao": [

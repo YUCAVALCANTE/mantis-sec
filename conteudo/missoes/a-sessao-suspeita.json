@@ -248,8 +248,8 @@
      "en": "First understand, then confirm, only then act, and finally make sure nothing beyond what's needed stopped."
     },
     "fbOk": {
-     "pt": "Sinais, hipóteses, verificação, contenção limitada, evidência guardada, serviço conferido.",
-     "en": "Signs, hypotheses, verification, limited containment, evidence saved, service checked."
+     "pt": "Sinais, hipóteses, verificação, contenção limitada, evidência guardada, serviço conferido. Se der, copie os dados da sessão no mesmo momento em que a encerra: parte deles some com ela.",
+     "en": "Signs, hypotheses, verification, limited containment, evidence saved, service checked. If you can, copy the session data at the very moment you end it: some of it disappears with the session."
     }
    },
    "resposta": {

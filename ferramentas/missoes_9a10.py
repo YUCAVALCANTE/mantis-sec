@@ -66,7 +66,7 @@ sessao = {
                                   item("hipoteses", "Listar hipóteses: viagem, celular novo, senha vazada", "List hypotheses: travel, new phone, leaked password")],
                         "ordem": ["sinais", "hipoteses", "verificar", "conter", "preservar", "continuidade"],
                         "dica": P("Primeiro entender, depois confirmar, só então agir, e por fim garantir que nada além do necessário parou.", "First understand, then confirm, only then act, and finally make sure nothing beyond what's needed stopped."),
-                        "fbOk": P("Sinais, hipóteses, verificação, contenção limitada, evidência guardada, serviço conferido.", "Signs, hypotheses, verification, limited containment, evidence saved, service checked.")},
+                        "fbOk": P("Sinais, hipóteses, verificação, contenção limitada, evidência guardada, serviço conferido. Se der, copie os dados da sessão no mesmo momento em que a encerra: parte deles some com ela.", "Signs, hypotheses, verification, limited containment, evidence saved, service checked. If you can, copy the session data at the very moment you end it: some of it disappears with the session.")},
             "resposta": {"tipo": "meta"},
             "pistas": [P("Agir antes de entender e confirmar arrisca punir a pessoa certa pelo motivo errado.", "Acting before understanding and confirming risks punishing the right person for the wrong reason."),
                        P("A contenção vem depois da verificação; o serviço é conferido no fim.", "Containment comes after verification; the service is checked at the end."),
