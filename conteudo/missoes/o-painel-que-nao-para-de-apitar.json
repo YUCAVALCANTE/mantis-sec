@@ -390,8 +390,8 @@
      "en": "While the old key works, anyone can use it. What comes first?"
     },
     "fbOk": {
-     "pt": "Girar, trocar, investigar, prevenir.",
-     "en": "Rotate, replace, investigate, prevent."
+     "pt": "Girar, trocar, investigar, prevenir. Se o serviço aceitar duas chaves ao mesmo tempo, gere a nova, ponha no servidor e revogue a antiga logo em seguida, em minutos. Se outra pessoa já está usando a chave, revogue na hora e aceite a parada.",
+     "en": "Rotate, replace, investigate, prevent. If the service accepts two keys at once, generate the new one, put it on the server and revoke the old one right after, within minutes. If someone else is already using the key, revoke it immediately and accept the downtime."
     }
    },
    "resposta": {

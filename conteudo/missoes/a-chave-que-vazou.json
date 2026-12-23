@@ -130,8 +130,8 @@
     }
    ],
    "conclusao": {
-    "pt": "Girar torna o vazamento inofensivo. Apagar sem girar só esconde o problema de quem não procura.",
-    "en": "Rotating makes the leak harmless. Deleting without rotating only hides the problem from those not looking."
+    "pt": "Girar torna o vazamento inofensivo. Apagar sem girar só esconde o problema de quem não procura. Para o site não cair no intervalo, revogue a antiga assim que a nova estiver no servidor; se ela já está sendo usada por outra pessoa, revogue antes de tudo.",
+    "en": "Rotating makes the leak harmless. Deleting without rotating only hides the problem from those not looking. To keep the site up in between, revoke the old key as soon as the new one is on the server; if someone else is already using it, revoke it before anything else."
    }
   },
   "confira": {
@@ -421,8 +421,8 @@
      "en": "Whatever makes the leaked key useless comes before everything."
     },
     "fbOk": {
-     "pt": "Girar, trocar, investigar, limpar e prevenir.",
-     "en": "Rotate, swap, investigate, clean up and prevent."
+     "pt": "Girar, trocar, investigar, limpar e prevenir. Se o serviço aceitar duas chaves ao mesmo tempo, gere a nova, ponha no servidor e revogue a antiga logo em seguida, em minutos. Se outra pessoa já está usando a chave, revogue na hora e aceite a parada.",
+     "en": "Rotate, swap, investigate, clean up and prevent. If the service accepts two keys at once, generate the new one, put it on the server and revoke the old one right after, within minutes. If someone else is already using the key, revoke it immediately and accept the downtime."
     }
    },
    "resposta": {

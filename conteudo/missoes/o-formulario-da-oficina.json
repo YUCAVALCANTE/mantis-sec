@@ -10,7 +10,7 @@
   "slug": "minimizacao-de-dados-lgpd",
   "titulo": {
    "pt": "Minimização de dados e LGPD na prática: pedir só o necessário (aula grátis)",
-   "en": "Data minimisation in practice: ask only for what's needed (free lesson)"
+   "en": "Data minimisation and Brazil's LGPD in practice: ask only for what's needed (free lesson)"
   },
   "descricao": {
    "pt": "Aprenda a redesenhar um formulário pedindo só os dados necessários para a finalidade, a definir por quanto tempo guardá-los e quem pode acessá-los.",
@@ -30,6 +30,10 @@
    {
     "pt": "Junto com ela vêm duas perguntas: **por quanto tempo** guardar (retenção) e **quem pode ver** (acesso). Dados **sensíveis**, como saúde, religião e origem, pedem cuidado redobrado e só entram se a finalidade exigir.",
     "en": "Along with it come two questions: **how long** to keep it (retention) and **who can see it** (access). **Sensitive** data, such as health, religion and origin, needs extra care and only goes in if the purpose requires it."
+   },
+   {
+    "pt": "No Brasil isso é lei. A **LGPD** chama a minimização de princípio da **necessidade** (art. 6º, III): tratar só o mínimo necessário para a finalidade. Dado de criança e adolescente tem que ser tratado no **melhor interesse** deles e tem regras próprias (art. 14), entre elas a do consentimento de um dos pais ou do responsável no caso de crianças.",
+    "en": "In Brazil this is the law. The **LGPD** (the Brazilian data protection act) calls minimisation the principle of **necessity** (art. 6, III): process only the minimum needed for the purpose. Data about children and teenagers must be handled in their **best interest** and has its own rules (art. 14), including consent from a parent or guardian in the case of children."
    }
   ],
   "termos": [

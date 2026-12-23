@@ -240,8 +240,8 @@
       },
       "certa": "texto",
       "fb": {
-       "pt": "O recado foi escapado antes de entrar: os símbolos viram texto.",
-       "en": "The message was escaped before going in: the symbols become text."
+       "pt": "O recado foi escapado antes de entrar: os símbolos viram texto. Isso vale para texto entre etiquetas. Em links, atributos e scripts, a regra é outra.",
+       "en": "The message was escaped before going in: the symbols become text. This holds for text between tags. In links, attributes and scripts, the rule is different."
       }
      },
      {
