@@ -28,10 +28,32 @@ let problemas = 0, modoAtual = '';
 async function auditar(p, nome) {
   await p.waitForTimeout(300);
   await p.addScriptTag({ content: AXE });
-  const v = await p.evaluate(async tags => (await axe.run(document, { runOnly: { type: 'tag', values: tags } })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`), TAGS);
+  const v = await p.evaluate(async tags => {
+    // Durante a leitura do axe, topo e botão presos voltam ao fluxo: ele mede o alvo parado, sem a sobreposição da rolagem (coberta pelo teste de foco abaixo)
+    const presas = [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).position === 'sticky');
+    presas.forEach(e => { e.style.position = 'static'; });
+    const r = await axe.run(document, { runOnly: { type: 'tag', values: tags } });
+    presas.forEach(e => { e.style.position = ''; });
+    return r.violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`);
+  }, TAGS);
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select,[role=button],[role=tab]')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.width < 24 || r.height < 24) && !e.closest('p, li, td, dd, figcaption') && !(e.tagName === 'INPUT' && e.closest('label')); }).map(e => (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  // Foco à vista (WCAG 2.4.11): o que recebe foco não pode ficar atrás do topo nem do botão preso embaixo.
+  const cobertos = await p.evaluate(() => {
+    const presas = [...document.querySelectorAll('body *')].filter(e => ['sticky', 'fixed'].includes(getComputedStyle(e).position) && getComputedStyle(e).pointerEvents !== 'none' && e.getBoundingClientRect().height > 0);
+    const antes = document.activeElement, y = scrollY, out = [];
+    document.documentElement.style.scrollBehavior = 'auto';
+    for (const e of document.querySelectorAll('main a[href], main button, main input, main select, main textarea, main summary, main [tabindex="0"]')) {
+      if (e.disabled || !e.getClientRects().length) continue;
+      e.focus();
+      if (document.activeElement !== e) continue;
+      const q = e.getBoundingClientRect(), m = q.top + q.height / 2, x = q.left + q.width / 2;
+      if (presas.some(b => { const k = b.getBoundingClientRect(); return !b.contains(e) && !e.contains(b) && m > k.top && m < k.bottom && x > k.left && x < k.right; })) out.push((e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 30));
+    }
+    antes?.focus?.({ preventScroll: true }); scrollTo(0, y); document.documentElement.style.scrollBehavior = '';
+    return out;
+  });
+  const erros = [...v, ...cobertos.map(x => `foco coberto: ${x}`), ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
   if (process.env.PRINTS) await p.screenshot({ path: `${process.env.PRINTS}/${modoAtual}-${nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}.png`, fullPage: true });
@@ -71,7 +93,7 @@ const abrir = async (p, rota, sel) => { await p.goto(`${BASE}?t=${Date.now()}${r
 
 const b = await chromium.launch();
 const MODOS = [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]];
-for (const [modo, opts] of MODOS) {
+for (const [modo, opts] of MODOS.filter(m => !process.env.MODO || m[0] === process.env.MODO)) {
   console.log(`\n== ${modo}`); modoAtual = modo.replace(/\s+/g, '');
   const ctx = await b.newContext({ ...opts, locale: 'pt-BR', bypassCSP: true });
   // sem rede de terceiros (Supabase, contador): como quem joga sem conta
@@ -145,7 +167,7 @@ for (const [modo, opts] of MODOS) {
   await ctx.close();
 }
 
-// Movimento reduzido: o Mantis, a chuva e as janelas da cidade ficam parados
+// Movimento reduzido: o Mantis e a chuva da cidade ficam parados
 const rm = await (await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR', reducedMotion: 'reduce' })).newPage();
 await rm.goto(BASE); await rm.waitForSelector('.cena-reserva .m-corpo');
 const anima = await rm.evaluate(() => [...document.querySelectorAll('.cena-reserva *, .missao-link *')].filter(e => { const s = getComputedStyle(e); return s.animationName !== 'none' && s.animationPlayState !== 'paused' && parseFloat(s.animationDuration) > 0.02; }).length);

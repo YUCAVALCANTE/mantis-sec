@@ -3,7 +3,9 @@
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
-export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
+const CIDADE = new URL('../../img/cidade/', import.meta.url).href;
+
+export function abrirFoco(raiz, { trilha, contador, fechar = '#/', distrito = null }) {
   document.body.classList.add('em-foco');
   const barra = h('div', { class: 'foco-barra-int' });
   const corpo = h('div', { class: 'foco-corpo' });
@@ -17,6 +19,8 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
       cont),
     h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
     h('div', { class: 'foco-conteudo' }, corpo),
+    // a rua do distrito fecha a tela (ilustração, depois do conteúdo: não cobre nada)
+    h('div', { class: 'foco-rua', 'aria-hidden': 'true' }, distrito ? h('img', { src: `${CIDADE}distrito-${distrito}.webp`, alt: '', width: 598, height: 780, draggable: 'false' }) : null),
     h('footer', { class: 'foco-rodape' }, rodape)));
   const caixaBarra = barra.parentElement;
   return {
