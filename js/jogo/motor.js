@@ -103,7 +103,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const termos = L0.termos || [];
   const passos = [{ tipo: 'ideia' }, ...termos.map((tm, k) => ({ tipo: 'termo', tm, k })), { tipo: 'exemplo' }, { tipo: 'confira' }];
   const total = totalJornadaMissao(def);
-  const f = abrirFoco(raiz, { trilha, contador });
+  const f = abrirFoco(raiz, { trilha, contador, distrito: mundo.numero });
   const sair = () => { E.marcarLicao(id); aoComecar(); };
   ev('licao_inicio', { licao: id, detalhe: 'licao' });
 
@@ -163,7 +163,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
   ev('licao_inicio', { licao: id, detalhe: retomou ? 'retomou' : '' });
 
   const { trilha, contador, mundo } = cabecalhoFoco(C, id);
-  const f = abrirFoco(raiz, { trilha, contador });
+  const f = abrirFoco(raiz, { trilha, contador, distrito: mundo.numero });
   const base = passosLicao(def), totalGeral = totalJornadaMissao(def);
   const caderno = h('details', { class: 'caderno caderno-foco' },
     h('summary', {}, t('caderno')), h('p', { class: 'painel-ajuda' }, t('cadernoTx')),

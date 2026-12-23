@@ -14,6 +14,13 @@ export function h(tag, attrs = {}, ...filhos) {
   return el;
 }
 
+// Ícones em traço (no lugar de emoji, que muda de cara em cada aparelho)
+const ICONES = {
+  visto: 'M5 12.5l4.5 4.5L19 7', cadeado: 'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13zM12 14.5v2.5', seguir: 'M8 5.5l10.5 6.5L8 18.5z',
+  chama: 'M12 3c1 4 5.5 6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.500 1.500-3.800 2.300-5.500 1 .8 1.600 1.700 1.700 2.900C12 9.500 12.500 6 12 3z',
+};
+export const icone = nome => s('svg', { viewBox: '0 0 24 24', class: `icone icone-${nome}`, 'aria-hidden': 'true', focusable: 'false', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s('path', { d: ICONES[nome] }));
+
 // Elementos SVG (h() cria HTML)
 const NS = 'http://www.w3.org/2000/svg';
 export function s(tag, attrs = {}, ...filhos) {

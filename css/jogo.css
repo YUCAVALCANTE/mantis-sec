@@ -116,7 +116,7 @@ main:focus, [tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus, 
 /* ---------- personagens e falas ---------- */
 .retrato { width: 48px; height: 48px; flex: none; }
 .fala { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; margin: 14px 0 18px; }
-.fala .retrato { width: 64px; height: 64px; }
+.fala .retrato { width: 80px; height: 80px; }
 .fala-balao { position: relative; background: var(--painel); border: 1px solid var(--linha-forte); border-left: 3px solid var(--verde-txt); padding: 14px 18px; clip-path: var(--chanfro-p); }
 .fala-balao p:last-child { margin-bottom: 0; }
 .fala-quem { font: 600 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--verde-txt); margin: 0 0 .4em; }
@@ -330,13 +330,6 @@ tr.sensivel th[scope="row"] { color: var(--creme); }
 .cena-reserva figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 3; font: 600 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--creme); background: rgba(15, 19, 23, .78); padding: 6px 10px; border: 1px solid var(--linha-forte); }
 .cena-reserva figcaption b { color: var(--verde-txt); }
 .cena-cidade { position: absolute; inset: 0; }
-.cidade-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cidade-svg .janelas rect { opacity: .25; animation: janela 9s ease-in-out infinite; }
-@keyframes janela { 0%, 100% { opacity: .15; } 50% { opacity: calc(.35 + .4 * var(--brilho)); } }
-.cidade-svg .farol { animation: farol 4s ease-in-out infinite; }
-@keyframes farol { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
-.cidade-svg .letreiro { opacity: .8; filter: drop-shadow(0 0 calc(4px * var(--brilho)) #6FD3D5); }
-.cidade-svg .cabo { filter: drop-shadow(0 0 calc(3px * var(--brilho)) #9BD15A); }
 .cena-cidade .chuva { position: absolute; inset: -40% 0 0 0; pointer-events: none;
   background-image: repeating-linear-gradient(105deg, transparent 0 22px, rgba(185, 166, 230, .07) 22px 23px, transparent 23px 61px),
                     repeating-linear-gradient(105deg, transparent 0 37px, rgba(111, 211, 213, .05) 37px 38px, transparent 38px 89px);
@@ -386,20 +379,12 @@ tr.sensivel th[scope="row"] { color: var(--creme); }
 .ato-sub { color: var(--suave); font: 500 1rem var(--fonte); }
 .ato-lugar { margin: 0; font: 600 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--violeta-txt); }
 .ato-conta { color: var(--suave); }
-.mundos-trilha { position: relative; padding-left: 34px; }
-.trilha-circuito { position: absolute; left: 6px; top: 0; bottom: 0; width: 20px; height: 100%; color: rgba(155, 209, 90, .45); }
 .mundos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .mundo { position: relative; padding: 18px 20px; clip-path: var(--chanfro); }
-.mundo::before { content: ""; position: absolute; left: -29px; top: 28px; width: 12px; height: 12px; background: var(--noite); border: 2px solid var(--verde-txt); transform: rotate(45deg); }
 .mundo-atual { border-color: rgba(155, 209, 90, .7); box-shadow: inset 0 0 0 1px rgba(155, 209, 90, .35); }
 .mundo-completo { border-color: rgba(111, 211, 213, .55); }
 .mundo-cab { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; position: relative; }
 .mundo-cab h3 { margin: 0; font-size: 1.25rem; }
-.mundo-num { position: relative; flex: none; width: 54px; height: 54px; display: grid; place-items: center; color: var(--verde-txt); background: #10151A; border: 1.5px solid currentColor; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.mundo-num.completo { color: var(--ciano-txt); background: var(--ciano-fundo); }
-.mundo-glifo { width: 28px; height: 28px; }
-.mundo-n-txt { position: absolute; bottom: 4px; font: 700 .62rem var(--mono); color: var(--suave); }
-.mundo-num .aqui { position: absolute; inset: 0; border: 2px solid var(--verde-txt); animation: aqui 1.8s ease-out infinite; clip-path: inherit; }
 @keyframes aqui { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
 .visto { position: absolute; right: 0; top: -6px; font: 700 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--noite); background: var(--ciano-txt); padding: 2px 8px; }
 .mundo-tema { margin: 2px 0 0; color: var(--suave); font-size: .93rem; }
@@ -417,10 +402,8 @@ a.missao-link:hover { border-color: var(--verde-txt); color: var(--creme); }
 .missao-link.atual { border-color: var(--verde-txt); box-shadow: 0 0 calc(16px * var(--brilho)) rgba(155, 209, 90, .25); }
 .missao-link.atual .no-icone { background: var(--verde-txt); color: var(--noite); border-color: var(--verde-txt); animation: pulso-no 2.2s ease-in-out infinite; }
 @keyframes pulso-no { 0%, 100% { box-shadow: 0 0 0 0 rgba(155, 209, 90, .5); } 50% { box-shadow: 0 0 0 7px rgba(155, 209, 90, 0); } }
-.missao-link.travada { opacity: .6; }
+.missao-link.travada { opacity: .85; }
 .mundo-futuro { background: transparent; border: 1px dashed var(--linha-forte); }
-.mundo-futuro .mundo-num { color: var(--suave); border-style: dashed; }
-.mundo-futuro::before { border-color: var(--suave); }
 .em-breve { margin: 4px 0 0; font: 600 .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
 
 /* conquistas: insígnias hexagonais */
@@ -597,14 +580,11 @@ details[open] > summary::before { transform: rotate(90deg); }
   .bancada-corpo { padding: 10px; }
   .certificado { padding: 28px 18px; }
   .fala { grid-template-columns: 48px 1fr; }
-  .fala .retrato { width: 48px; height: 48px; }
+  .fala .retrato { width: 60px; height: 60px; }
   .ct-painel { grid-template-columns: 1fr; }
   .resultado-com-ave, .resultado-diag { grid-template-columns: 1fr; }
   .resultado-ave, .resultado-diag .mantis-medio { justify-self: center; }
   .mundos { grid-template-columns: 1fr; }
-  .mundos-trilha { padding-left: 26px; }
-  .mundo::before { left: -23px; }
-  .trilha-circuito { left: 2px; }
 }
 @media (max-width: 640px) {
   .foco-topo { gap: 10px; padding: 8px 14px; }
@@ -634,23 +614,12 @@ details[open] > summary::before { transform: rotate(90deg); }
    da cidade com um console de defesa, e o relatório vira um registro de terminal ao longo de um traço.
    ===================================================================================================== */
 
-/* silhuetas da cidade (desenho próprio, só retângulos e antenas) */
-:root {
-  --skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='%2390A0B0' d='M0 120V78h26V60h18v18h14V44h30v76h8V70h22V30h8V18h4v12h8v90h12V64h34v56h10V52h16V36h22v84h10V74h28v46h8V58h12V26h6V10h3v16h6v94h14V66h26v54h10V48h34v72h8V82h22V56h16v64h12V40h28v80h10V70h20v50h14V60h24v60h10V50h18V30h4V16h3v14h5v90h16V76h30v44z'/%3E%3C/svg%3E");
-}
 
 /* ---------- mapa: atos como bairros, mundos como linhas de circuito ---------- */
 .ato { padding: 6px 0 46px; isolation: isolate; }
-.ato::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1; pointer-events: none;
-  background: var(--skyline) bottom / 100% 100% no-repeat; opacity: .07; }
-.ato:nth-of-type(2n)::after { transform: scaleX(-1); }
 .mundos { gap: 26px 34px; }
 .mundo, .mundo-futuro { background: none; border: 0; clip-path: none; padding: 4px 0 0; box-shadow: none; }
-.mundo::before { top: 22px; }
 .mundo-cab { margin-bottom: 4px; }
-.mundo-num { width: 58px; height: 58px; background: #10151A; box-shadow: none; }
-.mundo-atual .mundo-num { filter: drop-shadow(0 0 calc(10px * var(--brilho)) rgba(155, 209, 90, .55)); }
-.mundo-completo .mundo-num { filter: drop-shadow(0 0 calc(8px * var(--brilho)) rgba(111, 211, 213, .45)); }
 .visto { position: static; display: inline-block; margin-left: 8px; vertical-align: middle; clip-path: var(--chanfro-p); }
 /* a linha do mundo: sai do hexágono e passa por cada missão como uma estação */
 .trilha-missoes { position: relative; gap: 2px; margin: 0 0 0 28px; padding: 6px 0 4px 0; }
@@ -667,7 +636,6 @@ a.missao-link:hover { border: 0; }
 .missao-link.atual .no-texto::after { content: "◂ você está aqui"; font: 600 .7rem var(--mono); letter-spacing: .08em; color: var(--verde-txt); }
 html[lang="en"] .missao-link.atual .no-texto::after { content: "◂ you are here"; }
 .mundo-futuro { opacity: .72; }
-.mundo-futuro .mundo-cab::after { content: ""; position: absolute; left: 28px; top: 62px; width: 2px; height: 22px; background: repeating-linear-gradient(var(--suave) 0 3px, transparent 3px 7px); opacity: .6; }
 .mundo-futuro .em-breve { margin-top: 2px; }
 
 /* conquistas: insígnias soltas numa vitrine, sem caixa */
@@ -677,8 +645,6 @@ html[lang="en"] .missao-link.atual .no-texto::after { content: "◂ you are here
 .conq.ganha .selo-svg { filter: drop-shadow(0 0 calc(8px * var(--brilho)) rgba(155, 209, 90, .45)); }
 
 /* ---------- missão e lição: a rua da cidade ao fundo, console de defesa à frente ---------- */
-body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; z-index: -1; pointer-events: none;
-  background: var(--skyline) bottom / 100% 100% no-repeat; opacity: .06; }
 .bancada-area { background: none; border: 0; clip-path: none; padding: 0; }
 .abertura { border-left: 0; padding: 0 0 0 26px; position: relative; font-style: normal; }
 .abertura::before { content: "//"; position: absolute; left: 0; top: 0; font: 600 1rem var(--mono); color: var(--violeta-txt); }
@@ -772,8 +738,6 @@ html[lang="en"] .bancada-corpo::after { content: "DEFENCE CONSOLE"; }
 .missao-link.atual .no-texto { border-radius: 8px; }
 .visto { border-radius: 999px; }
 .diario-mundo > h2 { border-radius: 999px; padding-left: 16px; }
-.mundo-num, .ciclo-lista li::before { clip-path: none; border-radius: 14px; }
-.mundo-atual .mundo-num { box-shadow: 0 0 calc(18px * var(--brilho)) rgba(155, 209, 90, .5); }
 .foco-rodape-int .btn { min-width: 200px; }
 .etapa-rotulo::before, .sobre::before { content: "// "; color: var(--violeta-txt); }
 
@@ -788,7 +752,6 @@ html[lang="en"] .bancada-corpo::after { content: "DEFENCE CONSOLE"; }
 .revisao-cartao { border-left-width: 1px; border-color: rgba(111, 211, 213, .35); }
 .jornada-mapa > h2::before, .conquistas h2::before { content: "// "; color: var(--verde-txt); font-family: var(--mono); font-size: .7em; vertical-align: middle; }
 .rodape-dica { border-radius: 999px; border-style: solid; border-color: rgba(155, 209, 90, .25); color: var(--suave); }
-.ato::after { opacity: .05; }
 .foco-topo { background: rgba(16, 21, 26, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .foco-rodape { background: rgba(16, 21, 26, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 @media (max-width: 640px) { .cena-reserva { min-height: 320px; } .cena-mantis { width: 44%; bottom: 22%; } }
@@ -825,3 +788,39 @@ html[lang="en"] .bancada-corpo::after { content: "DEFENCE CONSOLE"; }
 .proj-pergunta .pergunta-final { font-size: 1.05rem; }
 .cartao.dossie { border-left: 3px solid var(--ambar); }
 .cartao.dossie li { margin-bottom: 6px; }
+
+/* =====================================================================================================
+   A cidade pintada com luz (ferramentas/arte/neon.js): a rua na abertura, um prédio por distrito e a rua no fim das missões.
+   ===================================================================================================== */
+.icone { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em; flex: none; }
+.btn .icone, .em-breve .icone { margin-right: .4em; } .voltar-cf { gap: .4em; } .icone-seguir { fill: currentColor; } .sequencia .icone { color: var(--ambar); margin-right: .3em; }
+.cena-reserva { background: #10131F; }
+.cena-cidade .rua { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.cena-mantis::before { border: 0; background: radial-gradient(closest-side, rgba(10, 13, 22, .78), rgba(10, 13, 22, .45) 55%, transparent); width: 170%; }
+.cena-mantis::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -13%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(155, 232, 79, .5), transparent); z-index: -1; }
+.ato { margin: 0 0 20px; padding: 34px 0 30px; }
+.ato + .ato { border-top: 0; }
+.ato::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: 40px; height: 460px; pointer-events: none;
+  background: url("../img/cidade/horizonte.webp") 50% 100% / auto 240px repeat-x; opacity: .5; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.ato:nth-of-type(2n)::before { background-position: 20% 100%; }
+.jornada-mapa { overflow-x: clip; }
+.mundos { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 18px; }
+.mundo { flex: 0 1 264px; min-width: 0; }
+.predio img { display: block; width: calc(100% + 24px); height: auto; margin: 0 -12px -34px; transition: filter .5s; }
+.mundo-apagado .predio img, .mundo-futuro .predio img { filter: brightness(.86) saturate(.85); }
+.mundo-atual .predio { filter: drop-shadow(0 0 calc(22px * var(--brilho)) rgba(155, 209, 90, .35)); }
+.mundo-cab { display: block; position: relative; margin-bottom: 6px; }
+.mundo-cab h3 { font-size: 1.4rem; }
+.mundo-n { font: 600 .8rem var(--mono); color: var(--verde-txt); margin-right: 10px; vertical-align: .25em; }
+.visto { position: absolute; right: 0; top: 4px; margin: 0; }
+.trilha-missoes { margin-left: 16px; }
+@media (min-width: 961px) {
+  .ato-0, .ato-3 { display: grid; grid-template-columns: minmax(0, 440px) auto; justify-content: center; gap: 50px; align-items: center; }
+  .ato-0 { margin-top: -90px; } .feitos { white-space: nowrap; } .ato-0 .ato-tit, .ato-3 .ato-tit { font-size: 2.1rem; line-height: 1.15; } .ato-0 .ato-tit .sobre, .ato-3 .ato-tit .sobre { display: block; margin-bottom: 4px; } .ato-0 .ato-ponto, .ato-3 .ato-ponto { display: none; } .ato-0 .ato-sub, .ato-3 .ato-sub { display: block; margin-top: 4px; font-size: 1.1rem; } .ato-0 .ato-cab, .ato-3 .ato-cab { grid-template-columns: 110px 1fr; } .ato-0 .vinheta, .ato-3 .vinheta { width: 110px; height: 104px; } .ato-0 .mundos, .ato-3 .mundos { flex-wrap: nowrap; } .ato-0 .mundo { flex-basis: 330px; width: 330px; } .ato-3 .mundo { flex-basis: 300px; width: 300px; }
+}
+html:has(body.em-foco) { scroll-padding: 92px 0 128px; } /* o foco nunca para atrás do topo nem do botão preso embaixo (WCAG 2.4.11) */
+.foco { min-height: 100vh; display: flex; flex-direction: column; }
+.foco-conteudo { width: 100%; }
+.foco-rua { position: relative; margin-top: auto; height: 312px; overflow: hidden; pointer-events: none; background: linear-gradient(#465068, #465068) 0 240px / 100% 2px no-repeat, linear-gradient(180deg, rgba(9, 12, 18, 0) 240px, #0B0F17 241px, #0B0F17), url("../img/cidade/horizonte.webp") 50% 80px / auto 160px repeat-x; }
+.foco-rua img { position: absolute; width: 230px; height: auto; top: 0; right: max(24px, calc(50% - 440px)); }
+@media (max-width: 640px) { .ato { padding: 14px 0; } .mundos { gap: 34px; } .ato-ponto { display: none; } .ato-sub { display: block; } .mundo { flex-basis: 100%; display: grid; grid-template-columns: 44% minmax(0, 1fr); column-gap: 8px; align-items: start; } .mundo > .predio { grid-row: 1 / 3; } .predio img { width: calc(100% + 6px); max-width: none; margin: 0; } .visto { position: static; justify-self: start; } .trilha-missoes { margin-left: 14px; } .missao-link { padding-right: 0; gap: 4px; } .missao-link .no-texto { padding: 4px 6px; } .ato::before { top: 120px; } .foco-rua img { right: 50%; transform: translateX(50%); } }
