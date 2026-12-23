@@ -131,8 +131,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "A senha guardada no banco",
-      "en": "The password stored in the database"
+      "pt": "A senha guardada no banco, para o login conferir",
+      "en": "The password stored in the database, for sign-in"
      },
      "ok": false,
      "fb": {
@@ -246,8 +246,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Cifradas com uma chave mais longa",
-       "en": "Encrypted with a longer key"
+       "pt": "Cifradas com uma chave longa, guardada no servidor",
+       "en": "Encrypted with a long key kept on the server itself"
       },
       "ok": false,
       "fb": {
@@ -338,8 +338,8 @@
     },
     {
      "texto": {
-      "pt": "Instalar e rodar o antivírus depois",
-      "en": "Install and run antivirus afterwards"
+      "pt": "Instalar e rodar o antivírus logo depois, por garantia",
+      "en": "Install it and run the antivirus right afterwards, to be safe"
      },
      "ok": false,
      "fb": {
@@ -391,8 +391,8 @@
      },
      {
       "texto": {
-       "pt": "Guardados no servidor do site",
-       "en": "Stored on the site's server"
+       "pt": "Guardados no servidor do site, dentro do banco de dados",
+       "en": "Stored on the site's server, inside the database, for good"
       },
       "ok": false,
       "fb": {

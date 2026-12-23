@@ -142,8 +142,8 @@
     },
     {
      "texto": {
-      "pt": "Esconder o mural de quem não está logado",
-      "en": "Hide the board from people not signed in"
+      "pt": "Esconder o mural de quem não está logado no portal",
+      "en": "Hide the board from people who aren't signed in there"
      },
      "ok": false,
      "fb": {
@@ -174,8 +174,8 @@
       "en": "Yes: the symbols become text before going in"
      },
      {
-      "pt": "Não: qualquer innerHTML é perigoso",
-      "en": "No: any innerHTML is dangerous"
+      "pt": "Não: qualquer innerHTML é perigoso, até com texto fixo",
+      "en": "No: any innerHTML is dangerous, even with fixed text in it"
      }
     ],
     "certa": 0,
@@ -388,8 +388,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Colar o comentário com innerHTML para o negrito funcionar",
-      "en": "Paste the comment with innerHTML so bold works"
+      "pt": "Colar o comentário com innerHTML para o negrito funcionar, e apagar à mão os comentários estranhos assim que alguém avisar",
+      "en": "Paste the comment with innerHTML so bold works, and delete odd comments by hand as soon as somebody reports them to the school"
      },
      "ok": false,
      "fb": {
@@ -463,8 +463,8 @@
      },
      {
       "texto": {
-       "pt": "Seguro: está dentro de um <li>",
-       "en": "Safe: it's inside an <li>"
+       "pt": "Seguro: está dentro de um <li>, que só mostra texto",
+       "en": "Safe: it's inside an <li>, which can only show text"
       },
       "ok": false,
       "fb": {

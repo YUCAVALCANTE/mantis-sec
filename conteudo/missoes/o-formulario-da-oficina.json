@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Normal: quanto mais dados, melhor",
-      "en": "Normal: the more data, the better"
+      "pt": "Normal: quanto mais dados, melhor o evento",
+      "en": "Normal: the more data, the better the event will be"
      },
      "ok": false,
      "fb": {
@@ -159,8 +159,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, todo dado sensível sai",
-      "en": "Yes, all sensitive data goes"
+      "pt": "Sim: todo dado sensível sai, seja qual for o motivo",
+      "en": "Yes: all sensitive data goes, whatever the reason for it may be"
      },
      {
       "pt": "Não, aqui a finalidade exige, com acesso restrito",
@@ -395,8 +395,8 @@
      },
      {
       "texto": {
-       "pt": "Apagar tudo em junho, inclusive o que comprova o certificado",
-       "en": "Delete everything in June, including what backs the certificate"
+       "pt": "Apagar tudo em junho, inclusive o que comprova o certificado; quem precisar da segunda via faz a oficina de novo no ano seguinte e recebe outra",
+       "en": "Delete everything in June, including what backs the certificate; whoever needs a copy takes the workshop again the following year and gets a new one"
       },
       "ok": false,
       "fb": {
@@ -443,8 +443,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Aceitar tudo: é só uma lanterna",
-      "en": "Accept everything: it's just a flashlight"
+      "pt": "Aceitar tudo: é só uma lanterna, e um aplicativo da loja oficial nunca pede mais do que precisa",
+      "en": "Accept everything: it's just a flashlight, and an app from the official store never asks for more than it needs"
      },
      "ok": false,
      "fb": {
@@ -518,8 +518,8 @@
      },
      {
       "texto": {
-       "pt": "Nunca, em nenhuma situação",
-       "en": "Never, under any circumstances"
+       "pt": "Nunca, em nenhuma situação: dado de saúde não pode ser pedido por escola",
+       "en": "Never, under any circumstances: a school can't ask for health data at all"
       },
       "ok": false,
       "fb": {

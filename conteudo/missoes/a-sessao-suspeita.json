@@ -131,8 +131,8 @@
     },
     {
      "texto": {
-      "pt": "Formatar o quanto antes, para não espalhar",
-      "en": "Wipe it as soon as possible, so it doesn't spread"
+      "pt": "Formatar o quanto antes, para o problema não se espalhar",
+      "en": "Wipe it as soon as possible, so the problem can't spread"
      },
      "ok": false,
      "fb": {
@@ -159,8 +159,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, segurança em primeiro lugar",
-      "en": "Yes, security first"
+      "pt": "Sim, segurança em primeiro lugar, mesmo parando a escola",
+      "en": "Yes, security first, even if the whole school has to stop working"
      },
      {
       "pt": "Não, a ação deve se limitar à conta afetada",
@@ -383,8 +383,8 @@
     },
     {
      "texto": {
-      "pt": "Encerrar a sessão do Davi e trocar a senha dele na hora",
-      "en": "End Davi's session and change his password immediately"
+      "pt": "Encerrar a sessão do Davi, trocar a senha dele na hora e avisar a escola toda que a conta foi invadida",
+      "en": "End Davi's session, change his password immediately and tell the whole school that the account was broken into"
      },
      "ok": false,
      "fb": {
@@ -436,8 +436,8 @@
      },
      {
       "texto": {
-       "pt": "Tirar o sistema inteiro do ar",
-       "en": "Take the whole system down"
+       "pt": "Tirar o sistema inteiro do ar até o dia seguinte",
+       "en": "Take the whole system down until the following day"
       },
       "ok": false,
       "fb": {

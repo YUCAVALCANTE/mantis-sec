@@ -244,8 +244,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, chance alta é o que mais pesa",
-      "en": "Yes, high likelihood matters most"
+      "pt": "Sim: a chance alta é sempre o que mais pesa na conta",
+      "en": "Yes: high likelihood is always what matters most in the sum"
      },
      {
       "pt": "Não, o impacto baixo puxa o risco para baixo",

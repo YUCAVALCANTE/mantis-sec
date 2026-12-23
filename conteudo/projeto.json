@@ -206,8 +206,8 @@
      },
      {
       "texto": {
-       "pt": "Esconder o endereço do portal",
-       "en": "Hide the portal's address"
+       "pt": "Esconder o endereço do portal e mandar o link novo só para quem trabalha na escola há mais tempo",
+       "en": "Hide the portal's address and send the new link only to those who have been at the school longest"
       },
       "ok": false,
       "fb": {
@@ -242,8 +242,8 @@
      },
      {
       "texto": {
-       "pt": "Pedir para os professores não olharem as outras turmas",
-       "en": "Ask teachers not to look at other classes"
+       "pt": "Pedir para os professores não olharem as outras turmas e recolher uma assinatura de cada um",
+       "en": "Ask teachers not to look at other classes and collect a signed statement from each"
       },
       "ok": false,
       "fb": {

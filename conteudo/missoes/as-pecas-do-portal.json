@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, o navegador já barra",
-      "en": "Yes, the browser already blocks it"
+      "pt": "Sim, o navegador já barra os arquivos grandes",
+      "en": "Yes, the browser already blocks any large file"
      },
      "ok": false,
      "fb": {
@@ -159,8 +159,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, ninguém acha o link",
-      "en": "Yes, nobody finds the link"
+      "pt": "Sim: sem o link na tela, ninguém chega ao boletim",
+      "en": "Yes: with no link on the screen, nobody gets there"
      },
      {
       "pt": "Não, o pedido ainda pode ser feito à mão",
@@ -350,8 +350,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Aceitar na hora, sem olhar os testes: é correção de segurança",
-       "en": "Accept it right away, without looking at the tests: it's a security fix"
+       "pt": "Aceitar na hora, sem olhar os testes: é correção de segurança, e qualquer minuto a mais deixa o portal exposto",
+       "en": "Accept it right away, without looking at the tests: it's a security fix, and any extra minute leaves it exposed"
       },
       "ok": false,
       "fb": {
@@ -442,8 +442,8 @@
     },
     {
      "texto": {
-      "pt": "Instalar só se aparecer algum problema",
-      "en": "Install only if a problem shows up"
+      "pt": "Instalar só se aparecer algum problema, porque atualização costuma estragar celular",
+      "en": "Install only if a problem shows up, because updates usually end up breaking phones"
      },
      "ok": false,
      "fb": {
@@ -495,8 +495,8 @@
      },
      {
       "texto": {
-       "pt": "Esconder o número do endereço",
-       "en": "Hide the number from the address"
+       "pt": "Esconder o número do endereço, para o aluno não ter o que trocar",
+       "en": "Hide the number from the address, so students have nothing there to change"
       },
       "ok": false,
       "fb": {

@@ -153,8 +153,8 @@
     },
     {
      "texto": {
-      "pt": "Sim, toda chave é segredo",
-      "en": "Yes, every key is a secret"
+      "pt": "Sim: toda chave é segredo, e nenhuma pode aparecer no código do site",
+      "en": "Yes: every key is a secret, and none may appear in a website's code"
      },
      "ok": false,
      "fb": {
@@ -344,8 +344,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, o arquivo some do repositório",
-      "en": "Yes, the file disappears from the repository"
+      "pt": "Sim, o arquivo some do repositório e ninguém mais acha",
+      "en": "Yes, the file disappears from the repository and nobody can find it"
      },
      {
       "pt": "Não, a chave continua válida e no histórico",
@@ -486,8 +486,8 @@
      },
      {
       "texto": {
-       "pt": "A chave publicável é cifrada",
-       "en": "The publishable key is encrypted"
+       "pt": "A chave publicável é cifrada, então ninguém consegue usar fora do site",
+       "en": "The publishable key is encrypted, so nobody can use it outside the website"
       },
       "ok": false,
       "fb": {
@@ -556,8 +556,8 @@
     },
     {
      "texto": {
-      "pt": "Pedir para todo mundo apagar do celular",
-      "en": "Ask everyone to delete it from their phones"
+      "pt": "Pedir para todo mundo apagar do celular e confirmar no grupo que apagou",
+      "en": "Ask everyone to delete it from their phones and confirm in the group they did"
      },
      "ok": false,
      "fb": {

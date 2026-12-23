@@ -351,8 +351,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Os dois têm o mesmo risco: as duas são vulnerabilidades",
-       "en": "Both carry the same risk: both are vulnerabilities"
+       "pt": "Os dois têm o mesmo risco: as duas são vulnerabilidades, e isso basta",
+       "en": "Both carry the same risk: both are vulnerabilities, and that's all it takes"
       },
       "ok": false,
       "fb": {
@@ -421,8 +421,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "No e-mail em si: ele é o ativo mais valioso",
-      "en": "In the email itself: it's the most valuable asset"
+      "pt": "No e-mail em si: ele é o ativo mais valioso, e o mais valioso é sempre o mais fraco",
+      "en": "In the email itself: it's the most valuable asset, and that is always the weakest one"
      },
      "ok": false,
      "fb": {

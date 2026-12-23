@@ -142,8 +142,8 @@
     },
     {
      "texto": {
-      "pt": "Acostumar-se com o barulho",
-      "en": "Get used to the noise"
+      "pt": "Acostumar-se com o barulho e só levantar se ele tocar por muito tempo",
+      "en": "Get used to the noise and only get up if it goes on for a very long time"
      },
      "ok": false,
      "fb": {
@@ -456,8 +456,8 @@
     },
     {
      "texto": {
-      "pt": "Mandar os avisos para mais pessoas",
-      "en": "Send the notices to more people"
+      "pt": "Mandar os avisos para mais pessoas da família, para que pelo menos uma delas sempre olhe",
+      "en": "Send the notices to more people in the family, so that at least one of them always has a look"
      },
      "ok": false,
      "fb": {

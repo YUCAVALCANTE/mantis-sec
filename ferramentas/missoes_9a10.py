@@ -46,14 +46,14 @@ sessao = {
         },
         "confira": {"pergunta": P("Antes de formatar um computador invadido, o que vem primeiro?", "Before wiping a hacked computer, what comes first?"),
                     "opcoes": [op("Preservar os registros e o que for evidência", "Preserve the logs and anything that's evidence", True, "Isso: depois de formatar, a história do ataque some.", "Right: after wiping, the story of the attack is gone."),
-                               op("Formatar o quanto antes, para não espalhar", "Wipe it as soon as possible, so it doesn't spread", False, "Para não espalhar, isole da rede. Formatar sem guardar nada apaga as pistas.", "To stop the spread, isolate it from the network. Wiping without keeping anything erases the clues.")]},
+                               op("Formatar o quanto antes, para o problema não se espalhar", "Wipe it as soon as possible, so the problem can't spread", False, "Para não espalhar, isole da rede. Formatar sem guardar nada apaga as pistas.", "To stop the spread, isolate it from the network. Wiping without keeping anything erases the clues.")]},
     },
     "etapas": [
         {
             "quem": "mantis",
             "pergunta": [P("Monte a sequência de resposta ao alerta da conta da Lia.", "Put together the response sequence for the alert on Lia's account.")],
             "previsao": {"pergunta": P("O mais seguro seria bloquear o login de **todo mundo** até entender?", "Would it be safest to block sign-in for **everyone** until it's understood?"),
-                         "opcoes": [P("Sim, segurança em primeiro lugar", "Yes, security first"), P("Não, a ação deve se limitar à conta afetada", "No, the action should be limited to the affected account")], "certa": 1,
+                         "opcoes": [P("Sim, segurança em primeiro lugar, mesmo parando a escola", "Yes, security first, even if the whole school has to stop working"), P("Não, a ação deve se limitar à conta afetada", "No, the action should be limited to the affected account")], "certa": 1,
                          "explica": P("Bloquear 2.000 pessoas por um sinal numa conta é desproporcional: a escola para, e o problema continua igual.", "Blocking 2,000 people for a signal on one account is disproportionate: the school stops, and the problem stays the same.")},
             "bancada": {"tipo": "ordenar", "titulo": P("Roteiro de resposta", "Response playbook"),
                         "instrucao": P("Use as setas: o primeiro passo no topo.", "Use the arrows: first step on top."),
@@ -92,7 +92,7 @@ sessao = {
         "resposta": {"tipo": "escolha", "pergunta": P("Qual resposta é proporcional?", "Which response is proportional?"), "opcoes": [
             op("Bloquear todos os acessos de fora da cidade, para garantir", "Block all sign-ins from outside the city, to be safe", False, "Um sinal isolado com explicação plausível não justifica bloquear todo mundo.", "One isolated signal with a plausible explanation doesn't justify blocking everyone."),
             op("Confirmar rapidamente com o Davi pelo canal conhecido, registrar como provável falso positivo e seguir observando", "Quickly confirm with Davi through the known channel, record it as a likely false positive and keep watching", True, "Isso: verificar e registrar, sem punir quem está trabalhando.", "Right: verify and record, without punishing someone who's working."),
-            op("Encerrar a sessão do Davi e trocar a senha dele na hora", "End Davi's session and change his password immediately", False, "Sem confirmação de problema, você atrapalha o trabalho dele à toa.", "Without confirming a problem, you get in his way for nothing.")]},
+            op("Encerrar a sessão do Davi, trocar a senha dele na hora e avisar a escola toda que a conta foi invadida", "End Davi's session, change his password immediately and tell the whole school that the account was broken into", False, "Sem confirmação de problema, você atrapalha o trabalho dele à toa.", "Without confirming a problem, you get in his way for nothing.")]},
         "pistas": [P("O que já se sabe sobre a viagem do Davi?", "What's already known about Davi's trip?"),
                    P("Sinal fraco com explicação plausível pede verificação, não bloqueio.", "A weak signal with a plausible explanation calls for verification, not blocking."),
                    P("Exemplo resolvido: mensagem rápida ao Davi pelo canal conhecido → “sim, sou eu” → registro como falso positivo.", "Worked example: quick message to Davi through the known channel → “yes, it's me” → recorded as a false positive.")],
@@ -101,7 +101,7 @@ sessao = {
     "revisao": [{"quem": "mantis", "pergunta": P("Uma conta mostra uma sessão suspeita confirmada. A contenção certa é…", "An account shows a confirmed suspicious session. The right containment is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Encerrar aquela sessão e trocar a senha da conta", "End that session and change the account's password", True, "Isso: limitada ao que foi afetado.", "Right: limited to what was affected."),
-                     op("Tirar o sistema inteiro do ar", "Take the whole system down", False, "Desproporcional: todo mundo para por causa de uma sessão.", "Disproportionate: everyone stops because of one session.")]}}],
+                     op("Tirar o sistema inteiro do ar até o dia seguinte", "Take the whole system down until the following day", False, "Desproporcional: todo mundo para por causa de uma sessão.", "Disproportionate: everyone stops because of one session.")]}}],
     "diario": P("Incidente: identificar, conter, erradicar, recuperar, aprender. A ação é proporcional (só o afetado), a evidência é guardada antes da limpeza e ninguém é culpado sem prova. Falso positivo provável se verifica e se registra.",
                 "Incident: identify, contain, eradicate, recover, learn. The action is proportional (only what's affected), evidence is kept before clean-up and nobody is blamed without proof. A likely false positive gets verified and recorded."),
 }
@@ -150,7 +150,7 @@ recuperar = {
             "conclusao": P("Restaurar sem erradicar é convidar o problema de volta.", "Restoring without eradicating is inviting the problem back."),
         },
         "confira": {"pergunta": P("O backup da wiki nunca foi restaurado num teste. Ele é confiável?", "The wiki backup has never been restored in a test. Is it reliable?"),
-                    "opcoes": [op("Sim, o sistema diz que o backup terminou", "Yes, the system says the backup finished", False, "“Terminou” não garante que dá para restaurar. Só o teste mostra.", "“Finished” doesn't guarantee it can be restored. Only a test shows that."),
+                    "opcoes": [op("Sim: o sistema avisa toda noite que o backup terminou bem", "Yes: every night the system says the backup finished well", False, "“Terminou” não garante que dá para restaurar. Só o teste mostra.", "“Finished” doesn't guarantee it can be restored. Only a test shows that."),
                                op("Não dá para saber até testar a restauração", "There's no knowing until the restore is tested", True, "Isso: backup não testado é esperança, não plano.", "Right: an untested backup is hope, not a plan.")]},
     },
     "etapas": [
@@ -194,7 +194,7 @@ recuperar = {
             "resposta": {"tipo": "escolha", "pergunta": P("Qual critério mostra que a recuperação terminou?", "Which criterion shows recovery is done?"), "opcoes": [
                 op("A página abre", "The page loads", False, "Abrir não garante que os dados estão certos nem que a porta foi fechada.", "Loading doesn't guarantee the data is right or that the door was closed."),
                 op("A causa foi removida, os arquivos foram conferidos por quem usa, os acessos foram revisados e há monitoramento por alguns dias", "The cause was removed, files were checked by those who use them, access was reviewed and there's monitoring for a few days", True, "Isso: funciona, está correto, está fechado e está sendo observado.", "Right: it works, it's correct, it's closed and it's being watched."),
-                op("Passou uma semana sem ninguém reclamar", "A week went by without complaints", False, "Silêncio não é verificação.", "Silence isn't verification.")]},
+                op("Passou uma semana sem ninguém reclamar, a página abre rápido em todos os computadores e o aviso de erro sumiu da tela de entrada", "A week went by without complaints, the page loads fast on every computer and the error notice is gone from the home screen", False, "Silêncio não é verificação.", "Silence isn't verification.")]},
             "pistas": [P("Recuperar é mais que ligar de novo.", "Recovering is more than switching it back on."),
                        P("Pense em quatro perguntas: funciona? está certo? está fechado? estamos olhando?", "Think of four questions: does it work? is it right? is it closed? are we watching?"),
                        P("Exemplo resolvido: causa removida + conferência dos arquivos + acessos revisados + monitoramento.", "Worked example: cause removed + files checked + access reviewed + monitoring.")],
@@ -273,7 +273,7 @@ plano = {
                                  [P("Portal de boletins", "Report-card portal"), P("login", "sign-in"), P("4 h", "4 h")],
                                  [P("Mural de avisos", "Notice board"), P("login", "sign-in"), P("2 dias", "2 days")]]},
             "previsao": {"pergunta": P("O portal de boletins é o mais usado. Ele deve ser o primeiro a religar?", "The report-card portal is the most used. Should it be switched on first?"),
-                         "opcoes": [P("Sim, é o que mais importa", "Yes, it matters most"), P("Não, ele depende de outros que vêm antes", "No, it depends on others that come first")], "certa": 1,
+                         "opcoes": [P("Sim, é o que mais importa para as famílias", "Yes, it's what matters most to the families here"), P("Não, ele depende de outros que vêm antes", "No, it depends on others that come first")], "certa": 1,
                          "explica": P("Sem rede, banco e login, o portal não funciona, por mais importante que seja.", "Without network, database and sign-in, the portal doesn't work, however important it is.")},
             "bancada": {"tipo": "ordenar", "titulo": P("Ordem de restauração", "Restoration order"),
                         "instrucao": P("Use as setas: o primeiro a religar no topo.", "Use the arrows: the first to switch on at the top."),
@@ -370,7 +370,7 @@ mesa = {
             "conclusao": P("O teste de mesa barato evita a surpresa cara.", "The cheap tabletop prevents the expensive surprise."),
         },
         "confira": {"pergunta": P("Depois de todos os controles, o risco da escola…", "After all the controls, the school's risk…"),
-                    "opcoes": [op("Vira zero", "Becomes zero", False, "Nenhum controle é perfeito. Sempre sobra algum risco.", "No control is perfect. Some risk always remains."),
+                    "opcoes": [op("Vira zero, desde que cada controle seja testado todo mês", "Becomes zero, as long as every single control is tested each month", False, "Nenhum controle é perfeito. Sempre sobra algum risco.", "No control is perfect. Some risk always remains."),
                                op("Diminui, e o que sobra é escrito como risco residual", "Goes down, and what remains is written down as residual risk", True, "Isso: aceito de forma consciente e revisto.", "Right: knowingly accepted and reviewed.")]},
     },
     "etapas": [
@@ -378,7 +378,7 @@ mesa = {
             "quem": "mantis",
             "pergunta": [P("Cenário do teste: “segunda, 7h, a wiki amanhece embaralhada e o Volt está de férias”. Marque as **lacunas** do plano atual.", "Exercise scenario: “Monday, 7 a.m., the wiki wakes up scrambled and Volt is on holiday”. Flag the plan's current **gaps**.")],
             "previsao": {"pergunta": P("“Só o Volt sabe a senha de administrador” é uma lacuna mesmo que o Volt seja de confiança?", "Is “only Volt knows the admin password” a gap even if Volt is trustworthy?"),
-                         "opcoes": [P("Não, o Volt é de confiança", "No, Volt is trustworthy"), P("Sim, ele pode não estar disponível", "Yes, he may not be available")], "certa": 1,
+                         "opcoes": [P("Não: o Volt é de confiança e nunca sairia da escola", "No: Volt is trustworthy and would never leave us"), P("Sim, ele pode não estar disponível", "Yes, he may not be available")], "certa": 1,
                          "explica": P("A questão não é confiança, é disponibilidade: no cenário, ele está de férias.", "It's not about trust, it's about availability: in the scenario, he's on holiday.")},
             "bancada": {"tipo": "marcar", "estilo": "lista", "titulo": P("Plano de defesa da Trilha Lúmen (revisão)", "Trilha Lúmen defence plan (review)"),
                         "instrucao": P("Marque as linhas que são lacunas e confira.", "Flag the lines that are gaps and check."),
@@ -409,7 +409,7 @@ mesa = {
         "resposta": {"tipo": "escolha", "pergunta": P("Num teste de mesa rápido, qual é a lacuna principal e a correção?", "In a quick tabletop, what's the main gap and the fix?"), "opcoes": [
             op("Lacuna: tudo depende de um computador e de uma pessoa. Correção: cópia compartilhada com versões, conferida por mais alguém", "Gap: everything depends on one computer and one person. Fix: a shared copy with versions, checked by someone else", True, "Isso: tirar o ponto único de falha e testar que a cópia abre.", "Right: remove the single point of failure and test that the copy opens."),
             op("Nenhuma: a colega é responsável", "None: the classmate is responsible", False, "Confiança não protege contra computador quebrado ou roubado.", "Trust doesn't protect against a broken or stolen computer."),
-            op("Lacuna: o tema do trabalho", "Gap: the project's topic", False, "Isso é conteúdo, não continuidade.", "That's content, not continuity.")]},
+            op("Lacuna: o tema do trabalho é difícil demais para um grupo só. Correção: trocar o tema e avisar a professora antes do prazo final", "Gap: the project's topic is too hard for a single group. Fix: change the topic and tell the teacher before the final deadline", False, "Isso é conteúdo, não continuidade.", "That's content, not continuity.")]},
         "pistas": [P("O que acontece se aquele computador quebrar amanhã?", "What happens if that computer breaks tomorrow?"),
                    P("Ponto único de falha é lacuna, mesmo com gente de confiança.", "A single point of failure is a gap, even with trustworthy people."),
                    P("Exemplo resolvido: cópia compartilhada com histórico de versões, aberta por outra pessoa do grupo.", "Worked example: a shared copy with version history, opened by another group member.")],
@@ -418,7 +418,7 @@ mesa = {
     "revisao": [{"quem": "mantis", "pergunta": P("O que é um teste de mesa?", "What is a tabletop exercise?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Ensaiar um incidente conversando, sem mexer nos sistemas", "Rehearsing an incident by talking, without touching the systems", True, "Isso: barato e revelador.", "Right: cheap and revealing."),
-                     op("Desligar os servidores para ver o que acontece", "Switching off the servers to see what happens", False, "Isso seria um teste real, com risco de parar a escola.", "That would be a live test, with the risk of stopping the school.")]}}],
+                     op("Desligar os servidores para ver o que acontece com a escola", "Switching off the servers to see what happens to the whole school", False, "Isso seria um teste real, com risco de parar a escola.", "That would be a live test, with the risk of stopping the school.")]}}],
     "diario": P("Teste de mesa: ensaiar conversando e achar lacunas (nunca testado, uma pessoa só, velho, pela metade). Nenhum plano zera o risco: o residual se escreve, com quem aceitou e quando revisar.",
                 "Tabletop exercise: rehearse by talking and find gaps (never tested, one person only, old, half-done). No plan zeroes risk: residual risk gets written down, with who accepted it and when to review."),
 }

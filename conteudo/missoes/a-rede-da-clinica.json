@@ -131,8 +131,8 @@
     },
     {
      "texto": {
-      "pt": "Certo: a rede é interna",
-      "en": "Right: the network is internal"
+      "pt": "Certo: a rede é interna e só tem gente da clínica",
+      "en": "Right: the network is internal and only staff use it"
      },
      "ok": false,
      "fb": {
@@ -159,8 +159,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, quanto mais bloqueio melhor",
-      "en": "Yes, the more blocking the better"
+      "pt": "Sim: quanto mais bloqueio, mais segura ela fica",
+      "en": "Yes: the more blocking, the safer the clinic is"
      },
      {
       "pt": "Não, alguns quebram o trabalho da clínica",
@@ -352,8 +352,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Aceitar: o computador está na rede dos funcionários",
-       "en": "Accept: the computer is on the staff network"
+       "pt": "Aceitar: o computador está na rede dos funcionários, então quem pede já foi conferido na entrada",
+       "en": "Accept: the computer is on the staff network, so whoever is asking was already checked on the way in"
       },
       "ok": false,
       "fb": {
@@ -497,8 +497,8 @@
      },
      {
       "texto": {
-       "pt": "Proporcional: barra o ataque",
-       "en": "Proportional: it stops the attack"
+       "pt": "Proporcional: barra o ataque, e a clínica pode ficar uns dias sem internet",
+       "en": "Proportional: it stops the attack, and the clinic can go a few days offline"
       },
       "ok": false,
       "fb": {

@@ -47,12 +47,12 @@ PERGUNTAS = [
      "resposta": {"tipo": "escolha", "opcoes": [
          op("Segundo fator para professores e coordenação, com prazo de adaptação e ajuda na secretaria", "A second factor for teachers and coordinators, with an adaptation period and help at the office", True, "Isso: corta o uso de senha roubada e mantém o portal aberto.", "Right: it stops stolen passwords being used and keeps the portal open."),
          op("Tirar o portal da internet", "Take the portal off the internet", False, "Barra o risco, mas quebra o trabalho de 2.000 pessoas.", "It stops the risk, but breaks the work of 2,000 people."),
-         op("Esconder o endereço do portal", "Hide the portal's address", False, "Esconder não protege: o endereço circula e pode ser achado.", "Hiding doesn't protect: the address gets around and can be found.")]}},
+         op("Esconder o endereço do portal e mandar o link novo só para quem trabalha na escola há mais tempo", "Hide the portal's address and send the new link only to those who have been at the school longest", False, "Esconder não protege: o endereço circula e pode ser achado.", "Hiding doesn't protect: the address gets around and can be found.")]}},
     {"id": "controle-dados", "criterio": "controles", "pontos": 10,
      "pergunta": P("O dossiê diz que o perfil “professor” consegue ler as notas de **todas** as turmas. O que propor?", "The dossier says the “teacher” role can read grades for **all** classes. What do you propose?"),
      "resposta": {"tipo": "escolha", "opcoes": [
          op("Regra por linha: cada professor lê só as turmas dele; testar como professor de uma turma", "A row rule: each teacher reads only their own classes; test as a teacher of one class", True, "Isso: menor privilégio, conferido no banco e testado.", "Right: least privilege, checked in the database and tested."),
-         op("Pedir para os professores não olharem as outras turmas", "Ask teachers not to look at other classes", False, "Pedido não é controle.", "A request isn't a control."),
+         op("Pedir para os professores não olharem as outras turmas e recolher uma assinatura de cada um", "Ask teachers not to look at other classes and collect a signed statement from each", False, "Pedido não é controle.", "A request isn't a control."),
          op("Tirar o acesso dos professores às notas", "Remove teachers' access to grades", False, "Quebra o trabalho: eles precisam lançar e ver as notas das próprias turmas.", "It breaks work: they need to enter and see their own classes' grades.")]}},
     # ---------------- Cronologia de evidências (20)
     {"id": "cronologia", "criterio": "evidencias", "pontos": 10,

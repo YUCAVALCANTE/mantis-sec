@@ -481,8 +481,8 @@
      },
      {
       "texto": {
-       "pt": "Tudo é permitido até alguém reclamar",
-       "en": "Everything is allowed until someone complains"
+       "pt": "Tudo é permitido até alguém reclamar de um acesso",
+       "en": "Everything is allowed until someone complains about it"
       },
       "ok": false,
       "fb": {
