@@ -2,6 +2,8 @@
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
+import { mantisAnimado } from './mascote.js';
+import { gestoDeEspera } from './espera.js';
 
 const CIDADE = new URL('../../img/cidade/', import.meta.url).href;
 
@@ -11,6 +13,10 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', distrito = nu
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
   const cont = h('p', { class: 'foco-contador' }, contador || '');
+  // o Mantis de guarda na calçada: reage com os outros aos acertos e dá um oi para quem fica parado
+  const guarda = mantisAnimado({ tamanho: 'guarda' });
+  const posto = h('div', { class: 'rua-mantis' }, guarda.el);
+  const vizinho = n => h('img', { class: 'rua-vizinho', src: `${CIDADE}distrito-${n}.webp`, alt: '', width: 598, height: 780, draggable: 'false' });
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': L('Fechar e voltar ao início', 'Close and go back home') }, h('span', { 'aria-hidden': 'true' }, '×')),
@@ -20,8 +26,10 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', distrito = nu
     h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
     h('div', { class: 'foco-conteudo' }, corpo),
     // a rua do distrito fecha a tela (ilustração, depois do conteúdo: não cobre nada)
-    h('div', { class: 'foco-rua', 'aria-hidden': 'true' }, distrito ? h('img', { src: `${CIDADE}distrito-${distrito}.webp`, alt: '', width: 598, height: 780, draggable: 'false' }) : null),
+    h('div', { class: 'foco-rua', 'aria-hidden': 'true' }, distrito ? [vizinho(String((+distrito + 7) % 10 + 1).padStart(2, '0')), vizinho(String(+distrito % 10 + 1).padStart(2, '0')),
+      h('img', { class: 'rua-predio', src: `${CIDADE}distrito-${distrito}.webp`, alt: '', width: 598, height: 780, draggable: 'false' })] : null, posto),
     h('footer', { class: 'foco-rodape' }, rodape)));
+  gestoDeEspera(posto, () => true, () => { guarda.reagir('feliz'); guarda.falar(); });
   const caixaBarra = barra.parentElement;
   return {
     corpo, rodape,
