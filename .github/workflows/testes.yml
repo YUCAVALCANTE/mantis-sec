@@ -48,4 +48,5 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
           node testes/jogo.mjs http://localhost:8765/
           node testes/nuvem.mjs http://localhost:8765/
+          node testes/porta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
