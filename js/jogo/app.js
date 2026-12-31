@@ -4,7 +4,9 @@
 import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, rico, retorno, icone } from './ui.js';
-import { mantisAnimado, retratoVivo } from './mascote.js';
+import { mantisAnimado, retratoVivo, reagirTodos } from './mascote.js';
+import { ligarSons, somLigado, vozLigada, som, vozDoBicho } from './sons.js';
+import { andarNoMapa } from './caminho.js';
 import { cenaCidade, vinhetaAto } from './cidade.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
@@ -32,9 +34,12 @@ async function carregarConteudo() {
   return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
+document.addEventListener('click', e => { if (e.target.closest?.('.mantis-vivo')) { reagirTodos('feliz'); vozDoBicho(); } });
+
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarSons(a.sons !== false, a.somBicho !== false);
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -91,6 +96,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, '✕')),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('sons', v); if (v) { ligarSons(true, vozLigada()); som('certo'); } }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarSons(somLigado(), true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -183,6 +190,7 @@ function telaInicio() {
 
   const jogaveis = Object.fromEntries(C.mundos.map(m => [m.numero, m]));
   const futuros = Object.fromEntries((C.futuros || []).map(m => [m.numero, m]));
+  let viajante = null; // quem anda pelo mapa até a missão da vez
   const mundoAtual = id ? C.mundos.find(m => m.missoes.includes(id))?.numero : null;
   // o prédio do distrito, com o letreiro do assunto; acende por inteiro quando as missões dele ficam prontas
   const predio = numero => h('div', { class: 'predio', 'aria-hidden': 'true' },
@@ -208,9 +216,10 @@ function telaInicio() {
         const sm = statusMissao(x);
         const atual = x === id;
         const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, icone(sm.icone)), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
-        return h('li', {}, sm.classe === 'travada'
+        return h('li', { class: atual ? 'marco atual' : 'marco', 'data-licao': x }, sm.classe === 'travada'
           ? h('span', { class: `missao-link ${sm.classe}`, 'aria-disabled': 'true' }, ...conteudo)
-          : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
+          : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo),
+      atual ? h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, (viajante = mantisAnimado({ tamanho: 'mapa' })).el) : null);
       })));
   };
   const LUGARES = [L('Centro de inventário', 'Inventory centre'), L('Muralha de acesso', 'Access wall'), L('Sala de sinais', 'Signal room'), L('Porto de recuperação', 'Recovery harbour')];
@@ -244,6 +253,7 @@ function telaInicio() {
       h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))));
   const int = raiz.querySelector('.barra-nivel-int');
   int.style.width = `${(fracNivel * 100).toFixed(1)}%`;
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.marco')].map(el => ({ id: el.dataset.licao, el })), id, { aoAndar: ms => viajante?.reagir('feliz', ms) });
 }
 
 // Diagnóstico "Já sei um pouco": uma pergunta por missão, em tela focada. Quem acerta libera a missão.
