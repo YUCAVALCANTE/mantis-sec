@@ -4,6 +4,7 @@ import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 import { mantisAnimado } from './mascote.js';
 import { gestoDeEspera } from './espera.js';
+import { som } from './sons.js';
 
 const CIDADE = new URL('../../img/cidade/', import.meta.url).href;
 
@@ -12,6 +13,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', distrito = nu
   const barra = h('div', { class: 'foco-barra-int' });
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
+  rodape.addEventListener('click', e => { if (e.target.closest('.btn.primario')) som('pagina'); }); // se o botão já tocou acerto, erro ou fim, este fica quieto
   const cont = h('p', { class: 'foco-contador' }, contador || '');
   // o Mantis de guarda na calçada: reage com os outros aos acertos e dá um oi para quem fica parado
   const guarda = mantisAnimado({ tamanho: 'guarda' });

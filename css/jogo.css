@@ -851,3 +851,8 @@ html:has(body.em-foco) { scroll-padding: 92px 0 128px; } /* o foco nunca para at
   .jornada-balao { padding: 10px 12px; }
 }
 @media (max-width: 640px) { .cena-reserva figcaption { font-size: .66rem; } }
+
+/* o Mantis no mapa, pousado na missão da vez; sai da anterior e vai até ela */
+.trilha-missoes .marco { position: relative; } .marco-anda { position: absolute; z-index: 3; right: 4px; top: 6px; width: 46px; pointer-events: none; }
+.marco-anda svg { display: block; width: 100%; height: auto; } .foco .mantis-vivo, .inicio-topo .mantis-vivo { cursor: pointer; }
+@media (max-width: 700px) { .marco-anda { top: auto; bottom: -24px; right: 0; width: 36px; } }
