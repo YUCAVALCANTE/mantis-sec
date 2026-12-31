@@ -1,6 +1,7 @@
 // Mantis.sec: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: cena, jornada e os 10 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
+import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, rico, retorno, icone } from './ui.js';
 import { mantisAnimado, retratoVivo } from './mascote.js';
@@ -156,7 +157,8 @@ function telaInicio() {
     h('p', { class: 'ficha-campo' }, L(`Chamado nº ${String(concluidas + 1).padStart(3, '0')}`, `Ticket no. ${String(concluidas + 1).padStart(3, '0')}`), h('span', { 'aria-hidden': 'true' }, ' · '), L('Cidade Digital', 'Digital City')),
     h('div', { class: 'jornada-fala' }, ave,
       h('div', { class: 'jornada-balao' },
-        def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
+        def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, nomeDoMundo(mundo.nome)) : null,
+        def ? h('p', { class: 'jornada-tempo' }, primeiraVez ? L(`1ª pergunta em 1 min · missão de uns ${minutos(def)} min`, `1st question in 1 min · about ${minutos(def)} min in all`) : L(`Uns ${minutos(def)} minutos`, `About ${minutos(def)} minutes`)) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
         h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L(`Mundos 01 a ${ultimo} investigados`, `Worlds 01 to ${ultimo} investigated`)),
         h('p', {}, fala))),
     botao,
@@ -191,7 +193,7 @@ function telaInicio() {
       const f = futuros[numero];
       return h('li', { class: 'mundo mundo-futuro' },
         predio(numero), h('div', { class: 'mundo-cab' },
-          h('div', {}, h('h3', {}, h('span', { class: 'mundo-n', 'aria-hidden': 'true' }, numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, f.nome)),
+          h('div', {}, h('h3', {}, h('span', { class: 'mundo-n', 'aria-hidden': 'true' }, numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), nomeDoMundo(f.nome)),
             h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, icone('cadeado'), t('emBreve')))));
     }
     const feitos = m.missoes.filter(x => st.missoes[x]?.concluida).length;
@@ -201,7 +203,7 @@ function telaInicio() {
       predio(numero),
       h('div', { class: 'mundo-cab' },
         completo ? h('span', { class: 'visto', 'aria-hidden': 'true' }, L('seguro', 'secure')) : null,
-        h('div', {}, h('h3', {}, h('span', { class: 'mundo-n', 'aria-hidden': 'true' }, numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} `, h('span', { class: 'feitos' }, `· ${feitos}/${m.missoes.length}`)))),
+        h('div', {}, h('h3', {}, h('span', { class: 'mundo-n', 'aria-hidden': 'true' }, numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), nomeDoMundo(m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} `, h('span', { class: 'feitos' }, `· ${feitos}/${m.missoes.length}`)))),
       h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
         const sm = statusMissao(x);
         const atual = x === id;
@@ -222,7 +224,7 @@ function telaInicio() {
       h('p', { class: 'mapa-lead' }, L('Uma ronda pela Cidade Digital: cada distrito é um mundo, cada chamado é uma missão.', 'A patrol through the Digital City: each district is a world, each ticket is a mission.')),
       (C.atos || []).map((a, k) => h('section', { class: `ato ato-${k}` },
         h('div', { class: 'ato-cab' }, vinhetaAto(k),
-          h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, h('span', { class: 'ato-ponto' }, ' · '), tx(a.sub))),
+          h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', nomeDoAto(a.nome, tx(a.sub)).nome, h('span', { class: 'ato-sub' }, h('span', { class: 'ato-ponto' }, ' · '), nomeDoAto(a.nome, tx(a.sub)).sub)),
           h('p', { class: 'ato-lugar' }, LUGARES[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} distritos`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} districts`)}`))),
         h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo))))),
     C.projeto ? h('section', { class: `cartao projeto-cartao${projetoOk ? ' feito' : ''}`, 'aria-labelledby': 'projeto-t' },
@@ -339,7 +341,7 @@ function telaDiario() {
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.map(m => h('section', { class: 'diario-mundo' },
-    h('h2', {}, `${t('mundo', { n: m.numero })} · `, h('span', { lang: 'en' }, m.nome)),
+    h('h2', {}, `${t('mundo', { n: m.numero })} · `, nomeDoMundo(m.nome)),
     m.missoes.map(id => {
       const def = C.missoes[id], r = st.missoes[id];
       const regras = [...def.etapas, def.transferencia].map((et, i) => (r?.etapas?.[i] || (et === def.transferencia && r?.transf)) && et.regra ? et.regra : null).filter(Boolean);

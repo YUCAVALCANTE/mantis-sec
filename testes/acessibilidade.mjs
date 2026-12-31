@@ -111,13 +111,13 @@ for (const [modo, opts] of MODOS.filter(m => !process.env.MODO || m[0] === proce
   await gravar(p, semLicao);
   await abrir(p, `#/licao/${id0}`, '.licao-ideia'); await auditar(p, 'lição: ideia');
   if (modo === 'computador') await focoVisivel(p, 'lição', 4);
-  await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-termo'); await auditar(p, 'lição: palavra nova');
-  for (let k = 0; k < L0.termos.length; k++) await p.click('.foco-rodape .btn.primario');
-  await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
   await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-confira');
   const certa = L0.confira.opcoes.findIndex(o => o.ok);
   await p.locator(`.licao-confira .opcao[data-op="${certa === 0 ? 1 : 0}"]`).click(); await auditar(p, 'lição: conferência com erro');
   await p.locator(`.licao-confira .opcao[data-op="${certa}"]`).click(); await auditar(p, 'lição: conferência certa');
+  await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-termo'); await auditar(p, 'lição: palavra nova');
+  for (let k = 0; k < L0.termos.length; k++) await p.click('.foco-rodape .btn.primario');
+  await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
 
   // missões: a primeira com a previsão aberta, depois cada bancada já liberada
   const s0 = naMissao(IDS[0]); s0.missoes[IDS[0]].previsoes = {};

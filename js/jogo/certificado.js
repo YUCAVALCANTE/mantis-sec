@@ -1,6 +1,7 @@
 // Mantis.sec: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla FST, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, svgUso } from './ui.js';
 import * as E from './estado.js';
@@ -108,7 +109,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Mantis.sec · Cibersegurança defensiva: inventário de ativos, identidade e acesso, segredos e criptografia, menor privilégio, leitura de sinais, engenharia social, defesas de aplicações web, privacidade, resposta a incidentes e resiliência, sempre em sistemas simulados${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Mantis.sec · Defensive cybersecurity: asset inventory, identity and access, secrets and cryptography, least privilege, reading signals, social engineering, web application defences, privacy, incident response and resilience, always on simulated systems${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),
