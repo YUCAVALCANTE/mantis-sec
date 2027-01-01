@@ -856,3 +856,11 @@ html:has(body.em-foco) { scroll-padding: 92px 0 128px; } /* o foco nunca para at
 .trilha-missoes .marco { position: relative; } .marco-anda { position: absolute; z-index: 3; right: 4px; top: 6px; width: 46px; pointer-events: none; }
 .marco-anda svg { display: block; width: 100%; height: auto; } .foco .mantis-vivo, .inicio-topo .mantis-vivo { cursor: pointer; }
 @media (max-width: 700px) { .marco-anda { top: auto; bottom: -24px; right: 0; width: 36px; } }
+
+/* conquista nova: o selo fica imóvel, recua e dá o bote, como o louva-a-deus; uma vez só */
+.conq-nova-item > :first-child { animation: selo-bote 1s ease-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes selo-bote { 0% { opacity: 0; transform: translateX(-30px) scale(.9); } 20% { opacity: .5; transform: translateX(-30px) scale(.9); } 58% { opacity: .5; transform: translateX(-37px) scale(.86) rotate(-6deg); } 70% { opacity: 1; transform: translateX(7px) scale(1.08) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
