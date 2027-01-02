@@ -1,6 +1,7 @@
 // Mantis.sec: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: cena, jornada e os 10 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
+import { recado } from './cuidados.js';
 import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, rico, retorno, icone, cliqueSeparado } from './ui.js';
@@ -387,7 +388,7 @@ function rota() {
   document.title = t('titulo');
   if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !liberada(C, st, id)) {
     location.replace('#/');
-    anunciar(L('Essa missão abre quando você concluir a anterior ou acertá-la no diagnóstico.', 'This mission opens when you finish the previous one or get it right in the diagnostic.'));
+    recado(L('Essa missão abre quando você concluir a anterior ou acertá-la no diagnóstico.', 'This mission opens when you finish the previous one or get it right in the diagnostic.'));
     return;
   }
   if (tela === 'licao' && C.missoes[id]) {
